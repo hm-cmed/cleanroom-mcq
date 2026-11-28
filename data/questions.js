@@ -1,7 +1,7 @@
 // このファイルは tools/build.py が作ります。直接書き換えないでください。
 window.MCQ_DATA = {
- "built_at": "2026-11-28 04:04",
- "facts_revision": "6424d69",
+ "built_at": "2026-11-29 04:04",
+ "facts_revision": "6d3a360",
  "domains": {
   "HP": "H. pylori関連疾患",
   "UG": "上部消化管出血",
@@ -3718,7 +3718,7 @@ window.MCQ_DATA = {
     "weight": 3.7209,
     "questions": 1,
     "cards": 9,
-    "draft_cards": 80
+    "draft_cards": 81
    },
    {
     "id": "bp:Ⅻ-3",
@@ -3864,7 +3864,7 @@ window.MCQ_DATA = {
     "weight": 12,
     "questions": 0,
     "cards": 0,
-    "draft_cards": 78
+    "draft_cards": 79
    },
    {
     "id": "core:感染症:医療関連感染",
