@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- このページはデモ専用。本体サイト（index.html）の CSP（connect-src 'none'）は変更せず、
+     このページだけ、利用者が選んだ生成AIの API と同一オリジンへの接続を許可する。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://api.openai.com https://api.anthropic.com; font-src 'none'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="事実カードをもとに、ブラウザから生成AIを呼んで5択問題をお試しで作るデモページ。作った問題は未監修の下書きです。">
+<title>お試し問題を作る（デモ）｜クリーンルーム5択ドリル</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>クリーンルーム5択ドリル</span><span class="brand-sub">お試し生成デモ</span></a>
+    <nav class="nav" aria-label="メニュー">
+      <a href="index.html">ドリルに戻る</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app" tabindex="-1">
+  <h1>お試し問題を作る（デモ）</h1>
+  <p class="notice">
+    これはデモンストレーションです。ここで作った問題は<strong>未監修の下書き</strong>で、
+    公式の問題集には入っていませんし、自動で保存・公開されることもありません。
+    監修して初めて公式の問題になります。
+  </p>
+  <p>
+    仕組み：このページが事実カードの索引（このサイト内）を読み、選ばれたカードだけを、
+    あなたが入力した API キーで、選んだ生成AIに送って問題を作ります。
+    API キーはこのブラウザのメモリの中だけにあり、サイトの運営者にも、ほかのサービスにも送られません。
+    送信されるのは、選ばれた事実カードとトピックだけです（解答の記録は送られません）。生成の過程も含めて外部に出さない環境が必要な方は、ローカル版の方法があります（リポジトリの docs/LOCAL.md）。
+  </p>
+
+  <section class="demo-panel">
+    <h2>1. 生成AIと API キー</h2>
+    <label>提供元
+      <select id="provider">
+        <option value="gemini">Google Gemini</option>
+        <option value="openai">OpenAI</option>
+        <option value="anthropic">Anthropic Claude</option>
+      </select>
+    </label>
+    <label>モデル名
+      <input id="model" type="text" size="32">
+    </label>
+    <label>API キー（メモリ内だけに保持し、保存しません）
+      <input id="apikey" type="password" size="40" autocomplete="off" placeholder="自分の API キーを入力">
+    </label>
+    <p class="demo-note">無料枠の API キーは、送信内容が提供元の製品改善に使われる場合があります。気になる方は有料枠のキーを使ってください。事実カードは公開済みの内容です。</p>
+  </section>
+
+  <section class="demo-panel">
+    <h2>2. 材料にする事実カード</h2>
+    <label>領域
+      <select id="domain"></select>
+    </label>
+    <label>トピック（キーワード）
+      <input id="topic" type="text" size="40" placeholder="例：肝硬変 腹水">
+    </label>
+    <button id="pick" type="button">カードを選ぶ</button>
+    <div id="cards"></div>
+  </section>
+
+  <section class="demo-panel">
+    <h2>3. 生成</h2>
+    <label>問題数
+      <select id="count">
+        <option value="1">1問</option>
+        <option value="3" selected>3問</option>
+        <option value="5">5問</option>
+      </select>
+    </label>
+    <button id="generate" type="button">問題を作る</button>
+    <span id="status" role="status"></span>
+    <div id="results"></div>
+    <div id="download" hidden>
+      <button id="dl-yaml" type="button">items 形式（YAML）でダウンロード</button>
+      <button id="dl-json" type="button">JSON でダウンロード</button>
+      <p class="demo-note">ダウンロードした下書きは、そのままでは公式の問題集に入りません。監修のうえで items/*.yaml に追加し、照合（tools/build.py）を通してください。</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap">クリーンルーム5択ドリル ― お試し生成デモ</div></footer>
+<script src="data/facts_index/index.js"></script>
+<script src="data/guidelines.js"></script>
+<script src="js/demo.js"></script>
+</body>
+</html>

@@ -15,5 +15,6 @@
 4. `status: approved`、`reviewer`、`reviewed_at`、`reviewed_hash` は人間（監修者）だけが付ける。GitHub の監修フォーム（`.github/ISSUE_TEMPLATE/`）から監修者が送った内容を、`tools/apply_github_review.py` が転記する。手で書かない。
 5. 一度付けた問題IDは使い回さない。廃止は `status: retired`。
 6. 解答の記録を外部に送る機能を足さない。CSP の `connect-src 'none'` を外さない。`innerHTML` を使わない。
+   - 例外：お試し生成デモ（`demo.html`）だけは、利用者が選んだ生成AIの API（Google・OpenAI・Anthropic）への接続を許可する（2026-12-06 三原の決定）。本体（`index.html`）の CSP は変えない。デモでも解答の記録は送らず、API キーは保存しない。デモで作った問題は未監修の下書きで、`items/` には自動で入れない。
 7. 画面の文言は平易な日本語にする。
 8. 学年別の配分の重み（`tools/curriculum.py` の LEVEL_W・CORE_W・KOKUSHI_TO_CORE）は当サイトの仮定。変えるときは理由を README に書く。ブループリントと出題基準の数値は事実票の `data/curriculum/` だけを使い、このレポジトリに写さない。

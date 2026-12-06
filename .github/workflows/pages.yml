@@ -32,7 +32,7 @@ jobs:
       - name: 公開するファイルだけを集める
         run: |
           mkdir -p _site
-          cp -r index.html css js data .nojekyll _site/
+          cp -r index.html demo.html css js data .nojekyll _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -50,13 +50,14 @@ jobs:
       - name: 照合して問題データと監修ページを作る
         run: |
           python tools/build.py
+          python tools/build_facts_index.py
           python tools/make_review_pages.py
 
       - name: 変更を保存する（GitHub Pages に自動で反映される）
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/questions.js reports/check_report.md reports/coverage.md review
+          git add data/questions.js data/facts_index reports/check_report.md reports/coverage.md review
           if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
           git commit -m "問題データを事実票の最新版で更新"
           git pull --rebase origin main

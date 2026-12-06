@@ -1,0 +1,24 @@
+/* お試し生成デモ（demo.html）専用の最小スタイル。本体は css/style.css を使う。 */
+.demo-panel {
+  border: 1px solid #cfd8d8;
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin: 1.2rem 0;
+}
+.demo-panel label {
+  display: block;
+  margin: 0.5rem 0;
+}
+.demo-note {
+  font-size: 0.85em;
+  color: #556;
+}
+.demo-card {
+  display: block;
+  border-top: 1px dashed #cfd8d8;
+  padding: 0.5rem 0;
+}
+#status {
+  margin-left: 0.8rem;
+  font-weight: bold;
+}
