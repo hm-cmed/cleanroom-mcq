@@ -223,6 +223,7 @@ def main() -> int:
         return 2
     facts = load_facts(args.facts)
     domains = load_domains(args.facts)
+    curriculum.set_domains(domains)
     cur = curriculum.load(args.facts)
     items = load_items()
     errors, warns = check(items, facts, domains)

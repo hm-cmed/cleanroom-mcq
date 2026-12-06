@@ -157,8 +157,22 @@ def core_strata(cur: dict) -> dict[str, dict]:
     return out
 
 
+# 医師以外の職種の分野。カリキュラム欄にはその職種の基準（看護のコアカリ、看護師・PT・OT の国試出題基準など）が
+# 入っており、看護のコアカリの記号（GE・PR など）は医学のコアカリと同じ形なので、医学の分類には使わない。
+NON_MEDICAL_FIELDS = {"看護学", "理学療法", "作業療法", "リハビリテーション（PT・OT共通）"}
+_SKIP_PREFIXES: set[str] = set()
+
+
+def set_domains(domains: dict[str, dict]) -> None:
+    """事実票の data/domains.yaml から、医学の分類に使わない接頭辞を決める。"""
+    _SKIP_PREFIXES.clear()
+    _SKIP_PREFIXES.update(k for k, v in domains.items() if v.get("field") in NON_MEDICAL_FIELDS)
+
+
 def classify(card: dict, cur: dict) -> dict:
     """事実カード1枚の分類（ブループリントの中項目・コアカリのカテゴリ・レベル・基本疾患か）。"""
+    if str(card.get("id", "")).split("-")[0] in _SKIP_PREFIXES:
+        return {"bp": None, "level": "", "core": None, "basic": False, "sections": []}
     c = card.get("curriculum") or {}
     bp, level, sections = None, "", set()
     for k in kokushi_codes(c.get("kokushi") or ""):
