@@ -218,7 +218,10 @@ renderResults(items, cardsById, problems);
 $("download").hidden = false;
 status.textContent = `生成しました（${items.length}問）。未監修の下書きです。`;
 } catch (e) {
-status.textContent = `生成できませんでした: ${e.message}`;
+const blocked = e instanceof TypeError || /Failed to fetch|NetworkError|Load failed/i.test(e.message || "");
+status.textContent = blocked
+? "生成できませんでした：生成AIの API に届く前に、通信が止められました。所属先のネットワーク（大学・病院・会社）が生成AIへの接続を制限している、広告ブロッカーなどの拡張機能が止めている、といった原因が考えられます。別のネットワーク（自宅の回線やスマートフォンのテザリングなど）や、拡張機能を切ったブラウザで試してください。"
+: `生成できませんでした: ${e.message}`;
 }
 }
 
