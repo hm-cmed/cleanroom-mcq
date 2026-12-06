@@ -9,7 +9,7 @@
 const PROVIDERS = {
 gemini: { model: "gemini-2.5-flash"},
 openai: { model: "gpt-4o-mini"},
-anthropic: { model: "claude-sonnet-4-5"},
+anthropic: { model: "claude-sonnet-5-5"},
 };
 
 const $ = (id) => document.getElementById(id);
@@ -126,6 +126,15 @@ material,
 ].join("\n");
 }
 
+async function apiError(name, r) {
+let detail = "";
+try { const j = await r.json(); detail = (j.error && (j.error.message || j.error.type)) || ""; } catch (e) { /* 本文が JSON でないとき */ }
+const hint = r.status === 404 ? "モデル名が提供元にないか、古くなっている可能性があります。提供元のモデル一覧で名前を確かめてください。"
+: r.status === 401 || r.status === 403 ? "API キーが正しいか、そのキーでこのモデルを使えるかを確かめてください。"
+: r.status === 429 ? "利用の上限に達しました。しばらく待つか、提供元の利用枠を確かめてください。" : "";
+return new Error(`${name} API がエラーを返しました（${r.status}）。${hint}${detail ? `（提供元のメッセージ: ${detail}）` : ""}`);
+}
+
 async function callProvider(prompt) {
 const provider = $("provider").value;
 const model = $("model").value.trim();
@@ -140,7 +149,7 @@ contents: [{ parts: [{ text: prompt}]}],
 generationConfig: { responseMimeType: "application/json", temperature: 0.4},
 }),
 });
-if (!r.ok) throw new Error(`Gemini API がエラーを返しました（${r.status}）`);
+if (!r.ok) throw await apiError("Gemini", r);
 const j = await r.json();
 return j.candidates[0].content.parts.map((p) => p.text || "").join("");
 }
@@ -154,7 +163,7 @@ response_format: { type: "json_object"},
 messages: [{ role: "user", content: prompt}],
 }),
 });
-if (!r.ok) throw new Error(`OpenAI API がエラーを返しました（${r.status}）`);
+if (!r.ok) throw await apiError("OpenAI", r);
 const j = await r.json();
 return j.choices[0].message.content;
 }
@@ -170,7 +179,7 @@ model, max_tokens: 4096, temperature: 0.4,
 messages: [{ role: "user", content: prompt}],
 }),
 });
-if (!r.ok) throw new Error(`Anthropic API がエラーを返しました（${r.status}）`);
+if (!r.ok) throw await apiError("Anthropic", r);
 const j = await r.json();
 return j.content.map((b) => b.text || "").join("");
 }
