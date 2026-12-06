@@ -1,7 +1,7 @@
 // このファイルは tools/build.py が作ります。直接書き換えないでください。
 window.MCQ_DATA = {
- "built_at": "2026-12-06 18:01",
- "facts_revision": "4c71d10",
+ "built_at": "2026-12-07 04:04",
+ "facts_revision": "01e754a",
  "domains": {
   "HP": "H. pylori関連疾患",
   "UG": "上部消化管出血",
