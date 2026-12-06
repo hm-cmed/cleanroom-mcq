@@ -136,13 +136,46 @@ const hint = r.status === 404 ? "モデル名が提供元にないか、古く�
 return new Error(`${name} API がエラーを返しました（${r.status}）。${hint}${detail ? `（提供元のメッセージ: ${detail}）` : ""}`);
 }
 
-async function callProvider(prompt) {
+/* 返事を少しずつ受け取る（ストリーミング）。長い生成やモバイル回線でも途中で切れにくく、進み具合を表示できる。
+   pick(ev) は1つのデータ行（JSON）から文字の断片を取り出す関数。 */
+async function readSSE(r, pick) {
+const reader = r.body.getReader();
+const dec = new TextDecoder();
+let buf = "", text = "";
+for (;;) {
+const { done, value } = await reader.read();
+if (done) break;
+buf += dec.decode(value, { stream: true });
+let i;
+while ((i = buf.indexOf("\n")) >= 0) {
+const line = buf.slice(0, i).trim();
+buf = buf.slice(i + 1);
+if (!line.startsWith("data:")) continue;
+const data = line.slice(5).trim();
+if (!data || data === "[DONE]") continue;
+let ev;
+try { ev = JSON.parse(data); } catch (e) { continue; }
+if (ev.error || ev.type === "error") {
+const m = (ev.error && (ev.error.message || ev.error.type)) || "不明";
+throw new Error(`API がエラーを返しました（${m}）`);
+}
+const piece = pick(ev);
+if (piece) {
+text += piece;
+$("status").textContent = `生成しています…（${text.length}文字）`;
+}
+}
+}
+return text;
+}
+
+async function callProvider(prompt, short) {
 const provider = $("provider").value;
 const model = $("model").value.trim();
 const key = $("apikey").value.trim();
 if (!key) throw new Error("API キーを入力してください（キーは保存されません）。");
 if (provider === "gemini") {
-const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
 method: "POST",
 headers: { "Content-Type": "application/json", "x-goog-api-key": key},
 // API キーに「ウェブサイトの制限」があると、送り元のサイト名（リファラー）がないリクエストは拒否される。
@@ -150,27 +183,25 @@ headers: { "Content-Type": "application/json", "x-goog-api-key": key},
 referrerPolicy: "origin",
 body: JSON.stringify({
 contents: [{ parts: [{ text: prompt}]}],
-generationConfig: { responseMimeType: "application/json", temperature: 0.4},
+generationConfig: short ? { maxOutputTokens: 16 } : { responseMimeType: "application/json", temperature: 0.4},
 }),
 });
 if (!r.ok) throw await apiError("Gemini", r);
-const j = await r.json();
-return j.candidates[0].content.parts.map((p) => p.text || "").join("");
+return readSSE(r, (ev) => ((((ev.candidates || [])[0] || {}).content || {}).parts || []).map((x) => x.text || "").join(""));
 }
 if (provider === "openai") {
+const body = short
+? { model, stream: true, max_tokens: 16, messages: [{ role: "user", content: prompt}] }
+: { model, stream: true, temperature: 0.4, response_format: { type: "json_object"}, messages: [{ role: "user", content: prompt}] };
 const r = await fetch("https://api.openai.com/v1/chat/completions", {
 method: "POST",
 headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}`},
-body: JSON.stringify({
-model, temperature: 0.4,
-response_format: { type: "json_object"},
-messages: [{ role: "user", content: prompt}],
-}),
+body: JSON.stringify(body),
 });
 if (!r.ok) throw await apiError("OpenAI", r);
-const j = await r.json();
-return j.choices[0].message.content;
+return readSSE(r, (ev) => (((ev.choices || [])[0] || {}).delta || {}).content || "");
 }
+if (short) return callAnthropic(prompt, model, key, 16, false);
 return callAnthropic(prompt, model, key, 4096, true);
 }
 
@@ -193,29 +224,7 @@ if (!stream) {
 const j = await r.json();
 return j.content.map((b) => b.text || "").join("");
 }
-const reader = r.body.getReader();
-const dec = new TextDecoder();
-let buf = "", text = "";
-for (;;) {
-const { done, value } = await reader.read();
-if (done) break;
-buf += dec.decode(value, { stream: true });
-let i;
-while ((i = buf.indexOf("\n")) >= 0) {
-const line = buf.slice(0, i).trim();
-buf = buf.slice(i + 1);
-if (!line.startsWith("data:")) continue;
-let ev;
-try { ev = JSON.parse(line.slice(5)); } catch (e) { continue; }
-if (ev.type === "content_block_delta" && ev.delta && ev.delta.text) {
-text += ev.delta.text;
-$("status").textContent = `生成しています…（${text.length}文字）`;
-} else if (ev.type === "error") {
-throw new Error(`Anthropic API がエラーを返しました（${(ev.error && ev.error.message) || "不明"}）`);
-}
-}
-}
-return text;
+return readSSE(r, (ev) => (ev.type === "content_block_delta" && ev.delta && ev.delta.text) || "");
 }
 
 /* 短い問い合わせだけを送り、キー・モデル名・通信経路が使えるかを確かめる。 */
@@ -226,8 +235,7 @@ const key = $("apikey").value.trim();
 if (!key) { $("status").textContent = "API キーを入力してください（キーは保存されません）。"; return; }
 $("status").textContent = "接続を確かめています…";
 try {
-if (provider === "anthropic") await callAnthropic("OK とだけ答えてください。", model, key, 16, false);
-else await callProvider('JSON で {"ok": true} とだけ返してください。');
+await callProvider("OK とだけ答えてください。", true);
 $("status").textContent = `接続できました（${model}）。「問題を作る」に進めます。`;
 } catch (e) {
 showError(e);
