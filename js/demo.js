@@ -37,6 +37,7 @@ $("model").value = PROVIDERS[$("provider").value].model;
 sel.addEventListener("change", () => loadDomain(sel.value));
 $("pick").addEventListener("click", pickCards);
 $("generate").addEventListener("click", generate);
+$("testconn").addEventListener("click", testConnection);
 $("dl-yaml").addEventListener("click", () => download("yaml"));
 $("dl-json").addEventListener("click", () => download("json"));
 if (idx.length) loadDomain(idx[0].prefix);
@@ -167,6 +168,11 @@ if (!r.ok) throw await apiError("OpenAI", r);
 const j = await r.json();
 return j.choices[0].message.content;
 }
+return callAnthropic(prompt, model, key, 4096, true);
+}
+
+/* Anthropic は返事を少しずつ受け取る（ストリーミング）。長い生成でも通信が途切れにくく、進み具合を表示できる。 */
+async function callAnthropic(prompt, model, key, maxTokens, stream) {
 const r = await fetch("https://api.anthropic.com/v1/messages", {
 method: "POST",
 headers: {
@@ -175,13 +181,61 @@ headers: {
 "anthropic-dangerous-direct-browser-access": "true",
 },
 body: JSON.stringify({
-model, max_tokens: 4096, temperature: 0.4,
+model, max_tokens: maxTokens, stream,
 messages: [{ role: "user", content: prompt}],
 }),
 });
 if (!r.ok) throw await apiError("Anthropic", r);
+if (!stream) {
 const j = await r.json();
 return j.content.map((b) => b.text || "").join("");
+}
+const reader = r.body.getReader();
+const dec = new TextDecoder();
+let buf = "", text = "";
+for (;;) {
+const { done, value } = await reader.read();
+if (done) break;
+buf += dec.decode(value, { stream: true });
+let i;
+while ((i = buf.indexOf("\n")) >= 0) {
+const line = buf.slice(0, i).trim();
+buf = buf.slice(i + 1);
+if (!line.startsWith("data:")) continue;
+let ev;
+try { ev = JSON.parse(line.slice(5)); } catch (e) { continue; }
+if (ev.type === "content_block_delta" && ev.delta && ev.delta.text) {
+text += ev.delta.text;
+$("status").textContent = `生成しています…（${text.length}文字）`;
+} else if (ev.type === "error") {
+throw new Error(`Anthropic API がエラーを返しました（${(ev.error && ev.error.message) || "不明"}）`);
+}
+}
+}
+return text;
+}
+
+/* 短い問い合わせだけを送り、キー・モデル名・通信経路が使えるかを確かめる。 */
+async function testConnection() {
+const provider = $("provider").value;
+const model = $("model").value.trim();
+const key = $("apikey").value.trim();
+if (!key) { $("status").textContent = "API キーを入力してください（キーは保存されません）。"; return; }
+$("status").textContent = "接続を確かめています…";
+try {
+if (provider === "anthropic") await callAnthropic("OK とだけ答えてください。", model, key, 16, false);
+else await callProvider('JSON で {"ok": true} とだけ返してください。');
+$("status").textContent = `接続できました（${model}）。「問題を作る」に進めます。`;
+} catch (e) {
+showError(e);
+}
+}
+
+function showError(e) {
+const blocked = e instanceof TypeError || /Failed to fetch|NetworkError|Load failed/i.test(e.message || "");
+$("status").textContent = blocked
+? "通信が止められました（生成AIの API に届く前か、返事を受け取る途中）。所属先のネットワークやパソコンのセキュリティソフトが生成AIへの接続を制限している、拡張機能が止めている、通信が途中で切れた、といった原因が考えられます。まず「接続を確かめる」で、短い問い合わせが通るかを試してください。"
+: `うまくいきませんでした: ${e.message}`;
 }
 
 /* build.py の照合のうち、ブラウザでできる範囲（形式・正答数・数字の一致）を先に通す。 */
@@ -227,10 +281,7 @@ renderResults(items, cardsById, problems);
 $("download").hidden = false;
 status.textContent = `生成しました（${items.length}問）。未監修の下書きです。`;
 } catch (e) {
-const blocked = e instanceof TypeError || /Failed to fetch|NetworkError|Load failed/i.test(e.message || "");
-status.textContent = blocked
-? "生成できませんでした：生成AIの API に届く前に、通信が止められました。所属先のネットワーク（大学・病院・会社）が生成AIへの接続を制限している、広告ブロッカーなどの拡張機能が止めている、といった原因が考えられます。別のネットワーク（自宅の回線やスマートフォンのテザリングなど）や、拡張機能を切ったブラウザで試してください。"
-: `生成できませんでした: ${e.message}`;
+showError(e);
 }
 }
 
