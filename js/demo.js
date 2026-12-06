@@ -7,7 +7,7 @@
 - 画面は createElement + textContent で作る（innerHTML は使わない）。 */
 
 const PROVIDERS = {
-gemini: { model: "gemini-2.5-flash"},
+gemini: { model: "gemini-3.8-flash"},
 openai: { model: "gpt-4o-mini"},
 anthropic: { model: "claude-sonnet-5-5"},
 };
