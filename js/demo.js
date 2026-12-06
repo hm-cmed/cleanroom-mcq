@@ -145,6 +145,9 @@ if (provider === "gemini") {
 const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
 method: "POST",
 headers: { "Content-Type": "application/json", "x-goog-api-key": key},
+// API キーに「ウェブサイトの制限」があると、送り元のサイト名（リファラー）がないリクエストは拒否される。
+// このページは既定でリファラーを送らないため、Gemini にだけサイトの名前（https://hm-cmed.github.io/ まで）を送る。
+referrerPolicy: "origin",
 body: JSON.stringify({
 contents: [{ parts: [{ text: prompt}]}],
 generationConfig: { responseMimeType: "application/json", temperature: 0.4},
