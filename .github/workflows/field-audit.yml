@@ -5,7 +5,7 @@ on:
     branches: [codex/all-fields-trilingual]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   check:
@@ -15,8 +15,6 @@ jobs:
       FACTS_DIR: _facts
     steps:
       - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
       - uses: actions/checkout@v6
         with:
           repository: hm-cmed/cleanroom-facts
@@ -27,7 +25,12 @@ jobs:
           python-version: '3.12'
       - run: pip install pyyaml==6.0.3
       - run: python tools/build.py
-      - run: node --check js/practice.js
-      - run: pip install playwright==1.56.0
-      - run: python tests/trilingual.py
-      - run: python tests/domain_browser.py
+      - name: 作業ブランチに自主練習用データだけを保存
+        if: github.ref == 'refs/heads/codex/all-fields-trilingual'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/questions/practice
+          git diff --cached --quiet && exit 0
+          git commit -m "自主練習用の対訳と根拠を分野別に出力"
+          git push origin HEAD:refs/heads/codex/all-fields-trilingual

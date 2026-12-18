@@ -3779,5 +3779,347 @@
       "translated_at": "2026-12-18",
       "source_hash": "49517a142574fc43"
     }
+  },
+  "NA-002": {
+    "ja": [
+      "医薬品の安全使用のための業務手順書",
+      "各医療機関が規模や特性に合わせて薬の安全な使用手順を定める文書"
+    ],
+    "en": [
+      "Medication safety procedures manual",
+      "Facility-specific document defining safe medication procedures according to local capacity and needs"
+    ],
+    "ko": [
+      "의약품 안전사용 업무지침서",
+      "각 의료기관의 규모와 특성에 맞추어 약의 안전한 사용 절차를 정한 문서"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "db6979489bf247e9"
+    }
+  },
+  "NA-004": {
+    "ja": [
+      "腹部聴診",
+      "腹部で視診の直後、腸蠕動を変え得る打診・触診より前に行う診察"
+    ],
+    "en": [
+      "Abdominal auscultation",
+      "Abdominal examination step after inspection and before percussion or palpation can alter peristalsis"
+    ],
+    "ko": [
+      "복부 청진",
+      "복부 시진 후 장운동에 영향을 줄 수 있는 타진·촉진보다 먼저 하는 진찰"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "49a5d8abd6b763b0"
+    }
+  },
+  "NA-006": {
+    "ja": [
+      "診療録",
+      "診療した医師が診療事項を遅滞なく記載する記録"
+    ],
+    "en": [
+      "Medical record",
+      "Record in which the physician promptly documents the care provided"
+    ],
+    "ko": [
+      "진료기록부",
+      "진료한 의사가 진료 사항을 지체 없이 기록하는 문서"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "255d732a6e3ce6cb"
+    }
+  },
+  "NA-007": {
+    "ja": [
+      "説明と理解を得る努力",
+      "日本の医療法で、医療者が患者に適切に説明し理解を得るよう努める責務"
+    ],
+    "en": [
+      "Explaining care and seeking understanding",
+      "Duty under Japanese medical law to explain care appropriately and seek the patient’s understanding"
+    ],
+    "ko": [
+      "설명 및 이해를 얻기 위한 노력",
+      "일본 의료법에서 의료인이 환자에게 적절히 설명하고 이해를 얻도록 노력하는 책무"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "fa168f582a154a64"
+    }
+  },
+  "NA-008": {
+    "ja": [
+      "手指衛生",
+      "患者に触れる前、無菌操作の前、体液曝露リスクの後などにWHOが求める行動"
+    ],
+    "en": [
+      "Hand hygiene",
+      "WHO practice before touching a patient, before aseptic tasks and after body fluid exposure risk"
+    ],
+    "ko": [
+      "손 위생",
+      "환자 접촉 전·무균 처치 전·체액 노출 위험 후 등에 WHO가 요구하는 행동"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "4f885567fab7dc28"
+    }
+  },
+  "NA-009": {
+    "ja": [
+      "与薬前の確認",
+      "薬剤・患者・使用部位などが適切かを実施前に確かめる行動"
+    ],
+    "en": [
+      "Pre-administration medication check",
+      "Verifying the drug, recipient and application site before giving medication"
+    ],
+    "ko": [
+      "투약 전 확인",
+      "약제·환자·적용 부위 등이 맞는지 투약 전에 살피는 행동"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "cb25729381b03397"
+    }
+  },
+  "NA-010": {
+    "ja": [
+      "小さすぎる血圧計カフ",
+      "上腕周囲に対するサイズの不適合で血圧が実際よりも高く測定される原因"
+    ],
+    "en": [
+      "Undersized blood pressure cuff",
+      "Cuff fit problem relative to arm circumference that overestimates blood pressure"
+    ],
+    "ko": [
+      "너무 작은 혈압계 커프",
+      "위팔 둘레에 맞지 않아 혈압이 실제보다 높게 측정되는 커프 문제"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "9b319271540652a9"
+    }
+  },
+  "NA-011": {
+    "ja": [
+      "口腔ケア",
+      "施設高齢者の肺炎予防を意識し、唾液中の細菌に着目して口内を清潔に保つ"
+    ],
+    "en": [
+      "Oral care",
+      "Maintains a clean mouth to address bacteria in saliva in pneumonia prevention for older residents"
+    ],
+    "ko": [
+      "구강간호",
+      "시설 노인의 폐렴 예방을 위해 침 속 세균에 주목하여 입안을 청결하게 유지한다"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "059a09c46e19a730"
+    }
+  },
+  "NA-012": {
+    "ja": [
+      "クリティカルシンキング",
+      "看護判断に向け患者情報を鵜呑みにせず、根拠を基に分析・解釈・評価する思考"
+    ],
+    "en": [
+      "Critical thinking",
+      "Analyzing, interpreting and evaluating patient information against evidence to guide nursing judgment"
+    ],
+    "ko": [
+      "비판적 사고",
+      "간호 판단을 위해 환자 정보를 그대로 받아들이지 않고 근거에 따라 분석·해석·평가하는 사고"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "0f733b754f3db28a"
+    }
+  },
+  "LV-013": {
+    "ja": [
+      "CART",
+      "難治性腹水に対し腹水を濾過・濃縮して再静注する方法"
+    ],
+    "en": [
+      "CART",
+      "Filtration, concentration and intravenous reinfusion of ascitic fluid for refractory ascites"
+    ],
+    "ko": [
+      "CART",
+      "난치성 복수를 여과·농축하여 정맥으로 다시 주입하는 방법"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "3263b782503e2f8f"
+    }
+  },
+  "LV-020": {
+    "ja": [
+      "MELDスコア",
+      "Child-Pugh分類と併記され、非代償性肝硬変の短期予後に有用なスコア"
+    ],
+    "en": [
+      "MELD score",
+      "Score cited alongside Child–Pugh for short-term prognosis in decompensated cirrhosis"
+    ],
+    "ko": [
+      "MELD 점수",
+      "Child-Pugh 분류와 함께 제시되며 비대상성 간경변의 단기 예후에 유용한 점수"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "957d04670f565c52"
+    }
+  },
+  "LV-052": {
+    "ja": [
+      "A型肝炎",
+      "主に糞口感染し平均潜伏期28日で慢性化しないウイルス性肝炎"
+    ],
+    "en": [
+      "Hepatitis A",
+      "Viral hepatitis spread mainly by the fecal–oral route with a mean incubation of 28 days and no chronic course"
+    ],
+    "ko": [
+      "A형 간염",
+      "주로 분변경구 전파되며 평균 잠복기 28일로 만성화되지 않는 바이러스간염"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "63f7392f3876920c"
+    }
+  },
+  "LV-064": {
+    "ja": [
+      "E型肝炎",
+      "潜伏期間2〜9週間、平均6週間で不顕性感染も多いウイルス性肝炎"
+    ],
+    "en": [
+      "Hepatitis E",
+      "Viral hepatitis with frequent asymptomatic infection and incubation of 2–9 weeks, averaging 6 weeks"
+    ],
+    "ko": [
+      "E형 간염",
+      "무증상 감염이 많고 잠복기가 2~9주로 평균 6주인 바이러스간염"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "fddcfdb279501c71"
+    }
+  },
+  "LV-072": {
+    "ja": [
+      "エキノコックス症",
+      "キツネや犬の糞便中の虫卵で汚染された食品・水を介し、主に肝や肺に病変を生じる"
+    ],
+    "en": [
+      "Echinococcosis",
+      "Eggs from fox or dog feces contaminate food or water, with lesions mainly in liver or lungs"
+    ],
+    "ko": [
+      "포충증",
+      "여우·개 분변의 충란으로 오염된 음식이나 물을 통해 감염되며 주로 간과 폐에 병변이 생긴다"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "9bb1917355fb773c"
+    }
+  },
+  "LV-080": {
+    "ja": [
+      "自己免疫性肝炎",
+      "抗核抗体や抗平滑筋抗体、IgG高値、組織でのinterface hepatitisなどが診断項目"
+    ],
+    "en": [
+      "Autoimmune hepatitis",
+      "Diagnostic features include antinuclear or smooth muscle antibodies, raised IgG and interface hepatitis"
+    ],
+    "ko": [
+      "자가면역간염",
+      "항핵항체 또는 항평활근항체·IgG 상승·경계면간염 등이 진단 항목이다"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "db85f2e6d42ed73e"
+    }
+  },
+  "LV-084": {
+    "ja": [
+      "Wilson病",
+      "ATP7Bの異常で胆汁への銅排泄が障害され、肝や脳などに銅が沈着する"
+    ],
+    "en": [
+      "Wilson disease",
+      "ATP7B alterations impair biliary copper excretion, leading to copper deposition in the liver and brain"
+    ],
+    "ko": [
+      "윌슨병",
+      "ATP7B 이상으로 구리의 담즙 배설이 저하되어 간과 뇌 등에 구리가 쌓인다"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "44e067d9e2d330eb"
+    }
+  },
+  "LV-088": {
+    "ja": [
+      "遺伝性ヘモクロマトーシス",
+      "肝・皮膚・膵・関節などに鉄が沈着し、肝硬変や糖尿病を来し得る"
+    ],
+    "en": [
+      "Hereditary hemochromatosis",
+      "Iron deposits in liver, skin, pancreas and joints and can lead to cirrhosis or diabetes"
+    ],
+    "ko": [
+      "유전성 혈색소침착증",
+      "간·피부·췌장·관절 등에 철이 쌓여 간경변이나 당뇨병을 일으킬 수 있다"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "ac281aac2f103435"
+    }
+  },
+  "LV-096": {
+    "ja": [
+      "DDW-J 2004スケール",
+      "CIOMS/RUCAMを参考に日本で薬物性肝障害の診断に提案された尺度"
+    ],
+    "en": [
+      "DDW-J 2004 scale",
+      "Japanese diagnostic scale for drug-induced liver injury modeled on CIOMS/RUCAM"
+    ],
+    "ko": [
+      "DDW-J 2004 척도",
+      "CIOMS/RUCAM을 참고해 일본에서 약물성 간손상 진단에 제안한 척도"
+    ],
+    "translation": {
+      "method": "machine",
+      "translated_at": "2026-12-18",
+      "source_hash": "4c86d8ec181bd540"
+    }
   }
 }

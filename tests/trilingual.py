@@ -27,11 +27,11 @@ def check(browser, url):
     fits()
     page.locator("#field").select_option("看護")
     click("選択解除")
-    page.locator('input[value="NA"]').check()
+    page.locator('input[value="AG"]').check()
     click("練習を始める")
     expect(page.locator(".option")).to_have_count(5)
     item = last()["order"][0]
-    assert item["id"].startswith("NA-")
+    assert item["id"].startswith("AG-")
     key = item["ids"].index(item["id"])
     page.locator(".option").nth(key).click()
     for lang in ("en","ko","ja"):
