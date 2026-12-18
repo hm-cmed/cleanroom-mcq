@@ -2,10 +2,19 @@
 
 事実カード（hm-cmed/cleanroom-facts）から作った5択問題を、ブラウザだけで解答・自動採点・解説するサイト。利用者も保守する人も、プログラミングの初心者を想定する。
 
+## 多職種の自主練習
+
+- `index.html` は日英韓の自主練習・作問（`js/practice.js`、`js/i18n.js`）。従来版は `standard.html`。両方で外部通信を禁止する。
+- `practice/` の対訳と関連領域グループを `tools/practice.py` が照合し、`data/questions/practice/` に出力する。原文の変更時は古い項目の出題を止め、数値の不一致ではビルドを止める。カードの原文は要点と区別して表示する。
+- 2026-12-18の作成者確認（全カード出典照合済み、状態欄の更新待ち）は事実票の版 `3997200` に限定して表示。従来の問題の照合ルールと監修情報は変更しない。自己学習の下書きを監修済みと扱わない。ブラウザテストに `python tests/trilingual.py` を含める。
+
 ## 構成
 
-- ビルド不要の静的ファイル（`index.html`、`js/app.js`、`js/config.js`、`css/style.css`、`data/questions.js`）を GitHub Pages で公開する。
-- 問題の原本は `items/*.yaml`。`python tools/build.py` で事実票と照合し、`data/questions.js` を作る。`data/questions.js` は手で書き換えない。
+- ビルド不要の静的ファイル（`index.html`、`js/app.js`、`js/config.js`、`css/style.css`、`data/questions/`）を GitHub Pages で公開する。
+- 問題の原本は `items/<接頭辞>.yaml`。`python tools/build.py` で事実票と照合し、`data/questions/` を作る。`data/questions/` は手で書き換えない。
+- `data/questions/index.js` は領域ごとの件数・監修済みの数と選定用の索引。問題本文と根拠は `data/questions/<接頭辞>.js` に分け、出題・再開時に必要なものだけ同一サイトの script として読み込む。ビルドと監修反映の両方でフォルダごと更新する。
+- 分野は `tools/build.py` の `practice_fields` で分類する。学年別の選定・不足分の補充は医学限定。PT・OT共通は両方に表示する。既存の消化器40問は ES・GD・IN・LV の各001〜010を使用済み。
+- 変更時は `python tools/build.py` と、Chrome・Playwright がある環境で `python tests/domain_browser.py` を実行する。
 
 ## 守ること
 

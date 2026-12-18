@@ -1,0 +1,117 @@
+# 胃・十二指腸 5択問題（試作）
+# 書き方は README の「問題の書き方」を参照。
+#   ask: true  → 「正しいのはどれか」（truth: true の選択肢が正答。1つだけ）
+#   ask: false → 「誤っているのはどれか」（truth: false の選択肢が正答。1つだけ）
+#   各選択肢の fact は、その選択肢の正誤を決める事実カードのID（cleanroom-facts）。
+#   解説は、ビルド時に事実カードの主張文から自動で作る（ここには書かない）。
+#   status: draft（監修前） / approved（監修済み） / retired（廃止）。approved は人間だけが付ける。
+
+- id: Q-GD-001
+  ask: true
+  stem: 機能性ディスペプシア（FD）について正しいのはどれか。
+  options:
+    - {text: FDと慢性胃炎は同じ概念である。, truth: false, fact: GD-003}
+    - {text: 日本のガイドライン2021では、FDの診断に上部消化管内視鏡は必須ではない。, truth: true, fact: GD-008}
+    - {text: FDは生命予後を悪化させる。, truth: false, fact: GD-017}
+    - {text: 粘膜保護薬はFDの標準治療である。, truth: false, fact: GD-015}
+    - {text: 三環系抗うつ薬はFDの一次治療である。, truth: false, fact: GD-014}
+  status: draft
+
+- id: Q-GD-002
+  ask: false
+  stem: 日本のガイドライン2021における機能性ディスペプシア（FD）の治療について誤っているのはどれか。
+  options:
+    - {text: 初期治療としてPPIの使用が強く推奨されている。, truth: true, fact: GD-009}
+    - {text: アコチアミドの使用が強く推奨されている。, truth: true, fact: GD-011}
+    - {text: 六君子湯の使用が強く推奨されている。, truth: true, fact: GD-012}
+    - {text: 5-HT4受容体作動薬は一次治療として強く推奨されている。, truth: false, fact: GD-013}
+    - {text: 良好な医師患者関係は治療に有用とされる。, truth: true, fact: GD-016}
+  status: draft
+
+- id: Q-GD-003
+  ask: true
+  stem: 早期胃癌の内視鏡治療について正しいのはどれか。
+  options:
+    - {text: 印環細胞癌は分化型として扱う。, truth: false, fact: GD-036}
+    - {text: 未分化型の早期胃癌は、大きさにかかわらず内視鏡切除の適応外である。, truth: false, fact: GD-037}
+    - {text: eCuraC-1と判定されたら、全例で追加の外科切除が必要である。, truth: false, fact: GD-040}
+    - {text: 潰瘍所見のない（UL0）cT1aの分化型で長径2 cm以下の病変は、EMRまたはESDの絶対適応である。, truth: true, fact: GD-037}
+    - {text: 内視鏡切除後にH. pyloriを除菌すれば、内視鏡による経過観察は不要である。, truth: false, fact: GD-041}
+  status: draft
+
+- id: Q-GD-004
+  ask: true
+  stem: 切除不能進行・再発胃癌の薬物療法について正しいのはどれか。
+  options:
+    - {text: 免疫染色1+であればHER2陽性と判定する。, truth: false, fact: GD-053}
+    - {text: ゾルベツキシマブはHER2陽性胃癌に用いる。, truth: false, fact: GD-056}
+    - {text: HER2陽性例では、病勢が進行した後もトラスツズマブを継続する。, truth: false, fact: GD-059}
+    - {text: 化学療法によって多くの例が治癒する。, truth: false, fact: GD-060}
+    - {text: 一次化学療法を始める前に、HER2、CLDN18、PD-L1（CPS）、MSI/MMRを測定することが望ましい。, truth: true, fact: GD-052}
+  status: draft
+
+- id: Q-GD-005
+  ask: true
+  stem: 消化管間質腫瘍（GIST）について正しいのはどれか。
+  options:
+    - {text: 発生部位で最も多いのは胃である。, truth: true, fact: GD-065}
+    - {text: KITが陰性であればGISTは否定できる。, truth: false, fact: GD-063}
+    - {text: 切除の際は系統的なリンパ節郭清を行う。, truth: false, fact: GD-067}
+    - {text: 再発高リスク例の完全切除後のイマチニブ補助療法は、1年間投与が標準である。, truth: false, fact: GD-069}
+    - {text: PDGFRA D842V変異をもつGISTにはイマチニブがよく効く。, truth: false, fact: GD-064}
+  status: draft
+
+- id: Q-GD-006
+  ask: true
+  stem: 薬剤に関連した胃・十二指腸の粘膜傷害について正しいのはどれか。
+  options:
+    - {text: NSAID潰瘍は、原則としてNSAIDを続けたまま治療する。, truth: false, fact: GD-022}
+    - {text: 低用量アスピリン関連の潰瘍は、低用量アスピリンを続けたままPPIを併用して治療することが強く推奨されている。, truth: true, fact: GD-023}
+    - {text: 出血性潰瘍の既往がある患者では、選択的COX-2阻害薬に変更すれば酸分泌抑制薬は不要である。, truth: false, fact: GD-020}
+    - {text: 人工呼吸管理中の重症患者へのPPIの予防投与は、90日死亡率を低下させた。, truth: false, fact: GD-092}
+    - {text: NSAIDによる胃粘膜傷害は胃体部に多い。, truth: false, fact: GD-090}
+  status: draft
+
+- id: Q-GD-007
+  ask: true
+  stem: 胃切除後のダンピング症候群について正しいのはどれか。
+  options:
+    - {text: 早期ダンピング症候群の主な原因は低血糖である。, truth: false, fact: GD-074}
+    - {text: 胃全摘術の後にだけ起こる。, truth: false, fact: GD-076}
+    - {text: 後期ダンピング症候群は、食後の反応性の低血糖を特徴とする。, truth: true, fact: GD-075}
+    - {text: 食事中に水分を多く摂るよう指導する。, truth: false, fact: GD-078}
+    - {text: 食事療法で改善しない場合は、再手術が標準である。, truth: false, fact: GD-079}
+  status: draft
+
+- id: Q-GD-008
+  ask: true
+  stem: アニサキス症について正しいのはどれか。
+  options:
+    - {text: 酢で締めれば幼虫は死滅する。, truth: false, fact: GD-083}
+    - {text: 主な症状は下痢である。, truth: false, fact: GD-082}
+    - {text: 新鮮な魚の刺身であれば感染の心配はない。, truth: false, fact: GD-081}
+    - {text: 日本での発生はまれで、年間数十件程度である。, truth: false, fact: GD-084}
+    - {text: −20℃で24時間以上冷凍すると予防できる。, truth: true, fact: GD-083}
+  status: draft
+
+- id: Q-GD-009
+  ask: true
+  stem: 胃ポリープについて正しいのはどれか。
+  options:
+    - {text: 散発性の胃底腺ポリープは前癌病変として全例切除する。, truth: false, fact: GD-086}
+    - {text: 過形成性ポリープは癌化しない。, truth: false, fact: GD-087}
+    - {text: 胃腺腫は胃癌の前駆病変であり、完全切除が勧められる。, truth: true, fact: GD-088}
+    - {text: H. pyloriを除菌しても過形成性ポリープは退縮しない。, truth: false, fact: GD-087}
+    - {text: PPI内服中に胃粘膜の変化を認めたら、必ずPPIを中止する。, truth: false, fact: GD-089}
+  status: draft
+
+- id: Q-GD-010
+  ask: true
+  stem: 十二指腸憩室について正しいのはどれか。
+  options:
+    - {text: 見つかれば切除する。, truth: false, fact: GD-094}
+    - {text: 大多数は症状を伴う。, truth: false, fact: GD-093}
+    - {text: 頻度は年齢と関係しない。, truth: false, fact: GD-093}
+    - {text: Lemmel症候群は総胆管結石による閉塞性黄疸である。, truth: false, fact: GD-095}
+    - {text: 多くは十二指腸乳頭の周囲にある。, truth: true, fact: GD-093}
+  status: draft

@@ -7,7 +7,7 @@
   "use strict";
 
   const C = window.MCQ_CONFIG || {};
-  const D = window.MCQ_DATA || { items: [], facts: {}, domains: {} };
+  const D = window.MCQ_INDEX || { items: [], domains: {} };
   const LETTERS = ["a", "b", "c", "d", "e"];
   const STORE_KEY = "crmcq.session.v1";
   const FORMAT = "crmcq-session";
@@ -18,6 +18,50 @@
   const PROFILES = Array.isArray(C.gradeProfiles) && C.gradeProfiles.length ? C.gradeProfiles : [{ id: "all", label: "指定なし", core: 0.5 }];
   const DOMAIN_ORDER = Object.keys(D.domains || {});
   const app = document.getElementById("app");
+
+  // 一覧や配分の確認には索引だけを使い、出題・再開時に必要な領域を読み込む。
+  const catalog = D.catalog || {};
+  const visibleCount = (code) => C.showDrafts ? catalog[code].total : catalog[code].approved;
+  const medical = ITEMS.filter((it) => catalog[it.domain].fields.includes("医学"));
+  const facts = new Map();
+  const loads = new Map();
+  const registered = new Set();
+  window.MCQ_REGISTER = (code, version, payload) => {
+    if (!catalog[code] || version !== catalog[code].version) return;
+    const rows = payload.items;
+    if (rows.length !== catalog[code].total || new Set(rows.map((it) => it.id)).size !== rows.length) return;
+    const visible = rows.filter((it) => BY_ID.has(it.id));
+    if (visible.length !== visibleCount(code) || !visible.every((it) =>
+      it.domain === code && BY_ID.get(it.id).domain === code && it.status === BY_ID.get(it.id).status &&
+      it.options.length === 5 && it.options.every((o) => payload.facts[o.fact]))) return;
+    for (const it of visible) BY_ID.set(it.id, it);
+    for (const [id, fact] of Object.entries(payload.facts)) facts.set(id, fact);
+    registered.add(code);
+  };
+
+  function loadDomain(code) {
+    if (loads.has(code)) return loads.get(code);
+    if (!/^[A-Z]{2}$/.test(code) || !catalog[code]?.version) return Promise.reject(new Error(code));
+    const request = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = `data/questions/${code}.js?v=${catalog[code].version}`;
+      script.onload = () => registered.has(code) ? resolve() : reject(new Error(code));
+      script.onerror = () => reject(new Error(code));
+      document.head.append(script);
+    }).catch((err) => {
+      loads.delete(code);
+      throw err;
+    });
+    loads.set(code, request);
+    return request;
+  }
+
+  // 読み込みに失敗した場合は中断中の記録を上書きしない。
+  let pending = null;
+  function openSession(session) {
+    pending = session;
+    location.hash = session.finished ? "#/result" : "#/quiz";
+  }
 
   /* ---------- 小さな道具 ---------- */
   function h(tag, attrs, ...kids) {
@@ -103,7 +147,7 @@
     if (!src || typeof src !== "object" || !Array.isArray(src.order)) return null;
     const order = [];
     const seen = new Set();
-    for (const id of src.order.slice(0, 2000)) {
+    for (const id of src.order.slice(0, Math.max(2000, ITEMS.length))) {
       if (typeof id === "string" && BY_ID.has(id) && !seen.has(id)) { order.push(id); seen.add(id); }
     }
     if (!order.length) return null;
@@ -115,7 +159,7 @@
       perm[id] = isPerm(p) ? p.map(Number) : [0, 1, 2, 3, 4];
       const a = src.answers && Object.prototype.hasOwnProperty.call(src.answers, id) ? src.answers[id] : null;
       if (a && Number.isInteger(a.choice) && a.choice >= 0 && a.choice < 5) {
-        answers[id] = { choice: a.choice, correct: a.choice === BY_ID.get(id).key, at: typeof a.at === "string" ? a.at.slice(0, 40) : "" };
+        answers[id] = { choice: a.choice, at: typeof a.at === "string" ? a.at.slice(0, 40) : "" };
       }
     }
     const st = src.settings || {};
@@ -233,7 +277,7 @@
     const part = (label, strata, key, count, weightOf) => {
       if (count <= 0) return;
       const groups = new Map();
-      for (const it of ITEMS) {
+      for (const it of medical) {
         if (!it[key] || used.has(it.id)) continue;
         if (!groups.has(it[key])) groups.set(it[key], []);
         groups.get(it[key]).push(it.id);
@@ -254,7 +298,7 @@
     part("コアカリ", CUR.core || [], "cc", nCore, (id) => (BY_ID.get(id).basic ? 2 : 1));
     part("ブループリント", CUR.blueprint || [], "bp", n - ids.length, (id) => LEVEL_W[BY_ID.get(id).level] || 1);
     if (ids.length < n) {   // どちらにも分類できない問題で埋める
-      const rest = shuffle(ITEMS.filter((it) => !used.has(it.id)).map((it) => it.id)).slice(0, n - ids.length);
+      const rest = shuffle(medical.filter((it) => !used.has(it.id)).map((it) => it.id)).slice(0, n - ids.length);
       if (rest.length) { ids.push(...rest); rows.push({ part: "その他", label: "分類外の問題", n: rest.length }); }
     }
     return { label: profile.label, core, rows, ids };
@@ -266,7 +310,7 @@
     if (!drafts) return null;
     return h("p", { class: "notice" },
       h("strong", { text: "試作版：" }),
-      `${ITEMS.length}問のうち${drafts}問は、専門医による監修の前の問題です。学習の参考にとどめ、誤りに気づいたらお知らせください。`);
+      `${ITEMS.length}問のうち${drafts}問は、監修前です。学習の参考にとどめ、誤りに気づいたらお知らせください。`);
   }
   function button(label, onclick, cls = "btn") {
     return h("button", { type: "button", class: cls, onclick }, label);
@@ -278,7 +322,7 @@
     window.scrollTo(0, 0);
   }
   function sourceLine(factId) {
-    const f = (D.facts || {})[factId];
+    const f = facts.get(factId);
     if (!f) return null;
     const link = f.doi ? safeUrl("https://doi.org/" + encodeURI(f.doi)) : safeUrl(f.url);
     return h("p", { class: "source" },
@@ -289,46 +333,81 @@
 
   /* ---------- ホーム ---------- */
   function viewHome() {
-    const counts = new Map();
-    for (const it of ITEMS) counts.set(it.domain, (counts.get(it.domain) || 0) + 1);
-    const domains = DOMAIN_ORDER.filter((d) => counts.get(d));
-
-    const domainBoxes = domains.map((d) =>
-      h("label", { class: "check" }, h("input", { type: "checkbox", name: "domain", value: d, checked: true }),
-        ` ${domainName(d)}`, h("span", { class: "count", text: `${counts.get(d)}問` })));
-    const countSel = h("select", { id: "count" },
-      [10, 20].filter((n) => n < ITEMS.length).map((n) => h("option", { value: n, text: `${n}問` })),
-      h("option", { value: "all", text: "すべて", selected: true }));
+    const fields = [...new Set(DOMAIN_ORDER.flatMap((code) => catalog[code].fields))];
+    const inField = (field) => DOMAIN_ORDER.filter((code) => catalog[code].fields.includes(field));
+    const totalFor = (field) => inField(field).reduce((n, code) => n + visibleCount(code), 0);
+    const fieldSel = h("select", { id: "practiceField" }, fields.map((field) =>
+      h("option", { value: field, text: field + (totalFor(field) ? `（${totalFor(field)}問）` : "（準備中）") })));
+    fieldSel.value = fields.find(totalFor);
+    const boxes = h("div", { class: "checks" });
+    const upcoming = h("details", { class: "upcoming small" });
+    const tally = h("p", { class: "tally", role: "status" });
+    const countSel = h("select", { id: "count" });
+    const startButton = button("練習を始める", start, "btn primary big");
+    const selectAll = button("すべて選ぶ", () => toggleAll(true), "btn ghost");
+    const clearAll = button("選択を解除", () => toggleAll(false), "btn ghost");
+    const inputs = () => [...boxes.querySelectorAll("input")];
+    const selectedCodes = () => inputs().filter((el) => el.checked).map((el) => el.value);
+    function toggleAll(checked) {
+      for (const el of inputs()) el.checked = checked;
+      updateCount();
+    }
+    function updateCount() {
+      const selected = selectedCodes();
+      const n = selected.reduce((sum, code) => sum + visibleCount(code), 0);
+      const approved = selected.reduce((sum, code) => sum + catalog[code].approved, 0);
+      tally.textContent = n ? `${selected.length}領域・計${n}問（監修済み ${approved}問）`
+        : inputs().length ? "領域を1つ以上選んでください。" : "この分野の問題は準備中です。別の分野を選んでください。";
+      const previous = countSel.value;
+      countSel.replaceChildren(...[5, 10, 20, 40].filter((k) => k < n).map((k) =>
+        h("option", { value: k, text: `${k}問` })), h("option", { value: "all", text: n ? `すべて（${n}問）` : "選択なし" }));
+      countSel.value = Number(previous) > 0 && Number(previous) < n ? previous : "all";
+      countSel.disabled = startButton.disabled = clearAll.disabled = !n;
+      selectAll.disabled = selected.length === inputs().length;
+    }
+    function showDomains() {
+      const codes = inField(fieldSel.value);
+      const empty = codes.filter((code) => !visibleCount(code));
+      upcoming.hidden = !empty.length;
+      upcoming.open = false;
+      upcoming.replaceChildren(h("summary", { text: `準備中の領域（${empty.length}）` }),
+        h("p", { text: empty.map((code) => `${domainName(code)}（${code}）`).join("、") }));
+      boxes.replaceChildren(...codes.filter(visibleCount).map((code) =>
+        h("label", { class: "check" },
+          h("input", { type: "checkbox", name: "domain", value: code, checked: true, onchange: updateCount }),
+          h("span", {}, domainName(code), h("small", { class: "prefix", text: code })),
+          h("span", { class: "count", text: `${visibleCount(code)}問` }))));
+      updateCount();
+    }
+    fieldSel.addEventListener("change", showDomains);
+    showDomains();
     const fbEach = h("input", { type: "radio", name: "feedback", value: "each", checked: true });
     const fbEnd = h("input", { type: "radio", name: "feedback", value: "end" });
     const shuffleBox = h("input", { type: "checkbox", id: "shuffle", checked: true });
-    const msg = h("p", { class: "error", role: "alert" });
-
     function start() {
-      const picked = domainBoxes.map((l) => l.querySelector("input")).filter((i) => i.checked).map((i) => i.value);
-      if (!picked.length) { msg.textContent = "出題する領域を1つ以上選んでください。"; return; }
-      let pool = shuffle(ITEMS.filter((it) => picked.includes(it.domain)).map((it) => it.id));
+      const picked = selectedCodes();
+      if (!picked.length) return;
+      let pool = ITEMS.filter((it) => picked.includes(it.domain)).map((it) => it.id);
+      if (shuffleBox.checked) pool = shuffle(pool);
       if (countSel.value !== "all") pool = pool.slice(0, Number(countSel.value));
       const sh = shuffleBox.checked;
-      S = {
+      openSession({
         v: 1, id: stamp(), started: now(), updated: now(),
         settings: { feedback: fbEnd.checked ? "end" : "each", shuffle: sh },
         order: pool,
         perm: Object.fromEntries(pool.map((id) => [id, sh ? shuffle([0, 1, 2, 3, 4]) : [0, 1, 2, 3, 4]])),
         answers: {}, pos: 0, finished: false
-      };
-      store.save(S);
-      location.hash = "#/quiz";
+      });
     }
 
     // 学年に合わせた「おまかせ出題」
     const gradeSel = h("select", { id: "grade" }, PROFILES.map((p, i) => h("option", { value: i, text: p.label, selected: i === PROFILES.length - 2 || null })));
-    const nInput = h("input", { type: "number", id: "planN", min: 1, max: ITEMS.length, value: Math.min(20, ITEMS.length), inputmode: "numeric" });
+    const nInput = h("input", { type: "number", id: "planN", min: 1, max: medical.length, value: Math.min(20, medical.length), inputmode: "numeric" });
     const planFb = h("select", { id: "planFb" }, h("option", { value: "each", text: "1問ごと" }), h("option", { value: "end", text: "最後にまとめて" }));
     const planBox = h("div", { class: "plan", "aria-live": "polite" });
     let plan = null;
     function preview() {
-      const n = Math.max(1, Math.min(ITEMS.length, Number.parseInt(nInput.value, 10) || 0));
+      const n = Math.max(1, Math.min(medical.length, Number.parseInt(nInput.value, 10) || 0));
       nInput.value = n;
       const prof = PROFILES[Number(gradeSel.value)] || PROFILES[0];
       plan = makePlan(prof, n);
@@ -342,18 +421,16 @@
         h("div", { class: "actions" }, button("この内容で始める", () => {
           const sh = true;
           const order = shuffle(plan.ids);
-          S = { v: 1, id: stamp(), started: now(), updated: now(),
+          openSession({ v: 1, id: stamp(), started: now(), updated: now(),
             settings: { feedback: planFb.value === "end" ? "end" : "each", shuffle: sh },
             plan: { label: plan.label, core: plan.core, rows: plan.rows },
             order, perm: Object.fromEntries(order.map((id) => [id, shuffle([0, 1, 2, 3, 4])])),
-            answers: {}, pos: 0, finished: false };
-          store.save(S);
-          location.hash = "#/quiz";
+            answers: {}, pos: 0, finished: false });
         }, "btn primary big"), button("選び直す", preview)));
     }
     const planCard = h("section", { class: "card" },
-      h("h2", { text: "学年に合わせて出題する（おまかせ）" }),
-      h("p", { class: "muted", text: "1〜4年生はモデル・コア・カリキュラム、5年生以上は医師国家試験ブループリントの配分に近づくように、問題を自動で選びます。" }),
+      h("h2", { text: "医学の学年別に練習する（おまかせ）" }),
+      h("p", { class: "muted", text: "上の領域選択にかかわらず、医学の全領域から選びます。1〜4年生はコアカリ、5年生はコアカリと国試、6年生以上は国試の配分が目安です。" }),
       h("div", { class: "row" },
         h("label", { class: "field" }, "学年", gradeSel),
         h("label", { class: "field" }, "問題数", nInput),
@@ -371,17 +448,14 @@
         let s = null;
         try { s = validateSession(safeParse(text)); } catch (e) { s = null; }
         if (!s) { fileMsg.textContent = "このファイルからは再開できません。このサイトで保存した「再開用ファイル」を選んでください。"; return; }
-        S = s;
-        store.save(S);
-        location.hash = S.finished ? "#/result" : "#/quiz";
-      });
+        openSession(s);
+      }).catch(() => { fileMsg.textContent = "ファイルを読み込めませんでした。"; });
     });
 
     const resume = S && !S.finished ? (() => {
-      const sm = summary(S);
       return h("section", { class: "card resume" },
         h("h2", { text: "前回の続き" }),
-        h("p", { text: `${fmtDate(S.started)} に始めた ${sm.total}問のうち ${sm.answered}問に解答済み（正解 ${sm.correct}問）です。` }),
+        h("p", { text: `${fmtDate(S.started)} に始めた ${S.order.length}問のうち ${Object.keys(S.answers).length}問に解答済みです。` }),
         h("div", { class: "actions" },
           button("続きから解く", () => { location.hash = "#/quiz"; }, "btn primary"),
           button("成績を見る・保存する", () => { location.hash = "#/suspend"; }),
@@ -392,23 +466,24 @@
 
     setView("はじめる",
       h("section", { class: "hero" },
-        h("h1", {}, C.appName || "5択ドリル", h("span", { class: "hero-sub", text: C.subtitle || "" })),
-        h("p", { class: "lead", text: "医学教育モデル・コア・カリキュラムと医師国家試験出題基準に対応づけた5択問題です。1問ごとに自動で採点し、すべての選択肢に根拠つきの解説を表示します。" }),
+        h("h1", {}, C.appName || "5択ドリル", h("span", { class: "hero-sub", text: `${ITEMS.length}問` })),
+        h("p", { class: "lead", text: "分野と領域を選んで、5択問題を解きましょう。解答後に、5つの選択肢それぞれの根拠と出典を確認できます。" }),
         h("p", { class: "lead small", text: "解答の記録はこのブラウザの中だけに保存され、外部には送られません。途中でやめるときは、成績と再開用のファイルを保存できます。" })),
       draftNotice(),
       resume,
-      planCard,
-      h("section", { class: "card" },
-        h("h2", { text: "領域と問題数を自分で選ぶ" }),
-        h("fieldset", {}, h("legend", { text: "出題する領域" }), h("div", { class: "checks" }, domainBoxes)),
+      h("section", { class: "card practice" },
+        h("h2", { text: "分野・領域を選んで練習する" }),
+        h("label", { class: "field" }, "分野", fieldSel),
+        h("fieldset", {}, h("legend", { text: "領域（複数選択可）" }),
+          boxes, upcoming, h("div", { class: "actions" }, selectAll, clearAll), tally),
         h("div", { class: "row" },
           h("label", { class: "field" }, "出題数", countSel),
           h("fieldset", { class: "field" }, h("legend", { text: "解説を見るタイミング" }),
             h("label", { class: "radio" }, fbEach, " 1問ごと"),
             h("label", { class: "radio" }, fbEnd, " 最後にまとめて（模擬試験向け）"))),
         h("label", { class: "check" }, shuffleBox, " 問題と選択肢の順番を毎回入れ替える"),
-        msg,
-        h("div", { class: "actions" }, button("はじめる", start, "btn primary big"))),
+        h("div", { class: "actions" }, startButton)),
+      medical.length ? planCard : null,
       h("section", { class: "card subtle" },
         h("h2", { text: "保存したファイルから再開する" }),
         h("p", { text: "別の端末やブラウザで解いた続きは、「再開用ファイル（.json）」を選ぶと再開できます。" }),
@@ -492,10 +567,11 @@
       h("article", { class: "card question" },
         h("p", { class: "meta" },
           h("span", { class: "tag", text: domainName(it.domain) }),
-          it.kokushi ? h("span", { class: "tag light", text: it.kokushi }) : null,
+          showFeedback && it.kokushi ? h("span", { class: "tag light", text: it.kokushi }) : null,
           it.status !== "approved" ? h("span", { class: "tag warn", text: "監修前" }) : h("span", { class: "tag ok", text: "監修済み" }),
           h("span", { class: "qid", text: it.id })),
-        h("h1", { class: "stem", text: it.stem }),
+        h("h1", { class: "stem" }, it.ask ? it.stem : it.stem.split(/(誤っている)/).map(
+          (part) => part === "誤っている" ? h("strong", { class: "negative", text: part }) : part)),
         h("div", { class: "options", role: "radiogroup", "aria-label": "選択肢" }, optButtons),
         feedback,
         actions),
@@ -513,7 +589,7 @@
       h("p", { class: "verdict", text: ok ? "正解です" : `不正解です（正答は ${LETTERS[perm.indexOf(it.key)]}）` }),
       h("ol", { class: "explain" }, perm.map((orig, i) => {
         const o = it.options[orig];
-        const f = (D.facts || {})[o.fact] || {};
+        const f = facts.get(o.fact) || {};
         const marks = [];
         if (orig === it.key) marks.push(h("span", { class: "mark key", text: "正答" }));
         if (orig === done.choice) marks.push(h("span", { class: "mark you", text: "あなたの解答" }));
@@ -564,7 +640,7 @@
             h("td", { class: "num" }, h("span", { class: "minibar" }, h("span", { "data-w": pct(g.ok, g.n) })), ` ${pct(g.ok, g.n)}%`)))))));
     if (!sm.answered) return null;
     const frag = document.createDocumentFragment();
-    frag.append(table("領域別", sm.byDomain, domainName), table("医師国家試験出題基準の項目別", sm.byKokushi, (k) => k));
+    frag.append(table("領域別", sm.byDomain, domainName), table("出題基準の項目別", sm.byKokushi, (k) => k));
     queueMicrotask(() => app.querySelectorAll(".minibar > span").forEach((s) => { s.style.width = s.dataset.w + "%"; }));
     return frag;
   }
@@ -628,7 +704,7 @@
     const sections = DOMAIN_ORDER.filter((d) => byDomain.has(d)).map((d) => h("section", { class: "card" },
       h("h2", { text: `${domainName(d)}（${[...byDomain.get(d).values()].reduce((a, b) => a + b, 0)}問）` }),
       h("div", { class: "table-wrap" }, h("table", {},
-        h("thead", {}, h("tr", {}, h("th", { text: "医師国家試験出題基準（令和6年版）の項目" }), h("th", { text: "問題数" }))),
+        h("thead", {}, h("tr", {}, h("th", { text: "出題基準の項目" }), h("th", { text: "問題数" }))),
         h("tbody", {}, [...byDomain.get(d).entries()].sort((a, b) => a[0].localeCompare(b[0], "ja"))
           .map(([k, n]) => h("tr", {}, h("td", { text: k }), h("td", { class: "num", text: n }))))))));
     const missing = DOMAIN_ORDER.filter((d) => !byDomain.has(d)).map(domainName);
@@ -649,8 +725,8 @@
     setView("出題範囲",
       h("section", { class: "card" },
         h("h1", { text: "出題範囲" }),
-        h("p", { text: `現在の問題は ${ITEMS.length}問です。各問題は、正答の根拠となる事実カードに付けた医師国家試験出題基準（令和6年版）と医学教育モデル・コア・カリキュラム（令和4年度改訂版）の番号で分類しています。` }),
-        missing.length ? h("p", { class: "muted", text: `準備中の領域：${missing.join("、")}` }) : null,
+        h("p", { text: `現在の問題は ${ITEMS.length}問です。医学の問題は、正答の根拠となる事実カードに付けた医師国家試験出題基準（令和6年版）と医学教育モデル・コア・カリキュラム（令和4年度改訂版）の番号で分類しています。` }),
+        missing.length ? h("details", { class: "upcoming" }, h("summary", { text: `準備中の領域（${missing.length}）` }), h("p", { text: missing.join("、") })) : null,
         unchecked ? h("p", { class: "notice", text: "ブループリントの割合と出題基準の項目一覧は、原本との照合が済むまで暫定値です。" }) : null),
       ratioTable("医師国家試験ブループリント（5年生以上の配分）",
         "医学各論の大項目の出題割合（設計表）に、小項目のレベル（a=3、b=2、c=1）を掛けた目安です。大項目の下の割合は設計表にないため、レベルの重みは当サイトの仮定です。", CUR.blueprint),
@@ -697,17 +773,48 @@
   /* ---------- 画面の切り替え ---------- */
   let keyHandler = null;
   document.addEventListener("keydown", (e) => { if (keyHandler) keyHandler(e); });
-  function route() {
+  let navigation = 0;
+  async function route() {
+    const ticket = ++navigation;
     keyHandler = null;
     const r = (location.hash || "#/").replace(/^#/, "");
     for (const a of document.querySelectorAll(".nav a")) a.classList.toggle("active", a.getAttribute("href") === "#" + r);
+    if (!D.catalog) {
+      setView("読み込みエラー", h("p", { class: "notice", text: "問題一覧を読み込めませんでした。ページを再読み込みしてください。" }));
+      return;
+    }
+    if (r === "/about") return viewAbout();
+    if (r === "/blueprint") return viewBlueprint();
     if (!ITEMS.length) { setView("準備中", h("p", { class: "notice", text: "公開できる問題がまだありません。" })); return; }
+    if (!["/quiz", "/suspend", "/result"].includes(r)) {
+      pending = null;
+      return viewHome();
+    }
+    const session = pending || S;
+    if (!session) { location.hash = "#/"; return; }
+    const codes = new Set(session.order.map((id) => BY_ID.get(id).domain));
+    if ([...codes].some((code) => !registered.has(code))) {
+      setView("読み込み中", h("p", { role: "status", text: "問題を読み込んでいます…" }));
+    }
+    try {
+      await Promise.all([...codes].map(loadDomain));
+    } catch {
+      if (ticket !== navigation) return;
+      setView("読み込みエラー", h("section", { class: "card" },
+        h("h1", { text: "問題を読み込めませんでした" }),
+        h("p", { role: "alert", text: "保存済みの記録はそのままです。再試行するか、ページを再読み込みしてください。" }),
+        h("div", { class: "actions" }, button("もう一度読み込む", route, "btn primary"), h("a", { href: "#/" }, "はじめの画面へ"))));
+      return;
+    }
+    if (ticket !== navigation) return;
+    // 正答は索引に含めず、保存済みの選択を読み込んだ問題で採点し直す。
+    for (const [id, answer] of Object.entries(session.answers)) answer.correct = answer.choice === BY_ID.get(id).key;
+    S = session;
+    if (pending) store.save(S);
+    pending = null;
     if (r === "/quiz") viewQuiz();
     else if (r === "/suspend") viewSuspend();
-    else if (r === "/result") viewResult();
-    else if (r === "/blueprint") viewBlueprint();
-    else if (r === "/about") viewAbout();
-    else viewHome();
+    else viewResult();
   }
   window.addEventListener("hashchange", route);
   renderFooter();

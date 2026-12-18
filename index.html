@@ -5,31 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'none'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="著作権に配慮したクリーンルーム方式の事実カードから作った、消化器の5択問題。ブラウザだけで解答・自動採点・解説が受けられます。">
-<title>クリーンルーム5択ドリル｜消化器</title>
+<meta name="description" content="著作権に配慮したクリーンルーム方式の事実カードから作った、多職種の自主練習用5択問題。ブラウザだけで解答・自動採点・解説が受けられます。">
+<title>クリーンルーム5択ドリル｜日本語・English・한국어</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23165a5a'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/practice.css">
 </head>
-<body>
+<body class="workbench">
 <header class="site-header">
-  <div class="wrap header-row">
-    <a class="brand" href="#/" id="brand"><span class="brand-mark" aria-hidden="true"></span><span id="brandName">クリーンルーム5択ドリル</span><span class="brand-sub" id="brandSub">消化器</span></a>
-    <nav class="nav" aria-label="メニュー">
-      <a href="#/">はじめる</a>
-      <a href="#/blueprint">出題範囲</a>
-      <a href="#/about">このサイトについて</a>
-      <a href="demo.html">お試し問題を作る（デモ）</a>
-    </nav>
+  <div class="wrap">
+    <div class="header-row">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span id="title">クリーンルーム5択ドリル</span></a>
+      <select id="language" class="language" aria-label="言語 / Language / 언어">
+        <option value="ja" lang="ja">日本語</option>
+        <option value="en" lang="en">English</option>
+        <option value="ko" lang="ko">한국어</option>
+      </select>
+    </div>
+    <nav id="links"></nav>
   </div>
 </header>
 <main class="wrap" id="app" tabindex="-1">
-  <noscript><p class="notice">このページを使うには JavaScript を有効にしてください。</p></noscript>
+  <p class="notice">読み込み中… / Loading… / 불러오는 중…</p>
 </main>
-<footer class="site-footer">
-  <div class="wrap" id="footer"></div>
-</footer>
+<footer class="site-footer"><div class="wrap" id="fine"></div></footer>
 <script src="js/config.js"></script>
-<script src="data/questions.js"></script>
-<script src="js/app.js"></script>
+<script src="js/i18n.js"></script>
+<script src="data/questions/index.js"></script>
+<script src="data/questions/practice/index.js"></script>
+<script src="js/practice.js"></script>
 </body>
 </html>
