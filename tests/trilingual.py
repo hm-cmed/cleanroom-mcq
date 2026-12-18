@@ -74,6 +74,37 @@ def check(browser, url):
         expect(page.locator(".proof")).to_have_count(5)
         fits()
         click("Back to draft")
+    # 実際の配信用ファイルを全件照合。領域ごとの候補から5肢を生成できる。
+    counts = page.evaluate("""async () => {
+      const sets = new Map();
+      const original = window.PRACTICE_REGISTER;
+      window.PRACTICE_REGISTER = (i, version, rows) => sets.set(i,{version,rows});
+      const topics = Object.values(PRACTICE.index);
+      for (const i of new Set(topics.map(c=>c.bundle))) {
+        const script = document.createElement('script');
+        script.src = 'data/questions/practice/'+i+'.js';
+        await new Promise((resolve,reject)=>{
+          script.onload=resolve; script.onerror=reject; document.head.append(script);
+        });
+      }
+      window.PRACTICE_REGISTER=original;
+      for (const topic of topics) {
+        const data=sets.get(topic.bundle);
+        if (data.version!==topic.version) throw Error('version');
+        for (const id of topic.ids) {
+          const r=data.rows[id];
+          if (!r.statement || !r.source) throw Error(id);
+          for (const lang of ['ja','en','ko']) for (const side of [0,1]) {
+            const options=Object.values(data.rows).map(o=>o[lang][side]);
+            if(!r[lang][side] || new Set(options).size < 5 ||
+               options.filter(x=>x===r[lang][side]).length!==1) throw Error(id);
+          }
+        }
+      }
+      return [topics.length, topics.flatMap(x=>x.ids).length, topics.reduce((s,x)=>s+x.cards,0)];
+    }""")
+    print("topics, concepts, cards", counts)
+    assert counts[0] >= 181 and counts[1] >= 217
     assert not errors, errors
     assert all(r.startswith(url) for r in requests)
     print("181 topics / 9 fields / creation / JA EN KO / switching / 360px / same origin OK")

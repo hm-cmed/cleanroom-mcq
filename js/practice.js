@@ -140,6 +140,11 @@
         () => { session=saved; go("quiz"); }, "primary")));
     }
     const title = h("h1", {}, t("headline"));
+    const shortcuts = h("div",{class:"shortcuts"},fields.map(f=>{
+      const b=btn(t(f),()=>{fieldSel.value=f;fieldSel.dispatchEvent(new Event("change"));});
+      b.dataset.field=f;
+      return b;
+    }));
     const fieldSel = select("field", ["any",...fields].map(f => [f,t(f)]),field,f => {
       field=f; query=""; search.value="";
       selected=new Set(inField(f).filter(c=>index[c].ids.length)); list();
@@ -161,6 +166,7 @@
       summary.textContent = t("selected")+"  "+active().length+" "+t("topics")+" · "+n+" "+t("pairs")+" → "+Math.min(limit || available,available)+" "+t("items");
     }
     function list() {
+      for(const b of shortcuts.children) b.setAttribute("aria-pressed",String(b.dataset.field===field));
       const match = inField(field).filter(c => [c,...index[c].names].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
       grid.replaceChildren(...match.map(c => h("label",{class:"topic"},
         h("input",{type:"checkbox", value:c, checked:selected.has(c), disabled:!index[c].ids.length,
@@ -178,14 +184,16 @@
     }
     list();
     root.append(box(title, p(codes.length+" "+t("topics")+"  ·  "+allCards+" "+t("cards"),"numbers"),
-      p(t("hint"),"small"), h("div",{class:"controls"},label(t("field"),fieldSel),label(t("area"),search)),
+      shortcuts,p(t("hint"),"small"), h("div",{class:"controls"},label(t("field"),fieldSel),label(t("area"),search)),
       row(btn(t("all"),()=>{ for (const el of grid.querySelectorAll("input:enabled")) selected.add(el.value);list();}),
           btn(t("none"),()=>{selected.clear();list();})), grid,
       h("div",{class:"controls"},label(t("mode"),format),label(t("size"),size)), row(summary,start), dataTag(), p(t("langHelp"),"small")));
   }
   function generate(id, dir) {
     const meta = byId.get(id), cards = bundles.get(meta.bundle);
-    const others = shuffle(Object.keys(cards).filter(k=>k!==id)).slice(0,4);
+    const candidates = Object.keys(cards).filter(k=>k!==id);
+    const same = candidates.filter(k=>k.slice(0,2)===id.slice(0,2));
+    const others = shuffle(same.length>=4 ? same : candidates).slice(0,4);
     return {id,dir,ids:shuffle([id,...others]),version:meta.version};
   }
   function fromCards(q) {
@@ -204,6 +212,7 @@
       cards = {};
       for (const o of item.options) {
         const all = await getCards(o.id.slice(0,2));
+        if (seq!==epoch) return;
         cards[o.id] = all.find(x=>x.id===o.id);
         if (!cards[o.id]) throw new Error();
       }
@@ -342,6 +351,7 @@
     }
     function download() {
       const data={...draft,status:"draft",language:lang,format:"cleanroom-personal-v1",keyBase:0,
+        translationNotice:t("machine"), license:"CC BY 4.0 (source cards)",
         origin:"https://hm-cmed.github.io/cleanroom-mcq/",warning:t(ownerChecked?"info":"warning"),created:new Date().toISOString()};
       const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
       h("a",{href:url,download:"practice-"+lang+".json"}).click();

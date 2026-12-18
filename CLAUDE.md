@@ -2,6 +2,12 @@
 
 事実カード（hm-cmed/cleanroom-facts）から作った5択問題を、ブラウザだけで解答・自動採点・解説するサイト。利用者も保守する人も、プログラミングの初心者を想定する。
 
+## 多職種の自主練習
+
+- `index.html` は日英韓の自主練習・作問（`js/practice.js`、`js/i18n.js`）。従来版は `standard.html`。両方で外部通信を禁止する。
+- `practice/` の対訳と関連領域グループを `tools/practice.py` が照合し、`data/questions/practice/` に出力する。原文の変更時は古い項目の出題を止め、数値の不一致ではビルドを止める。カードの原文は要点と区別して表示する。
+- 2026-12-18の作成者確認（全カード出典照合済み、状態欄の更新待ち）は事実票の版 `3997200` に限定して表示。従来の問題の照合ルールと監修情報は変更しない。自己学習の下書きを監修済みと扱わない。ブラウザテストに `python tests/trilingual.py` を含める。
+
 ## 構成
 
 - ビルド不要の静的ファイル（`index.html`、`js/app.js`、`js/config.js`、`css/style.css`、`data/questions/`）を GitHub Pages で公開する。

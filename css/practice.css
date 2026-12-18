@@ -39,3 +39,10 @@
  .workbench h1 {font-size:1.25rem;}
  .workbench main.wrap { padding-top:0; }
 }
+
+.shortcuts {display:flex; flex-wrap:wrap; gap:6px;}
+.shortcuts .btn {font-size:.93rem; border-radius:22px; padding:7px 13px; min-height:40px; text-align:left;}
+.shortcuts .btn[aria-pressed="true"] {background:var(--accent);color:var(--accent-ink);}
+.workbench main.wrap {padding-top:6px;}
+.workbench .notice {font-size:.92rem;}
+.workbench .btn {white-space:normal; max-width:100%;}
