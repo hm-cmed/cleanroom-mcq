@@ -29,13 +29,22 @@ def check(browser, url):
     page.goto(url)
     fits()
     assert parts() == {"index.js"}
-    assert page.locator("#practiceField option").count() >= 9
-    page.locator("#practiceField").select_option("看護")
-    if not page.locator("input[name=domain]").count():
-        expect(button("練習を始める")).to_be_disabled()
-        expect(page.locator(".tally")).to_contain_text("準備中")
-    fits()
+    fields = page.locator("#practiceField option").evaluate_all("es => es.map(e=>e.value)")
+    assert set(fields) == {"医学","看護","理学療法","作業療法","柔道整復","あはき","視能訓練","医療者教育","EBM"}
+    seen = set()
+    for field in fields:
+        page.locator("#practiceField").select_option(field)
+        codes = page.locator("input[name=domain]").evaluate_all("es=>es.map(e=>e.value)")
+        assert codes, field
+        seen.update(codes)
+        if field in ("理学療法", "作業療法"):
+            assert {"RB","RM"}.issubset(codes)
+        expect(button("練習を始める")).to_be_enabled()
+        expect(page.locator("#practiceType option[value=case]")).to_contain_text("5問")
+        fits()
+    assert len(seen) == 181
     page.locator("#practiceField").select_option("医学")
+    page.locator("#practiceType").select_option("original")
     button("選択を解除").click()
     expect(button("練習を始める")).to_be_disabled()
     for code in ("LV", "ES"):
@@ -89,13 +98,14 @@ def check(browser, url):
     button("この内容で始める").click()
     expect(page.locator(".option")).to_have_count(5)
     order = page.evaluate("key => JSON.parse(localStorage.getItem(key)).order", key)
-    assert len(order) == len(set(order)) == 5
+    assert len(order) == len(set(order)) == 5 and all(q.startswith("Q-") for q in order)
     assert page.evaluate("""ids => ids.every(id =>
         MCQ_INDEX.catalog[id.split('-')[1]].fields.includes('医学'))""", order)
     # 領域ファイルの読み込みに失敗しても、前の記録は消さずに再試行できる。
     page.goto(url + "#/")
     button("続きから解く").wait_for()
     page.reload()
+    page.locator("#practiceType").select_option("original")
     before = page.evaluate("key => localStorage.getItem(key)", key)
     button("選択を解除").click()
     page.locator('input[name=domain][value="GD"]').check()
@@ -118,6 +128,80 @@ def check(browser, url):
     expect(page.locator(".review .explain li")).to_have_count(25)
     fits()
     print("Failed load / retry / deferred feedback: OK")
+    # 各分野の場面問題を実際の画面で解答し、5肢の出典まで確認。
+    for field in fields:
+        page.goto(url + "#/")
+        page.locator("#practiceField").select_option(field)
+        page.locator("#practiceType").select_option("case")
+        page.locator("#shuffle").uncheck()
+        button("練習を始める").click()
+        expect(page.locator(".option")).to_have_count(5)
+        expect(page.locator(".question .qid")).to_have_count(0)
+        fits()
+        page.locator(".option").first.click()
+        button("解答する").click()
+        expect(page.locator(".explain .source")).to_have_count(5)
+        expect(page.locator(".explain")).not_to_contain_text("誤った記述")
+        fits()
+        print(field, page.locator(".qid").inner_text(), "OK")
+
+    # 従来の記録形式で新しい問題を再開。正解・不正解・解き直しを確認。
+    page.goto(url + "#/")
+    page.locator("#practiceField").select_option("看護")
+    button("選択を解除").click()
+    page.locator('input[value="AG"]').check()
+    page.locator("#shuffle").uncheck()
+    button("練習を始める").click()
+    expect(page.locator(".option")).to_have_count(5)
+    page.get_by_role("radio", name="フレイル", exact=False).click()
+    button("解答する").click()
+    expect(page.locator(".feedback.ok")).to_be_visible()
+    choices = page.locator(".option").all_inner_texts()
+    page.reload()
+    expect(page.locator(".feedback.ok")).to_be_visible()
+    assert page.locator(".option").all_inner_texts() == choices
+    button("次の問題へ").click()
+    page.locator(".option").first.click()
+    button("解答する").click()
+    expect(page.locator(".explain .source")).to_have_count(5)
+    button("結果を見る").click()
+    expect(page.locator(".review .explain li")).to_have_count(10)
+    expect(page.locator("body")).not_to_contain_text("（未設定）")
+    button("同じ問題をもう一度").click()
+    expect(page.locator(".option")).to_have_count(5)
+    page.locator(".option").filter(has_not_text="フレイル").first.click()
+    button("解答する").click()
+    expect(page.locator(".feedback.ng")).to_be_visible()
+    button("次の問題へ").click()
+    page.locator(".option").first.click()
+    button("解答する").click()
+    button("結果を見る").click()
+    page.get_by_role("button", name="問を解き直す").click()
+    expect(page.locator(".option")).to_have_count(5)
+
+    # 全組の実ファイルを読み込み、選択肢と根拠・正答を照合。
+    counts = page.evaluate("""async () => {
+      const api = window.STANDARD_PRACTICE;
+      const items = await Promise.all(api.items.map(api.load));
+      if (new Set(items.map(x=>x.id)).size !== items.length) throw Error('duplicate');
+      const counts = {};
+      for (const it of items) {
+        const ids = it.options.map(o=>o.fact);
+        if (!it.stem || new Set(ids).size !== 5 || ids[it.key] !== it.fid ||
+            !it.fid.startsWith(it.domain+'-') || it.status !== 'draft') throw Error(it.id);
+        for (const o of it.options) {
+          if (!o.card.statement || !o.card.source) throw Error(o.fact);
+          if (it.kind === 'case') {
+            const nums = (o.text + (o.fact === it.fid ? it.stem : '')).match(/[0-9]+/g) || [];
+            if (nums.some(n=>!o.card.statement.includes(n))) throw Error(o.fact);
+          }
+        }
+        counts[it.kind] = (counts[it.kind] || 0) + 1;
+      }
+      return counts;
+    }""")
+    print("All additional items validated", counts)
+    assert counts["case"] == 45 and counts["term"] == counts["clue"] >= 217
     assert not errors, errors
     assert all(u.startswith(origin) for u in requests), requests
     print("360px / delayed loading / scoring / resume / grade plan / same origin: OK")
