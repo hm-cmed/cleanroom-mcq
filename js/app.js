@@ -11,7 +11,9 @@
   const LETTERS = ["a", "b", "c", "d", "e"];
   const STORE_KEY = "crmcq.session.v1";
   const FORMAT = "crmcq-session";
-  const ITEMS = (D.items || []).filter((it) => it.status === "approved" || (C.showDrafts && it.status === "draft"));
+  const extra = window.STANDARD_PRACTICE;
+  const originals = (D.items || []).filter((it) => it.status === "approved" || (C.showDrafts && it.status === "draft"));
+  const ITEMS = C.showDrafts && extra ? originals.concat(extra.items) : originals;
   const BY_ID = new Map(ITEMS.map((it) => [it.id, it]));
   const CUR = D.curriculum || { blueprint: [], core: [] };
   const LEVEL_W = (CUR.level_weights) || { a: 3, b: 2, c: 1 };
@@ -22,7 +24,7 @@
   // 一覧や配分の確認には索引だけを使い、出題・再開時に必要な領域を読み込む。
   const catalog = D.catalog || {};
   const visibleCount = (code) => C.showDrafts ? catalog[code].total : catalog[code].approved;
-  const medical = ITEMS.filter((it) => catalog[it.domain].fields.includes("医学"));
+  const medical = originals.filter((it) => catalog[it.domain].fields.includes("医学"));
   const facts = new Map();
   const loads = new Map();
   const registered = new Set();
@@ -195,7 +197,8 @@
     const group = (keyFn) => {
       const m = new Map();
       for (const id of ans) {
-        const k = keyFn(BY_ID.get(id)) || "（未設定）";
+        const k = keyFn(BY_ID.get(id));
+        if (!k) continue;
         const g = m.get(k) || { n: 0, ok: 0 };
         g.n += 1;
         if (s.answers[id].correct) g.ok += 1;
@@ -321,8 +324,7 @@
     app.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
-  function sourceLine(factId) {
-    const f = facts.get(factId);
+  function sourceLine(factId, f = facts.get(factId)) {
     if (!f) return null;
     const link = f.doi ? safeUrl("https://doi.org/" + encodeURI(f.doi)) : safeUrl(f.url);
     return h("p", { class: "source" },
@@ -332,63 +334,87 @@
   }
 
   /* ---------- ホーム ---------- */
+  let lastSelection = null;
   function viewHome() {
     const fields = [...new Set(DOMAIN_ORDER.flatMap((code) => catalog[code].fields))];
     const inField = (field) => DOMAIN_ORDER.filter((code) => catalog[code].fields.includes(field));
-    const totalFor = (field) => inField(field).reduce((n, code) => n + visibleCount(code), 0);
-    const fieldSel = h("select", { id: "practiceField" }, fields.map((field) =>
-      h("option", { value: field, text: field + (totalFor(field) ? `（${totalFor(field)}問）` : "（準備中）") })));
-    fieldSel.value = fields.find(totalFor);
+    const kindOf = it => it.kind || "original";
+    const available = field => ITEMS.filter(it => catalog[it.domain].fields.includes(field));
+    const fieldSel = h("select", { id: "practiceField" }, fields.map(field => {
+      const count = available(field).length;
+      return h("option", { value: field, text: field + "（" + count + "問）", disabled: !count });
+    }));
+    fieldSel.value = lastSelection?.field || fields.find(f => available(f).length);
+    const typeSel = h("select", { id: "practiceType" });
     const boxes = h("div", { class: "checks" });
-    const upcoming = h("details", { class: "upcoming small" });
     const tally = h("p", { class: "tally", role: "status" });
     const countSel = h("select", { id: "count" });
     const startButton = button("練習を始める", start, "btn primary big");
     const selectAll = button("すべて選ぶ", () => toggleAll(true), "btn ghost");
     const clearAll = button("選択を解除", () => toggleAll(false), "btn ghost");
     const inputs = () => [...boxes.querySelectorAll("input")];
-    const selectedCodes = () => inputs().filter((el) => el.checked).map((el) => el.value);
+    const selectedCodes = () => inputs().filter(el => el.checked).map(el => el.value);
+    let rows = [];
     function toggleAll(checked) {
       for (const el of inputs()) el.checked = checked;
       updateCount();
     }
     function updateCount() {
       const selected = selectedCodes();
-      const n = selected.reduce((sum, code) => sum + visibleCount(code), 0);
-      const approved = selected.reduce((sum, code) => sum + catalog[code].approved, 0);
-      tally.textContent = n ? `${selected.length}領域・計${n}問（監修済み ${approved}問）`
-        : inputs().length ? "領域を1つ以上選んでください。" : "この分野の問題は準備中です。別の分野を選んでください。";
+      const picked = rows.filter(it => selected.includes(it.domain));
+      const n = picked.length;
+      const approved = picked.filter(it => it.status === "approved").length;
+      tally.textContent = n ? `${selected.length}領域・計${n}問（監修済み ${approved}問）` : "領域を1つ以上選んでください。";
       const previous = countSel.value;
-      countSel.replaceChildren(...[5, 10, 20, 40].filter((k) => k < n).map((k) =>
+      countSel.replaceChildren(...[5, 10, 20, 40].filter(k => k < n).map(k =>
         h("option", { value: k, text: `${k}問` })), h("option", { value: "all", text: n ? `すべて（${n}問）` : "選択なし" }));
-      countSel.value = Number(previous) > 0 && Number(previous) < n ? previous : "all";
+      countSel.value = Number(previous) > 0 && Number(previous) < n ? previous : n > 10 ? "10" : "all";
       countSel.disabled = startButton.disabled = clearAll.disabled = !n;
       selectAll.disabled = selected.length === inputs().length;
     }
-    function showDomains() {
-      const codes = inField(fieldSel.value);
-      const empty = codes.filter((code) => !visibleCount(code));
-      upcoming.hidden = !empty.length;
-      upcoming.open = false;
-      upcoming.replaceChildren(h("summary", { text: `準備中の領域（${empty.length}）` }),
-        h("p", { text: empty.map((code) => `${domainName(code)}（${code}）`).join("、") }));
-      boxes.replaceChildren(...codes.filter(visibleCount).map((code) =>
+    function showDomains(restore) {
+      rows = available(fieldSel.value).filter(it => typeSel.value === "all" || kindOf(it) === typeSel.value);
+      const counts = new Map();
+      for (const it of rows) counts.set(it.domain, (counts.get(it.domain) || 0) + 1);
+      boxes.replaceChildren(...inField(fieldSel.value).filter(code => counts.has(code)).map(code =>
         h("label", { class: "check" },
-          h("input", { type: "checkbox", name: "domain", value: code, checked: true, onchange: updateCount }),
+          h("input", { type: "checkbox", name: "domain", value: code, checked: !restore || restore.includes(code), onchange: updateCount }),
           h("span", {}, domainName(code), h("small", { class: "prefix", text: code })),
-          h("span", { class: "count", text: `${visibleCount(code)}問` }))));
+          h("span", { class: "count", text: `${counts.get(code)}問` }))));
+      boxes.scrollTop = 0;
       updateCount();
     }
-    fieldSel.addEventListener("change", showDomains);
-    showDomains();
+    function showTypes(restore) {
+      const all = available(fieldSel.value);
+      typeSel.replaceChildren(h("option", { value: "all", text: "すべての形式" }));
+      for (const [kind, label] of Object.entries(extra.labels)) {
+        const n = all.filter(it => kindOf(it) === kind).length;
+        if (n) typeSel.append(h("option", { value: kind, text: `${label}（${n}問）` }));
+      }
+      if (restore) typeSel.value = restore.kind;
+      showDomains(restore?.picked);
+    }
+    fieldSel.addEventListener("change", () => showTypes());
+    typeSel.addEventListener("change", () => showDomains());
+    showTypes(lastSelection);
     const fbEach = h("input", { type: "radio", name: "feedback", value: "each", checked: true });
     const fbEnd = h("input", { type: "radio", name: "feedback", value: "end" });
     const shuffleBox = h("input", { type: "checkbox", id: "shuffle", checked: true });
     function start() {
       const picked = selectedCodes();
       if (!picked.length) return;
-      let pool = ITEMS.filter((it) => picked.includes(it.domain)).map((it) => it.id);
-      if (shuffleBox.checked) pool = shuffle(pool);
+      lastSelection = { field: fieldSel.value, kind: typeSel.value, picked };
+      let pool = rows.filter(it => picked.includes(it.domain)).map(it => it.id);
+      if (shuffleBox.checked) {
+        // 短いセットでは、同じカードの表裏を続けて出すより異なる内容を優先する。
+        const seen = new Set(), first = [], later = [];
+        for (const id of shuffle(pool)) {
+          const key = BY_ID.get(id).fid || id;
+          (seen.has(key) ? later : first).push(id);
+          seen.add(key);
+        }
+        pool = first.concat(later);
+      }
       if (countSel.value !== "all") pool = pool.slice(0, Number(countSel.value));
       const sh = shuffleBox.checked;
       openSession({
@@ -430,7 +456,7 @@
     }
     const planCard = h("section", { class: "card" },
       h("h2", { text: "医学の学年別に練習する（おまかせ）" }),
-      h("p", { class: "muted", text: "上の領域選択にかかわらず、医学の全領域から選びます。1〜4年生はコアカリ、5年生はコアカリと国試、6年生以上は国試の配分が目安です。" }),
+      h("p", { class: "muted", text: "出題基準に対応付けた消化器の従来問題が対象です。上の領域選択は反映されません。1〜4年生はコアカリ、5年生はコアカリと国試、6年生以上は国試の配分が目安です。" }),
       h("div", { class: "row" },
         h("label", { class: "field" }, "学年", gradeSel),
         h("label", { class: "field" }, "問題数", nInput),
@@ -473,9 +499,12 @@
       resume,
       h("section", { class: "card practice" },
         h("h2", { text: "分野・領域を選んで練習する" }),
-        h("label", { class: "field" }, "分野", fieldSel),
+        h("div", { class: "row" },
+          h("label", { class: "field" }, "分野", fieldSel),
+          h("label", { class: "field" }, "問題形式", typeSel)),
+        h("p", { class: "muted small", text: "場面問題は各分野の代表領域から出題します。用語と説明の問題では、選んだ領域を正答とし、ほかの選択肢には関連領域も使います。" }),
         h("fieldset", {}, h("legend", { text: "領域（複数選択可）" }),
-          boxes, upcoming, h("div", { class: "actions" }, selectAll, clearAll), tally),
+          h("div", { class: "actions" }, selectAll, clearAll), boxes, tally),
         h("div", { class: "row" },
           h("label", { class: "field" }, "出題数", countSel),
           h("fieldset", { class: "field" }, h("legend", { text: "解説を見るタイミング" }),
@@ -566,10 +595,10 @@
         h("span", { style: null, class: "bar-fill", "data-w": pct(sm.answered, sm.total) })),
       h("article", { class: "card question" },
         h("p", { class: "meta" },
-          h("span", { class: "tag", text: domainName(it.domain) }),
+          h("span", { class: "tag", text: it.kind && !showFeedback ? extra.labels[it.kind] : domainName(it.domain) }),
           showFeedback && it.kokushi ? h("span", { class: "tag light", text: it.kokushi }) : null,
           it.status !== "approved" ? h("span", { class: "tag warn", text: "監修前" }) : h("span", { class: "tag ok", text: "監修済み" }),
-          h("span", { class: "qid", text: it.id })),
+          it.kind && !showFeedback ? null : h("span", { class: "qid", text: it.id })),
         h("h1", { class: "stem" }, it.ask ? it.stem : it.stem.split(/(誤っている)/).map(
           (part) => part === "誤っている" ? h("strong", { class: "negative", text: part }) : part)),
         h("div", { class: "options", role: "radiogroup", "aria-label": "選択肢" }, optButtons),
@@ -589,10 +618,18 @@
       h("p", { class: "verdict", text: ok ? "正解です" : `不正解です（正答は ${LETTERS[perm.indexOf(it.key)]}）` }),
       h("ol", { class: "explain" }, perm.map((orig, i) => {
         const o = it.options[orig];
-        const f = facts.get(o.fact) || {};
+        const f = o.card || facts.get(o.fact) || {};
         const marks = [];
         if (orig === it.key) marks.push(h("span", { class: "mark key", text: "正答" }));
         if (orig === done.choice) marks.push(h("span", { class: "mark you", text: "あなたの解答" }));
+        if (it.kind) {
+          return h("li", { class: orig === it.key ? "true" : "other" },
+            h("p", { class: "ehead" }, h("span", { class: "letter small", text: LETTERS[i] }),
+              h("strong", { text: o.text }), ...marks),
+            o.note ? h("p", { class: "otext", text: o.note }) : null,
+            h("p", { class: "etext" }, f.statement),
+            sourceLine(o.fact, f));
+        }
         return h("li", { class: o.truth ? "true" : "false" },
           h("p", { class: "ehead" },
             h("span", { class: "letter small", text: LETTERS[i] }),
@@ -640,7 +677,8 @@
             h("td", { class: "num" }, h("span", { class: "minibar" }, h("span", { "data-w": pct(g.ok, g.n) })), ` ${pct(g.ok, g.n)}%`)))))));
     if (!sm.answered) return null;
     const frag = document.createDocumentFragment();
-    frag.append(table("領域別", sm.byDomain, domainName), table("出題基準の項目別", sm.byKokushi, (k) => k));
+    frag.append(table("領域別", sm.byDomain, domainName));
+    if (sm.byKokushi.size) frag.append(table("出題基準の項目別（該当問題のみ）", sm.byKokushi, k => k));
     queueMicrotask(() => app.querySelectorAll(".minibar > span").forEach((s) => { s.style.width = s.dataset.w + "%"; }));
     return frag;
   }
@@ -698,13 +736,13 @@
     for (const it of ITEMS) {
       if (!byDomain.has(it.domain)) byDomain.set(it.domain, new Map());
       const m = byDomain.get(it.domain);
-      const k = it.kokushi || "（未対応）";
+      const k = it.kokushi || extra.labels[it.kind] || "（未対応）";
       m.set(k, (m.get(k) || 0) + 1);
     }
     const sections = DOMAIN_ORDER.filter((d) => byDomain.has(d)).map((d) => h("section", { class: "card" },
       h("h2", { text: `${domainName(d)}（${[...byDomain.get(d).values()].reduce((a, b) => a + b, 0)}問）` }),
       h("div", { class: "table-wrap" }, h("table", {},
-        h("thead", {}, h("tr", {}, h("th", { text: "出題基準の項目" }), h("th", { text: "問題数" }))),
+        h("thead", {}, h("tr", {}, h("th", { text: "問題形式・出題基準の項目" }), h("th", { text: "問題数" }))),
         h("tbody", {}, [...byDomain.get(d).entries()].sort((a, b) => a[0].localeCompare(b[0], "ja"))
           .map(([k, n]) => h("tr", {}, h("td", { text: k }), h("td", { class: "num", text: n }))))))));
     const missing = DOMAIN_ORDER.filter((d) => !byDomain.has(d)).map(domainName);
@@ -719,13 +757,13 @@
           h("tbody", {}, rows.slice().sort((a, b) => b.weight - a.weight).map((r) =>
             h("tr", {}, h("td", { text: r.label }), h("td", { class: "num", text: `${Math.round(r.weight / total * 100)}%` }),
               h("td", { class: "num", text: `${r.questions}問（${Math.round(r.questions / qTotal * 100)}%）` }),
-              h("td", { class: "num", text: `${r.cards}枚` + (r.draft_cards ? `（＋照合前 ${r.draft_cards}枚）` : "") })))))));
+              h("td", { class: "num", text: `${r.cards}枚` + (r.draft_cards ? `（＋状態欄が下書きのカード ${r.draft_cards}枚）` : "") })))))));
     };
     const unchecked = !(CUR.checked && CUR.checked.blueprint && CUR.checked.items);
     setView("出題範囲",
       h("section", { class: "card" },
         h("h1", { text: "出題範囲" }),
-        h("p", { text: `現在の問題は ${ITEMS.length}問です。医学の問題は、正答の根拠となる事実カードに付けた医師国家試験出題基準（令和6年版）と医学教育モデル・コア・カリキュラム（令和4年度改訂版）の番号で分類しています。` }),
+        h("p", { text: `現在の問題は ${ITEMS.length}問です。学年別出題の対象となる従来問題は、正答の根拠となる事実カードに付けた医師国家試験出題基準（令和6年版）と医学教育モデル・コア・カリキュラム（令和4年度改訂版）の番号で分類しています。` }),
         missing.length ? h("details", { class: "upcoming" }, h("summary", { text: `準備中の領域（${missing.length}）` }), h("p", { text: missing.join("、") })) : null,
         unchecked ? h("p", { class: "notice", text: "ブループリントの割合と出題基準の項目一覧は、原本との照合が済むまで暫定値です。" }) : null),
       ratioTable("医師国家試験ブループリント（5年生以上の配分）",
@@ -745,7 +783,7 @@
         p("問題は、教科書やガイドラインの文章を写さずに作っています。まず、論文やガイドラインから事実と数値だけを取り出して自分の言葉で書いた「事実カード」を作り、出典の実在とライセンスを照合します。問題文・選択肢・解説は、この事実カードだけを根拠にしています。"),
         p("すべての選択肢には、その正誤を決める事実カードが1枚ずつ対応しています。解説に表示しているのは、そのカードの主張文と出典です。"),
         h("h2", { text: "問題の作り方と監修" }),
-        p("試作版の問題は、生成AI（Claude）が事実カードをもとに作成し、プログラムで事実カードとの一致（カードの有無、出典の照合状況、数値の一致）を確かめています。「監修前」と表示している問題は、専門医による内容の確認がまだ済んでいません。"),
+        p("事実カードから生成AIを使って作問しています。場面問題では同じ領域の選択肢から場面に最も合うものを、用語・説明問題では対応する組を選びます。事実票の版3997200については作成者が出典照合済みと確認しており、状態欄が未更新のものも含まれます。「監修前」は問題自体の専門家による確認がまだ済んでいないことを示します。"),
         p("医師国家試験の過去問題は使っていません。出題基準とコア・カリキュラムは、項目の対応づけにだけ使っています。"),
         h("h2", { text: "個人情報と記録" }),
         p("解答の記録は、このブラウザの中（localStorage）だけに保存します。サーバーへの送信、アクセス解析、広告は一切ありません。ページには外部への通信を禁止する設定（Content-Security-Policy）を入れています。"),
@@ -779,7 +817,7 @@
     keyHandler = null;
     const r = (location.hash || "#/").replace(/^#/, "");
     for (const a of document.querySelectorAll(".nav a")) a.classList.toggle("active", a.getAttribute("href") === "#" + r);
-    if (!D.catalog) {
+    if (!D.catalog || !extra) {
       setView("読み込みエラー", h("p", { class: "notice", text: "問題一覧を読み込めませんでした。ページを再読み込みしてください。" }));
       return;
     }
@@ -792,12 +830,15 @@
     }
     const session = pending || S;
     if (!session) { location.hash = "#/"; return; }
-    const codes = new Set(session.order.map((id) => BY_ID.get(id).domain));
-    if ([...codes].some((code) => !registered.has(code))) {
+    const selected = session.order.map(id => BY_ID.get(id));
+    const codes = new Set(selected.filter(it => !it.kind).map(it => it.domain));
+    const more = selected.filter(it => it.kind && !it.options);
+    if (more.length || [...codes].some(code => !registered.has(code))) {
       setView("読み込み中", h("p", { role: "status", text: "問題を読み込んでいます…" }));
     }
     try {
-      await Promise.all([...codes].map(loadDomain));
+      const loaded = await Promise.all([...Array.from(codes, loadDomain), ...more.map(extra.load)]);
+      for (const it of loaded) if (it) BY_ID.set(it.id, it);
     } catch {
       if (ticket !== navigation) return;
       setView("読み込みエラー", h("section", { class: "card" },
