@@ -1,0 +1,59 @@
+name: 公開URLで多言語の練習と作問を確認
+on:
+  push:
+    branches: [codex/all-fields-trilingual]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.56.0
+      - name: GitHub Pages の公開URLをChromeで確認
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright, expect
+          base = "https://hm-cmed.github.io/cleanroom-mcq/"
+          with sync_playwright() as p:
+              browser = p.chromium.launch(channel="chrome")
+              page = browser.new_page(viewport={"width":360, "height":800})
+              errors, urls = [], []
+              page.on("request", lambda req: urls.append(req.url))
+              page.on("pageerror", lambda err: errors.append(str(err)))
+              for suffix in ["","?v=453f8a2"]:
+                  response=page.goto(base+suffix)
+                  print(response.status, page.title(), page.locator(".topic").count(), page.url)
+                  if page.locator(".topic").count()==181: break
+              expect(page.locator(".topic")).to_have_count(181)
+              assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+              print(page.locator(".numbers").inner_text())
+              print(page.locator(".shortcuts").inner_text())
+              page.locator("#language").select_option("en")
+              page.locator("#field").select_option("看護")
+              page.get_by_role("button", name="Clear", exact=True).click()
+              page.locator('input[value=NA]').check()
+              page.get_by_role("button", name="Start practice").click()
+              expect(page.locator(".option")).to_have_count(5)
+              page.locator(".option").first.click()
+              page.locator("#language").select_option("ko")
+              expect(page.locator(".option[aria-pressed=true]")).to_have_count(1)
+              page.get_by_role("button",name="정답 확인").click()
+              expect(page.locator(".proof")).to_have_count(5)
+              page.get_by_role("button",name="문제 만들기").click()
+              page.locator("#edit-field").select_option("視能訓練")
+              expect(page.locator("#edit-field")).to_have_value("視能訓練")
+              page.get_by_role("button",name="이 영역에서 5지선다 자동 생성").click()
+              expect(page.locator(".author-option strong").first).not_to_have_text("—")
+              page.get_by_role("button",name="직접 풀어보기").click()
+              expect(page.locator(".option")).to_have_count(5)
+              page.goto(base+"standard.html")
+              expect(page.locator("#practiceField")).to_be_visible()
+              assert not errors, errors
+              assert all(u.startswith(base) for u in urls), urls
+              print("LIVE_OK",len(urls), "requests, all under", base)
+              browser.close()
+          PY
