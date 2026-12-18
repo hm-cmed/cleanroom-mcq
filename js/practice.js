@@ -1,7 +1,7 @@
 /* 自主練習は公式問題・成績から独立。カードと対訳は同一サイトからのみ読み込む。 */
 (() => {
   "use strict";
-  if (location.hash.startsWith("#/")) {
+  if (location.hash.startsWith("#/") && location.hash!=="#/") {
     location.replace("standard.html" + location.hash);
     return;
   }
@@ -79,11 +79,12 @@
     return copy;
   };
   const dataTag = () => h("span", {class:"tag warn"}, t("machine"));
+  const ownerChecked = window.MCQ_INDEX.facts_revision === "3997200";
   function source(id, card) {
     const url = card.doi ? "https://doi.org/" + card.doi : card.url;
     const checked = ["verified_expert", "verified_sources"].includes(card.status);
     return h("details", {class:"proof"}, h("summary", {}, t("original") + " · " + id),
-      h("p", {lang:"ja"}, card.statement), p(t(checked ? "verified" : "unverified"), "small"),
+      h("p", {lang:"ja"}, card.statement), p(t(checked ? "verified" : ownerChecked ? "confirmed" : "unverified"), "small"),
       h("p", {class:"source"}, card.source, " ", card.category || "",
         /^https:\/\//.test(url) ? h("a", {href:url, target:"_blank",rel:"noopener noreferrer"}, t("source")) : null));
   }
@@ -118,7 +119,7 @@
       btn(t("author"), () => go("author"), screen === "author" ? "primary" : ""),
       h("a", {href:"standard.html",class:"btn ghost"}, t("standard")));
     document.getElementById("fine").textContent = t("local") + "  ·  CC BY 4.0  ·  " + window.MCQ_CONFIG.developer;
-    root.replaceChildren(p(t("warning"),"notice"));
+    root.replaceChildren(p(t(ownerChecked ? "info" : "warning"),"notice"));
     if (stale.length) root.append(p(t("stale"),"notice"));
     if (screen === "home") home();
     else if (screen === "result") result();
@@ -150,11 +151,14 @@
     const start = btn(t("begin"), begin, "primary big");
     const size = select("size",[5,10,20,40,0].map(n=>[n,n ? n+" "+t("items") : t("total")]),limit,v=>{limit=Number(v); update();});
     const format = select("mode",["mixed","term","clue"].map(m=>[m,t(m)]),mode,v=>{mode=v; update();});
+    function active() {
+      return [...grid.querySelectorAll("input:checked")].map(el=>el.value);
+    }
     function update() {
-      const n = [...selected].reduce((sum,c)=>sum+index[c].ids.length,0);
+      const n = active().reduce((sum,c)=>sum+index[c].ids.length,0);
       const available = mode === "mixed" ? n*2 : n;
       start.disabled = !n;
-      summary.textContent = t("selected")+"  "+selected.size+" "+t("topics")+" · "+n+" "+t("pairs")+" → "+Math.min(limit || available,available)+" "+t("items");
+      summary.textContent = t("selected")+"  "+active().length+" "+t("topics")+" · "+n+" "+t("pairs")+" → "+Math.min(limit || available,available)+" "+t("items");
     }
     function list() {
       const match = inField(field).filter(c => [c,...index[c].names].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
@@ -166,7 +170,7 @@
       update();
     }
     function begin() {
-      const pool = shuffle([...selected].flatMap(c=>index[c].ids));
+      const pool = shuffle(active().flatMap(c=>index[c].ids));
       const first = pool.map(id=>({id,dir:mode==="mixed"?shuffle([0,1])[0]:Number(mode==="clue")}));
       const order = mode==="mixed" ? first.concat(first.map(q=>({id:q.id,dir:1-q.dir}))) : first;
       session = {order:order.slice(0,limit||order.length),pos:0};
@@ -177,7 +181,7 @@
       p(t("hint"),"small"), h("div",{class:"controls"},label(t("field"),fieldSel),label(t("area"),search)),
       row(btn(t("all"),()=>{ for (const el of grid.querySelectorAll("input:enabled")) selected.add(el.value);list();}),
           btn(t("none"),()=>{selected.clear();list();})), grid,
-      h("div",{class:"controls"},label(t("mode"),format),label(t("size"),size)), row(summary,start), dataTag()));
+      h("div",{class:"controls"},label(t("mode"),format),label(t("size"),size)), row(summary,start), dataTag(), p(t("langHelp"),"small")));
   }
   function generate(id, dir) {
     const meta = byId.get(id), cards = bundles.get(meta.bundle);
@@ -262,9 +266,10 @@
           i===q.answer ? h("span",{class:"tag"},t("yours")):null,
           p(o.note),source(o.id,cards[o.id])));
       });
-      card.append(row(next()));
+      if (!trial) card.append(row(next()));
     }
-    root.append(card,btn(t(trial?"edit":"back"),()=>go(trial?"author":"home")));
+    root.append(card);
+    if (!trial || !graded) root.append(btn(t(trial?"edit":"back"),()=>go(trial?"author":"home")));
   }
   function result() {
     const missed = session.order.filter(q=>q.ids[q.answer]!==q.id);
@@ -309,7 +314,7 @@
     const search = h("input",{type:"search",placeholder:t("find"),"aria-label":t("find"),oninput:filter});
     function show() {
       const card = bank.find(c=>c.id===list.value);
-      preview.replaceChildren(...(card ? [p(card.statement),p(card.source,"small"),p(t(["verified_expert","verified_sources"].includes(card.status)?"verified":"unverified"),"small")] : [p(t("empty"))]));
+      preview.replaceChildren(...(card ? [p(card.statement),p(card.source,"small"),p(t(["verified_expert","verified_sources"].includes(card.status)?"verified":ownerChecked?"confirmed":"unverified"),"small")] : [p(t("empty"))]));
     }
     function filter() {
       const matches=bank.filter(c=>(c.id+" "+c.statement).toLowerCase().includes(search.value.trim().toLowerCase()));
@@ -337,7 +342,7 @@
     }
     function download() {
       const data={...draft,status:"draft",language:lang,format:"cleanroom-personal-v1",keyBase:0,
-        origin:"https://hm-cmed.github.io/cleanroom-mcq/",warning:t("warning"),created:new Date().toISOString()};
+        origin:"https://hm-cmed.github.io/cleanroom-mcq/",warning:t(ownerChecked?"info":"warning"),created:new Date().toISOString()};
       const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
       h("a",{href:url,download:"practice-"+lang+".json"}).click();
       setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -345,7 +350,7 @@
     root.append(box(h("h1",{},t("author")),p(t("authorHelp")),p(t("saved"),"small"),
       h("div",{class:"controls"},label(t("field"),fieldBox),label(t("area"),domainBox)),
       row(generateButton,btn(t("fresh"),()=>{if(confirm(t("replace"))){save(storage,blank());render();}})),dataTag(),
-      h("details",{class:"bank"},h("summary",{},t("evidence")+" · "+bank.length),search,list,preview),
+      h("details",{class:"bank"},h("summary",{},t("evidence")+" · "+bank.length),p(t("manual"),"small"),search,list,preview),
       input(draft,"stem",t("stem")),options,err,row(btn(t("preview"),tryItem,"primary"),btn(t("download"),download))));
   }
   render();

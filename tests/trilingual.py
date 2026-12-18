@@ -16,7 +16,7 @@ def check(browser, url):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
     def click(name):
-        page.get_by_role("button", name=name, exact=True).click()
+        page.get_by_role("button", name=name, exact=True).first.click()
 
     def last():
         return page.evaluate("JSON.parse(localStorage.getItem('crmcq.practice.session'))")
@@ -64,6 +64,7 @@ def check(browser, url):
         expect(page.locator("#edit-topic")).to_have_value(code)
         click("Generate a question for this topic")
         page.wait_for_function("k=>JSON.parse(localStorage.getItem('crmcq.practice.draft.en'))?.options.some(x=>x.id.startsWith(k+'-'))",arg=code)
+        expect(page.locator(".author-option strong").filter(has_text=code + "-").first).to_be_visible()
         expect(page.locator(".author-option")).to_have_count(5)
         fits()
         click("Try this draft")
