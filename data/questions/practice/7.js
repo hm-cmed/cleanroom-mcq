@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(7, "c50c594320c08f2d", {
+window.PRACTICE_REGISTER(7, "ad5f2c9100d2e20d", {
  "HP-001": {
   "ja": [
    "クラリスロマイシン",
@@ -273,5 +273,230 @@ window.PRACTICE_REGISTER(7, "c50c594320c08f2d", {
   "url": "https://doi.org/10.1016/j.suc.2012.03.006",
   "category": "RESTRICTED",
   "status": "draft"
+ },
+ "LV-013": {
+  "ja": [
+   "CART",
+   "難治性腹水に対し腹水を濾過・濃縮して再静注する方法"
+  ],
+  "en": [
+   "CART",
+   "Filtration, concentration and intravenous reinfusion of ascitic fluid for refractory ascites"
+  ],
+  "ko": [
+   "CART",
+   "난치성 복수를 여과·농축하여 정맥으로 다시 주입하는 방법"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "3263b782503e2f8f"
+  },
+  "statement": "難治性腹水には、腹水濾過濃縮再静注法（CART）が、アルブミン併用の大量腹水穿刺と同程度に有用である可能性がある（弱い推奨、エビデンスレベルB）。",
+  "source": "Yoshiji H, et al. Evidence-based clinical practice guidelines for Liver Cirrhosis 2020. J Gastroenterol 2021;56:593-619",
+  "doi": "10.1007/s00535-021-01788-x",
+  "url": "https://link.springer.com/article/10.1007/s00535-021-01788-x",
+  "category": "OPEN",
+  "status": "verified_sources"
+ },
+ "LV-020": {
+  "ja": [
+   "MELDスコア",
+   "Child-Pugh分類と併記され、非代償性肝硬変の短期予後に有用なスコア"
+  ],
+  "en": [
+   "MELD score",
+   "Score cited alongside Child–Pugh for short-term prognosis in decompensated cirrhosis"
+  ],
+  "ko": [
+   "MELD 점수",
+   "Child-Pugh 분류와 함께 제시되며 비대상성 간경변의 단기 예후에 유용한 점수"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "957d04670f565c52"
+  },
+  "statement": "肝硬変の予後予測にはChild-Pugh分類が有用で、非代償性肝硬変の短期予後にはMELDスコアが有用とされる。",
+  "source": "Yoshiji H, et al. Evidence-based clinical practice guidelines for Liver Cirrhosis 2020. J Gastroenterol 2021;56:593-619",
+  "doi": "10.1007/s00535-021-01788-x",
+  "url": "https://link.springer.com/article/10.1007/s00535-021-01788-x",
+  "category": "OPEN",
+  "status": "verified_sources"
+ },
+ "LV-052": {
+  "ja": [
+   "A型肝炎",
+   "主に糞口感染し平均潜伏期28日で慢性化しないウイルス性肝炎"
+  ],
+  "en": [
+   "Hepatitis A",
+   "Viral hepatitis spread mainly by the fecal–oral route with a mean incubation of 28 days and no chronic course"
+  ],
+  "ko": [
+   "A형 간염",
+   "주로 분변경구 전파되며 평균 잠복기 28일로 만성화되지 않는 바이러스간염"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "63f7392f3876920c"
+  },
+  "statement": "A型肝炎は主に糞口感染で広がり、潜伏期は平均28日（15〜50日）である。慢性化はしない。",
+  "source": "CDC. Clinical Overview of Hepatitis A（2025-08-29更新）",
+  "doi": null,
+  "url": "https://www.cdc.gov/hepatitis-a/hcp/clinical-overview/index.html",
+  "category": "GOV_US",
+  "status": "verified_sources"
+ },
+ "LV-064": {
+  "ja": [
+   "E型肝炎",
+   "潜伏期間2〜9週間、平均6週間で不顕性感染も多いウイルス性肝炎"
+  ],
+  "en": [
+   "Hepatitis E",
+   "Viral hepatitis with frequent asymptomatic infection and incubation of 2–9 weeks, averaging 6 weeks"
+  ],
+  "ko": [
+   "E형 간염",
+   "무증상 감염이 많고 잠복기가 2~9주로 평균 6주인 바이러스간염"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "fddcfdb279501c71"
+  },
+  "statement": "E型肝炎の潜伏期は2〜9週間（平均6週間）で、不顕性感染が多い。発症すると発熱、消化器症状、肝腫大、黄疸などがみられ、大半は安静で治るが、妊娠後期の妊婦では劇症化しやすいと報告されている。",
+  "source": "厚生労働省『E型肝炎に関するQ&A』",
+  "doi": null,
+  "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/hepatitis-e-virus_qa.html",
+  "category": "GOV_JP",
+  "status": "verified_sources"
+ },
+ "LV-072": {
+  "ja": [
+   "エキノコックス症",
+   "キツネや犬の糞便中の虫卵で汚染された食品・水を介し、主に肝や肺に病変を生じる"
+  ],
+  "en": [
+   "Echinococcosis",
+   "Eggs from fox or dog feces contaminate food or water, with lesions mainly in liver or lungs"
+  ],
+  "ko": [
+   "포충증",
+   "여우·개 분변의 충란으로 오염된 음식이나 물을 통해 감염되며 주로 간과 폐에 병변이 생긴다"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "9bb1917355fb773c"
+  },
+  "statement": "エキノコックス症は、エキノコックスに感染したキツネや犬の糞便中の虫卵で汚染された食物や水を飲み込むことで感染し、人では主に肝臓や肺に寄生する。症状が出るのは一般に感染から10年前後で、人から人へは感染しない。",
+  "source": "厚生労働省健康局結核感染症課 事務連絡『愛知県における犬のエキノコックス症感染事例について（情報提供）』（平成26年4月8日）",
+  "doi": null,
+  "url": "https://www.mhlw.go.jp/bunya/kenkou/kekkaku-kansenshou18/pdf/140409_01.pdf",
+  "category": "GOV_JP",
+  "status": "verified_sources"
+ },
+ "LV-080": {
+  "ja": [
+   "自己免疫性肝炎",
+   "抗核抗体や抗平滑筋抗体、IgG高値、組織でのinterface hepatitisなどが診断項目"
+  ],
+  "en": [
+   "Autoimmune hepatitis",
+   "Diagnostic features include antinuclear or smooth muscle antibodies, raised IgG and interface hepatitis"
+  ],
+  "ko": [
+   "자가면역간염",
+   "항핵항체 또는 항평활근항체·IgG 상승·경계면간염 등이 진단 항목이다"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "db85f2e6d42ed73e"
+  },
+  "statement": "日本のAIHの診断項目は、①抗核抗体または抗平滑筋抗体陽性、②IgG高値（基準上限の1.1倍超）、③組織学的なinterface hepatitisや形質細胞浸潤、④副腎皮質ステロイドが著効、⑤他の原因による肝障害の否定、の5つである。①〜④のうち3項目以上と⑤を満たせば典型例、1項目以上と⑤を満たせば非典型例とする。",
+  "source": "厚生労働省 指定難病95『自己免疫性肝炎』概要・診断基準等",
+  "doi": null,
+  "url": "https://www.mhlw.go.jp/content/10905000/001173516.pdf",
+  "category": "GOV_JP",
+  "status": "verified_sources"
+ },
+ "LV-084": {
+  "ja": [
+   "Wilson病",
+   "ATP7Bの異常で胆汁への銅排泄が障害され、肝や脳などに銅が沈着する"
+  ],
+  "en": [
+   "Wilson disease",
+   "ATP7B alterations impair biliary copper excretion, leading to copper deposition in the liver and brain"
+  ],
+  "ko": [
+   "윌슨병",
+   "ATP7B 이상으로 구리의 담즙 배설이 저하되어 간과 뇌 등에 구리가 쌓인다"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "44e067d9e2d330eb"
+  },
+  "statement": "Wilson病はATP7B遺伝子の変化による常染色体潜性（劣性）遺伝の疾患で、銅の胆汁への排泄が障害され、肝、脳、腎などに銅が沈着して障害を起こす。日本の患者数は約3,000人とされる。",
+  "source": "厚生労働省 指定難病171『ウィルソン病』概要・診断基準等",
+  "doi": null,
+  "url": "https://www.mhlw.go.jp/content/10905000/001174379.pdf",
+  "category": "GOV_JP",
+  "status": "verified_sources"
+ },
+ "LV-088": {
+  "ja": [
+   "遺伝性ヘモクロマトーシス",
+   "肝・皮膚・膵・関節などに鉄が沈着し、肝硬変や糖尿病を来し得る"
+  ],
+  "en": [
+   "Hereditary hemochromatosis",
+   "Iron deposits in liver, skin, pancreas and joints and can lead to cirrhosis or diabetes"
+  ],
+  "ko": [
+   "유전성 혈색소침착증",
+   "간·피부·췌장·관절 등에 철이 쌓여 간경변이나 당뇨병을 일으킬 수 있다"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "ac281aac2f103435"
+  },
+  "statement": "遺伝性ヘモクロマトーシスでは鉄が皮膚、心臓、肝臓、膵臓、関節に沈着し、進行すると関節炎、肝硬変や肝癌、糖尿病、心臓の異常、皮膚の色素沈着をきたす。",
+  "source": "MedlinePlus Genetics. Hereditary hemochromatosis（最終更新 2019-02-01）",
+  "doi": null,
+  "url": "https://medlineplus.gov/genetics/condition/hereditary-hemochromatosis/",
+  "category": "GOV_US",
+  "status": "verified_sources"
+ },
+ "LV-096": {
+  "ja": [
+   "DDW-J 2004スケール",
+   "CIOMS/RUCAMを参考に日本で薬物性肝障害の診断に提案された尺度"
+  ],
+  "en": [
+   "DDW-J 2004 scale",
+   "Japanese diagnostic scale for drug-induced liver injury modeled on CIOMS/RUCAM"
+  ],
+  "ko": [
+   "DDW-J 2004 척도",
+   "CIOMS/RUCAM을 참고해 일본에서 약물성 간손상 진단에 제안한 척도"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "4c86d8ec181bd540"
+  },
+  "statement": "日本では、CIOMS/RUCAMスケールを参考にしたDDW-J 2004スケールが薬物性肝障害の診断に提案され、薬物リンパ球刺激試験（DLST）を診断項目に含む。日本人127例での感度は、DDW-J 2004スケールが93.8%、CIOMS/RUCAMが77.8%と報告されている。",
+  "source": "Tajiri K, Shimizu Y. Practical guidelines for diagnosis and early management of drug-induced liver injury. World J Gastroenterol 2008;14:6774-6785",
+  "doi": "10.3748/wjg.14.6774",
+  "url": "https://wjgnet.com/1007-9327/full/v14/i44/6774.htm",
+  "category": "RESTRICTED",
+  "status": "verified_sources"
  }
 });

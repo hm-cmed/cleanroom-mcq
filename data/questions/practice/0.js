@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(0, "a5ecf94a9eb723dc", {
+window.PRACTICE_REGISTER(0, "cea5e27ee2106448", {
  "NA-001": {
   "ja": [
    "看護過程",
@@ -272,6 +272,231 @@ window.PRACTICE_REGISTER(0, "a5ecf94a9eb723dc", {
   "doi": null,
   "url": "https://www.mhlw.go.jp/content/10900000/001172491.pdf",
   "category": "GOV_JP",
+  "status": "draft"
+ },
+ "NA-002": {
+  "ja": [
+   "医薬品の安全使用のための業務手順書",
+   "各医療機関が規模や特性に合わせて薬の安全な使用手順を定める文書"
+  ],
+  "en": [
+   "Medication safety procedures manual",
+   "Facility-specific document defining safe medication procedures according to local capacity and needs"
+  ],
+  "ko": [
+   "의약품 안전사용 업무지침서",
+   "각 의료기관의 규모와 특성에 맞추어 약의 안전한 사용 절차를 정한 문서"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "db6979489bf247e9"
+  },
+  "statement": "医薬品の安全使用のための業務手順書は、すべての医療機関等に作成が求められている手順書であり、各施設は規模や特性に応じて実施可能な手順書を作成し、それに基づいて業務を行う。厚生労働省の作成マニュアル（平成30年改訂版）は、与薬の安全について、患者への確実な与薬を行うための手順（看護業務手順など）を作成して周知すること、医薬品の使用前に医薬品・対象患者・使用部位を確認することなどを、手順書に定める事項として示している。",
+  "source": "平成29年度厚生労働科学特別研究「医薬品の安全使用のための業務に関する手順書の策定に関する研究」（研究代表者 土屋文人）. 「医薬品の安全使用のための業務手順書」作成マニュアル（平成30年改訂版）. 平成30年5月",
+  "doi": null,
+  "url": "https://www.mhlw.go.jp/content/10800000/000903657.pdf",
+  "category": "RESTRICTED",
+  "status": "draft"
+ },
+ "NA-004": {
+  "ja": [
+   "腹部聴診",
+   "腹部で視診の直後、腸蠕動を変え得る打診・触診より前に行う診察"
+  ],
+  "en": [
+   "Abdominal auscultation",
+   "Abdominal examination step after inspection and before percussion or palpation can alter peristalsis"
+  ],
+  "ko": [
+   "복부 청진",
+   "복부 시진 후 장운동에 영향을 줄 수 있는 타진·촉진보다 먼저 하는 진찰"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "49a5d8abd6b763b0"
+  },
+  "statement": "身体診察の手技は組み合わせて行うが、腹部の診察では順序が異なる。打診や触診は腸の蠕動を人為的に刺激するため、聴診を打診・触診より先に行い、腹部の診察は視診、聴診、打診（叩打診を含む）、触診の順に進める。聴診では腸蠕動音と腹部の血管音を聴取する。",
+  "source": "公益社団法人全日本病院協会. 看護師の特定行為研修における実習指導（共通科目）の手引き. 平成30年3月",
+  "doi": null,
+  "url": "https://www.mhlw.go.jp/content/001602109.pdf",
+  "category": "RESTRICTED",
+  "status": "draft"
+ },
+ "NA-006": {
+  "ja": [
+   "診療録",
+   "診療した医師が診療事項を遅滞なく記載する記録"
+  ],
+  "en": [
+   "Medical record",
+   "Record in which the physician promptly documents the care provided"
+  ],
+  "ko": [
+   "진료기록부",
+   "진료한 의사가 진료 사항을 지체 없이 기록하는 문서"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "255d732a6e3ce6cb"
+  },
+  "statement": "診療録は、医師が診療をしたとき遅滞なく診療に関する事項を記載するもので、病院・診療所に勤務する医師の診療録はその管理者が、それ以外の診療録は医師本人が、5年間保存しなければならない（医師法第24条）。病院については、医療法第21条第1項第9号に基づき診療に関する諸記録を備えて置くこととされ、医療法施行規則第20条第10号は、その諸記録を、過去2年間の病院日誌、各科診療日誌、処方せん、手術記録、看護記録、検査所見記録、エックス線写真、入院患者及び外来患者の数を明らかにする帳簿並びに入院診療計画書と定めている。看護記録はこの諸記録の一つとして位置づけられ、診療録と並んで、診療・看護の経過を後から確認できる記録として保存される。",
+  "source": "医師法（昭和23年法律第201号、令和3年法律第49号による改正を含む現行法）",
+  "doi": null,
+  "url": null,
+  "category": "GOV_JP",
+  "status": "draft"
+ },
+ "NA-007": {
+  "ja": [
+   "説明と理解を得る努力",
+   "日本の医療法で、医療者が患者に適切に説明し理解を得るよう努める責務"
+  ],
+  "en": [
+   "Explaining care and seeking understanding",
+   "Duty under Japanese medical law to explain care appropriately and seek the patient’s understanding"
+  ],
+  "ko": [
+   "설명 및 이해를 얻기 위한 노력",
+   "일본 의료법에서 의료인이 환자에게 적절히 설명하고 이해를 얻도록 노력하는 책무"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "fa168f582a154a64"
+  },
+  "statement": "医療法第1条の4第2項は、医療提供の理念として、医師、歯科医師、薬剤師、看護師その他の医療の担い手は、医療を提供するに当たり、適切な説明を行い、医療を受ける者の理解を得るよう努めなければならないと定めている。厚生労働省の「診療情報の提供等に関する指針」は、診療情報の提供を、口頭による説明、説明文書の交付、診療記録の開示等の方法により、患者等にとって理解を得やすいよう懇切丁寧に行うこととし、診療中の患者には、現在の症状及び診断病名、予後、処置及び治療の方針、処方する薬剤の薬剤名・服用方法・効能・特に注意を要する副作用などについて、原則として丁寧に説明しなければならないとする。患者等が診療記録の開示を求めた場合は原則として応じなければならず、患者の同意を得ずに患者以外の者へ診療情報を提供することは守秘義務に反する。看護師も医療従事者等の一員として、説明の場への同席や理解の確認を通じ、患者の自己決定を支える関わりを持つ。",
+  "source": "厚生労働省医政局長通知「診療情報の提供等に関する指針の策定について」（平成15年9月12日 医政発第0912001号）別添「診療情報の提供等に関する指針」",
+  "doi": null,
+  "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb3403&dataType=1",
+  "category": "GOV_JP",
+  "status": "draft"
+ },
+ "NA-008": {
+  "ja": [
+   "手指衛生",
+   "患者に触れる前、無菌操作の前、体液曝露リスクの後などにWHOが求める行動"
+  ],
+  "en": [
+   "Hand hygiene",
+   "WHO practice before touching a patient, before aseptic tasks and after body fluid exposure risk"
+  ],
+  "ko": [
+   "손 위생",
+   "환자 접촉 전·무균 처치 전·체액 노출 위험 후 등에 WHO가 요구하는 행동"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "4f885567fab7dc28"
+  },
+  "statement": "WHOの手指衛生ガイドライン（2009）は、医療現場で手指衛生を行うべき5つのタイミング（My Five Moments for Hand Hygiene）として、(1)患者に触れる前、(2)清潔・無菌操作の前、(3)体液曝露のリスクの後、(4)患者に触れた後、(5)患者の周囲環境に触れた後、を示している。(1)(2)は患者を守るため、(3)(4)(5)は医療従事者自身と医療環境を守るために行う。手指衛生は手袋の使用の有無にかかわらず行い、手に目に見える汚れがない場合の日常的な手指衛生にはアルコール製剤による擦式手指消毒が推奨され、擦式は20〜30秒、石けんと流水による手洗いは40〜60秒を全体の手順の目安とする。",
+  "source": "World Health Organization. WHO Guidelines on Hand Hygiene in Health Care. Geneva: World Health Organization; 2009. ISBN 9789241597906",
+  "doi": null,
+  "url": null,
+  "category": "RESTRICTED",
+  "status": "draft"
+ },
+ "NA-009": {
+  "ja": [
+   "与薬前の確認",
+   "薬剤・患者・使用部位などが適切かを実施前に確かめる行動"
+  ],
+  "en": [
+   "Pre-administration medication check",
+   "Verifying the drug, recipient and application site before giving medication"
+  ],
+  "ko": [
+   "투약 전 확인",
+   "약제·환자·적용 부위 등이 맞는지 투약 전에 살피는 행동"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "cb25729381b03397"
+  },
+  "statement": "与薬は、薬剤そのもの・対象患者・使用部位などを実施の前に確かめることが安全の土台になる場面である。厚生労働省の「医薬品の安全使用のための業務手順書」作成マニュアル（平成30年改訂版）は、医薬品の使用前に医薬品・対象患者・使用部位を確認することと、患者への確実な与薬を行うための手順を作成して周知することを、手順書に定める事項として示している。患者の取り違えを防ぐ確認では、名前だけでなく、患者が身につけているネームバンドと照合することが基本になる。公益財団法人日本医療機能評価機構の医療事故情報収集等事業では、医療機関から報告された医療事故情報とヒヤリ・ハット事例を集計・分析し、報告書・年報や医療安全情報として広く共有する仕組みが続いており、2020年年報では、2020年に報告された医療事故情報4,802件のうち、事故の概要が「薬剤」に区分されるものが387件（8.1％）であった。看護師は、実施直前の確認を省略せず、照合の結果が一致しないときは与薬を進めずに確かめ直す。",
+  "source": "公益財団法人日本医療機能評価機構 医療事故防止事業部. 医療事故情報収集等事業 2020年年報",
+  "doi": null,
+  "url": "https://www.med-safe.jp/pdf/year_report_2020.pdf",
+  "category": "RESTRICTED",
+  "status": "draft"
+ },
+ "NA-010": {
+  "ja": [
+   "小さすぎる血圧計カフ",
+   "上腕周囲に対するサイズの不適合で血圧が実際よりも高く測定される原因"
+  ],
+  "en": [
+   "Undersized blood pressure cuff",
+   "Cuff fit problem relative to arm circumference that overestimates blood pressure"
+  ],
+  "ko": [
+   "너무 작은 혈압계 커프",
+   "위팔 둘레에 맞지 않아 혈압이 실제보다 높게 측정되는 커프 문제"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "9b319271540652a9"
+  },
+  "statement": "血圧の値は、測定の条件によって変わるため、条件をそろえて測ることが正確さの前提になる。米国心臓協会（AHA）の科学的声明は、カフのゴム嚢の長さが上腕周囲の75〜100％、幅が37〜50％になるものを選ぶこととし、小さすぎるカフでは値が実際より高く、大きすぎるカフでは低く出るとしている。測定を受ける人は、測定前の少なくとも30分はカフェイン・運動・喫煙を避け、背もたれのある椅子に座って足底を床につけ、3〜5分安静にし、安静中も測定中も話さない。腕は衣服を脱いで出し、机などに支えて、カフの中央が心臓（右房）の高さに来るようにする。背もたれがないと収縮期血圧が5〜15mmHg、脚を組むと5〜8mmHg高くなることがある。推奨される体位と通常の診察台での体位を比べた研究（CORRECT BP、150人）では、足底を床につけ背もたれと腕の支持のある椅子での測定に比べ、診察台での測定は収縮期で7.0mmHg、拡張期で4.5mmHg高かった。",
+  "source": "Muntner P, Shimbo D, Carey RM, et al. Measurement of Blood Pressure in Humans: A Scientific Statement From the American Heart Association. Hypertension. 2019;73(5):e35-e66",
+  "doi": "10.1161/HYP.0000000000000087",
+  "url": "https://doi.org/10.1161/HYP.0000000000000087",
+  "category": "RESTRICTED",
+  "status": "draft"
+ },
+ "NA-011": {
+  "ja": [
+   "口腔ケア",
+   "施設高齢者の肺炎予防を意識し、唾液中の細菌に着目して口内を清潔に保つ"
+  ],
+  "en": [
+   "Oral care",
+   "Maintains a clean mouth to address bacteria in saliva in pneumonia prevention for older residents"
+  ],
+  "ko": [
+   "구강간호",
+   "시설 노인의 폐렴 예방을 위해 침 속 세균에 주목하여 입안을 청결하게 유지한다"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "059a09c46e19a730"
+  },
+  "statement": "施設で暮らす高齢者の肺炎には、口腔内の細菌を含む唾液や分泌物が気道に入ることが関わるため、口腔内を清潔に保つケアが予防の関わりの一つになる。口腔ケアの効果をまとめた系統的レビュー（Cochrane、2022年更新）では、介護施設等の入所者を対象とする無作為化比較試験6件（6,244人）で、専門的な口腔ケアと通常の口腔ケアが比べられた。肺炎の発生そのものに差があるかは、証拠が十分でなく結論づけられなかった。一方、肺炎に関連する死亡については、24か月の追跡で専門的な口腔ケアの方が低い可能性を示す結果（リスク比0.43、95％信頼区間0.25〜0.76）が、確実性の低い証拠として2件（454人）の統合から得られている。口腔ケアは、口から食べているかどうかに関係なく行うものであり、食べていない人では唾液による口腔内の自浄作用が働きにくく細菌が増えやすいため、食事をしていない場面でも観察とケアを続ける。",
+  "source": "Cao Y, Liu C, Lin J, Ng L, Needleman I, Walsh T, Li C. Oral care measures for preventing nursing home-acquired pneumonia. Cochrane Database of Systematic Reviews. 2022;(11):CD012416",
+  "doi": "10.1002/14651858.CD012416.pub3",
+  "url": "https://doi.org/10.1002/14651858.CD012416.pub3",
+  "category": "RESTRICTED",
+  "status": "draft"
+ },
+ "NA-012": {
+  "ja": [
+   "クリティカルシンキング",
+   "看護判断に向け患者情報を鵜呑みにせず、根拠を基に分析・解釈・評価する思考"
+  ],
+  "en": [
+   "Critical thinking",
+   "Analyzing, interpreting and evaluating patient information against evidence to guide nursing judgment"
+  ],
+  "ko": [
+   "비판적 사고",
+   "간호 판단을 위해 환자 정보를 그대로 받아들이지 않고 근거에 따라 분석·해석·평가하는 사고"
+  ],
+  "translation": {
+   "method": "machine",
+   "translated_at": "2026-12-18",
+   "source_hash": "0f733b754f3db28a"
+  },
+  "statement": "看護におけるクリティカルシンキングは、患者の情報をそのまま受け取らず、根拠に基づいて分析・解釈・評価し、臨床的な判断と意思決定につなげる思考の働きである。看護の文献を対象とした概念分析では、その中核の技能として分析、評価、推論、解釈が最もよく挙げられ、自分の偏見に向き合う誠実さ、知的な好奇心、開かれた態度といった心の習慣が伴うものと整理されている。別の整理では、観察・経験・コミュニケーションから得た情報を能動的に捉え、分析・統合・評価して行動の判断に至る過程と定義される。看護過程で集めた情報を看護上の問題へ結びつける分析の場面は、この思考が働く代表的な場面であり、クリティカルシンキングは教育と訓練によって高められる技能と位置づけられる。",
+  "source": "Carbogim FC, Oliveira LB, Püschel VAA. Critical thinking: concept analysis from the perspective of Rodger's evolutionary method of concept analysis. Rev Lat Am Enfermagem. 2016;24:e2785",
+  "doi": "10.1590/1518-8345.1191.2785",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5016005/",
+  "category": "OPEN",
   "status": "draft"
  }
 });

@@ -11,7 +11,7 @@ window.PRACTICE = {
     "HP-001"
    ],
    "bundle": 7,
-   "version": "c50c594320c08f2d"
+   "version": "ad5f2c9100d2e20d"
   },
   "UG": {
    "names": [
@@ -24,7 +24,7 @@ window.PRACTICE = {
     "UG-001"
    ],
    "bundle": 7,
-   "version": "c50c594320c08f2d"
+   "version": "ad5f2c9100d2e20d"
   },
   "ES": {
    "names": [
@@ -37,7 +37,7 @@ window.PRACTICE = {
     "ES-001"
    ],
    "bundle": 7,
-   "version": "c50c594320c08f2d"
+   "version": "ad5f2c9100d2e20d"
   },
   "GD": {
    "names": [
@@ -50,7 +50,7 @@ window.PRACTICE = {
     "GD-001"
    ],
    "bundle": 7,
-   "version": "c50c594320c08f2d"
+   "version": "ad5f2c9100d2e20d"
   },
   "IN": {
    "names": [
@@ -63,7 +63,7 @@ window.PRACTICE = {
     "IN-006"
    ],
    "bundle": 7,
-   "version": "c50c594320c08f2d"
+   "version": "ad5f2c9100d2e20d"
   },
   "LV": {
    "names": [
@@ -73,10 +73,19 @@ window.PRACTICE = {
    ],
    "cards": 114,
    "ids": [
-    "LV-006"
+    "LV-006",
+    "LV-013",
+    "LV-020",
+    "LV-052",
+    "LV-064",
+    "LV-072",
+    "LV-080",
+    "LV-084",
+    "LV-088",
+    "LV-096"
    ],
    "bundle": 7,
-   "version": "c50c594320c08f2d"
+   "version": "ad5f2c9100d2e20d"
   },
   "BP": {
    "names": [
@@ -89,7 +98,7 @@ window.PRACTICE = {
     "BP-006"
    ],
    "bundle": 7,
-   "version": "c50c594320c08f2d"
+   "version": "ad5f2c9100d2e20d"
   },
   "AB": {
    "names": [
@@ -102,7 +111,7 @@ window.PRACTICE = {
     "AB-001"
    ],
    "bundle": 7,
-   "version": "c50c594320c08f2d"
+   "version": "ad5f2c9100d2e20d"
   },
   "XS": {
    "names": [
@@ -115,7 +124,7 @@ window.PRACTICE = {
     "XS-002"
    ],
    "bundle": 7,
-   "version": "c50c594320c08f2d"
+   "version": "ad5f2c9100d2e20d"
   },
   "NG": {
    "names": [
@@ -128,7 +137,7 @@ window.PRACTICE = {
     "NG-001"
    ],
    "bundle": 7,
-   "version": "c50c594320c08f2d"
+   "version": "ad5f2c9100d2e20d"
   },
   "AR": {
    "names": [
@@ -1376,7 +1385,7 @@ window.PRACTICE = {
     "PE-001"
    ],
    "bundle": 7,
-   "version": "c50c594320c08f2d"
+   "version": "ad5f2c9100d2e20d"
   },
   "ME": {
    "names": [
@@ -1433,7 +1442,7 @@ window.PRACTICE = {
     "HB-003"
    ],
    "bundle": 0,
-   "version": "a5ecf94a9eb723dc"
+   "version": "cea5e27ee2106448"
   },
   "PP": {
    "names": [
@@ -1446,7 +1455,7 @@ window.PRACTICE = {
     "PP-001"
    ],
    "bundle": 0,
-   "version": "a5ecf94a9eb723dc"
+   "version": "cea5e27ee2106448"
   },
   "SW": {
    "names": [
@@ -1459,7 +1468,7 @@ window.PRACTICE = {
     "SW-002"
    ],
    "bundle": 0,
-   "version": "a5ecf94a9eb723dc"
+   "version": "cea5e27ee2106448"
   },
   "NA": {
    "names": [
@@ -1469,10 +1478,19 @@ window.PRACTICE = {
    ],
    "cards": 11,
    "ids": [
-    "NA-001"
+    "NA-001",
+    "NA-002",
+    "NA-004",
+    "NA-006",
+    "NA-007",
+    "NA-008",
+    "NA-009",
+    "NA-010",
+    "NA-011",
+    "NA-012"
    ],
    "bundle": 0,
-   "version": "a5ecf94a9eb723dc"
+   "version": "cea5e27ee2106448"
   },
   "AD": {
    "names": [
@@ -1485,7 +1503,7 @@ window.PRACTICE = {
     "AD-001"
    ],
    "bundle": 0,
-   "version": "a5ecf94a9eb723dc"
+   "version": "cea5e27ee2106448"
   },
   "AG": {
    "names": [
@@ -1498,7 +1516,7 @@ window.PRACTICE = {
     "AG-001"
    ],
    "bundle": 0,
-   "version": "a5ecf94a9eb723dc"
+   "version": "cea5e27ee2106448"
   },
   "CD": {
    "names": [
@@ -1511,7 +1529,7 @@ window.PRACTICE = {
     "CD-001"
    ],
    "bundle": 0,
-   "version": "a5ecf94a9eb723dc"
+   "version": "cea5e27ee2106448"
   },
   "MA": {
    "names": [
@@ -1524,7 +1542,7 @@ window.PRACTICE = {
     "MA-001"
    ],
    "bundle": 0,
-   "version": "a5ecf94a9eb723dc"
+   "version": "cea5e27ee2106448"
   },
   "MH": {
    "names": [
@@ -1537,7 +1555,7 @@ window.PRACTICE = {
     "MH-001"
    ],
    "bundle": 0,
-   "version": "a5ecf94a9eb723dc"
+   "version": "cea5e27ee2106448"
   },
   "HC": {
    "names": [
@@ -1550,7 +1568,7 @@ window.PRACTICE = {
     "HC-001"
    ],
    "bundle": 0,
-   "version": "a5ecf94a9eb723dc"
+   "version": "cea5e27ee2106448"
   },
   "NT": {
    "names": [
@@ -1563,7 +1581,7 @@ window.PRACTICE = {
     "NT-001"
    ],
    "bundle": 0,
-   "version": "a5ecf94a9eb723dc"
+   "version": "cea5e27ee2106448"
   },
   "BS": {
    "names": [
