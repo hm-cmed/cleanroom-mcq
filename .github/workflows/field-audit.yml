@@ -5,7 +5,7 @@ on:
     branches: [codex/all-fields-trilingual]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   check:
@@ -15,8 +15,6 @@ jobs:
       FACTS_DIR: _facts
     steps:
       - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
       - uses: actions/checkout@v6
         with:
           repository: hm-cmed/cleanroom-facts
@@ -26,14 +24,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pyyaml==6.0.3
-      - name: 全領域の収録状況を集計
+      - run: python tools/build.py
+      - name: 作業ブランチに自主練習用データだけを保存
+        if: github.ref == 'refs/heads/codex/all-fields-trilingual'
         run: |
-          PYTHONPATH=tools python - <<'PY'
-          from common import *
-          from collections import Counter
-          facts=load_facts(DEFAULT_FACTS)
-          for d,info in load_domains(DEFAULT_FACTS).items():
-              cards=[c for c in facts.values() if c["id"].startswith(d+"-")]
-              counts=Counter(c['publication_info']['status'] for c in cards)
-              print('DOMAIN',d,len(cards),counts['verified_expert']+counts['verified_sources'],counts['draft'],sum(bool(c.get('assertion',{}).get('common_misconception')) for c in cards),len(set(c['subdomain'] for c in cards)))
-          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/questions/practice
+          git diff --cached --quiet && exit 0
+          git commit -m "自主練習用の対訳と根拠を分野別に出力"
+          git push origin HEAD:refs/heads/codex/all-fields-trilingual

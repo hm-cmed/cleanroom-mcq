@@ -23,6 +23,7 @@ import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import DEFAULT_FACTS, ROOT, is_current_approval, item_hash, load_domains, load_facts, load_items  # noqa: E402
+import practice
 import curriculum  # noqa: E402
 
 ID_RE = re.compile(r"^Q-[A-Z]{2}-\d{3}$")
@@ -309,8 +310,10 @@ def main() -> int:
             print("  エラー:", e)
         return 1
     data = export(items, facts, git_head(args.facts), domains, cur)
+    practice_data = practice.prepare(ROOT, facts, domains, numbers)
     write_coverage(data)
     write_questions(data, Path(ROOT) / "data" / "questions")
+    practice.write(Path(ROOT) / "data" / "questions" / "practice", practice_data)
     print("data/questions/ を作りました")
     return 0
 

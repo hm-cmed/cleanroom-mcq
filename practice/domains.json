@@ -1,0 +1,726 @@
+{
+  "AA": [
+    "Anma techniques",
+    "안마 수기"
+  ],
+  "AB": [
+    "Peritoneum, abdominal wall & acute abdomen",
+    "복막·복벽·급성 복증"
+  ],
+  "AC": [
+    "Common symptoms",
+    "흔한 증상"
+  ],
+  "AD": [
+    "Adult nursing",
+    "성인간호학"
+  ],
+  "AE": [
+    "Clinical reasoning & sports",
+    "증상별 접근·스포츠"
+  ],
+  "AG": [
+    "Gerontological nursing",
+    "노인간호학"
+  ],
+  "AK": [
+    "Acupuncture & moxibustion basics",
+    "침구학 기초"
+  ],
+  "AL": [
+    "Allergic disorders",
+    "알레르기 질환"
+  ],
+  "AN": [
+    "Congenital neurological disorders",
+    "선천성 신경계 질환"
+  ],
+  "AR": [
+    "Arrhythmias",
+    "부정맥"
+  ],
+  "AS": [
+    "Physical therapy assessment",
+    "물리치료 평가"
+  ],
+  "AT": [
+    "Prosthetics, orthotics & aids",
+    "의지·보조기 및 보조기기"
+  ],
+  "AX": [
+    "Anxiety, stress & somatic symptoms",
+    "불안·스트레스·신체증상"
+  ],
+  "AZ": [
+    "Principles of manual therapy",
+    "수기요법 총론"
+  ],
+  "BA": [
+    "Bacterial infections",
+    "세균 감염"
+  ],
+  "BD": [
+    "Skeletal & metabolic bone disorders",
+    "골격 및 대사성 뼈 질환"
+  ],
+  "BL": [
+    "Hematology fundamentals",
+    "혈액학 총론"
+  ],
+  "BO": [
+    "Bone and soft tissue tumors",
+    "골·연부조직 종양"
+  ],
+  "BP": [
+    "Biliary tract & pancreas",
+    "담도·췌장"
+  ],
+  "BR": [
+    "Breast disorders",
+    "유방 질환"
+  ],
+  "BS": [
+    "Foundations of physical therapy",
+    "물리치료학 개론"
+  ],
+  "BT": [
+    "Brain tumors",
+    "뇌종양"
+  ],
+  "CD": [
+    "Pediatric nursing",
+    "아동간호학"
+  ],
+  "CG": [
+    "Chromosomal, sex development & endocrine disorders",
+    "염색체·성발달·내분비 이상"
+  ],
+  "CH": [
+    "Congenital heart disease",
+    "선천성 심장 질환"
+  ],
+  "CM": [
+    "Chlamydia, Mycoplasma & Rickettsia",
+    "클라미디아·마이코플라스마·리케차"
+  ],
+  "CP": [
+    "Physical therapy for internal disorders",
+    "내부장애 물리치료"
+  ],
+  "CT": [
+    "Rheumatic & connective tissue diseases",
+    "류마티스·결합조직 질환"
+  ],
+  "CX": [
+    "Cardiovascular assessment & management",
+    "심혈관 증상·검사·치료"
+  ],
+  "DL": [
+    "Labor & postpartum complications",
+    "분만 및 산후 합병증"
+  ],
+  "DM": [
+    "Diabetes & hypoglycemia",
+    "당뇨병·저혈당"
+  ],
+  "DP": [
+    "Pediatric & geriatric physical therapy",
+    "소아·노인 물리치료"
+  ],
+  "DT": [
+    "Skin tumors and nevi",
+    "피부 종양·모반"
+  ],
+  "DV": [
+    "Child & adolescent mental health",
+    "소아청소년 정신건강"
+  ],
+  "EB": [
+    "Evidence-based medicine & research",
+    "근거중심의학·연구 방법"
+  ],
+  "EL": [
+    "Clinical East Asian medicine",
+    "동양의학 임상"
+  ],
+  "EN": [
+    "Pituitary, adrenal & endocrine disorders",
+    "뇌하수체·부신·내분비 질환"
+  ],
+  "EP": [
+    "Seizures & functional neurological disorders",
+    "발작·기능성 신경계 질환"
+  ],
+  "ES": [
+    "Esophagus",
+    "식도"
+  ],
+  "ET": [
+    "Therapeutic exercise",
+    "운동치료"
+  ],
+  "EV": [
+    "Physical & environmental hazards",
+    "물리적·환경적 위험 요인"
+  ],
+  "EX": [
+    "Endocrine & metabolic assessment",
+    "내분비·대사 검사와 치료"
+  ],
+  "EY": [
+    "Eye, orbit & anterior segment",
+    "눈·안와·전안부"
+  ],
+  "FG": [
+    "Fungal & parasitic infections",
+    "진균·기생충 감염"
+  ],
+  "FP": [
+    "Food poisoning & harmful animals",
+    "식중독·유해 동물"
+  ],
+  "FT": [
+    "Fetal disorders",
+    "태아 이상"
+  ],
+  "GD": [
+    "Stomach & duodenum",
+    "위·십이지장"
+  ],
+  "GN": [
+    "Glomerular disorders",
+    "사구체 질환"
+  ],
+  "GR": [
+    "Growth & development",
+    "성장·발달"
+  ],
+  "GU": [
+    "Urologic tumors & male reproductive health",
+    "비뇨기 종양·남성 생식기"
+  ],
+  "GY": [
+    "Female reproductive disorders",
+    "여성 생식기 질환"
+  ],
+  "HA": [
+    "Acupuncture theory",
+    "침 이론"
+  ],
+  "HB": [
+    "Human structure & function",
+    "인체의 구조와 기능"
+  ],
+  "HC": [
+    "Community & home nursing",
+    "지역사회·가정간호"
+  ],
+  "HF": [
+    "Heart failure",
+    "심부전"
+  ],
+  "HO": [
+    "Laws and practice",
+    "법규 및 실무"
+  ],
+  "HP": [
+    "H. pylori infection",
+    "헬리코박터 파일로리 감염"
+  ],
+  "HS": [
+    "Bleeding & thrombosis",
+    "출혈·혈전증"
+  ],
+  "HT": [
+    "Blood pressure disorders",
+    "혈압 이상"
+  ],
+  "HV": [
+    "Herpesviruses & other viral infections",
+    "헤르페스 등 바이러스 감염"
+  ],
+  "HX": [
+    "Skin, head & neck assessment",
+    "피부·두경부 검사"
+  ],
+  "ID": [
+    "Immunodeficiencies",
+    "면역결핍"
+  ],
+  "IE": [
+    "Pediatric endocrinology & metabolism",
+    "소아 내분비·대사"
+  ],
+  "IG": [
+    "Principles of infection care",
+    "감염 관리 총론"
+  ],
+  "IH": [
+    "Ischemic heart disease",
+    "허혈성 심장 질환"
+  ],
+  "IL": [
+    "Interstitial & immune lung diseases",
+    "간질성·면역성 폐질환"
+  ],
+  "IN": [
+    "Small & large intestine",
+    "소장·대장"
+  ],
+  "JB": [
+    "Immobilization & bandaging",
+    "고정·붕대법"
+  ],
+  "JD": [
+    "Injury assessment",
+    "손상 평가"
+  ],
+  "JF": [
+    "Fractures",
+    "골절"
+  ],
+  "JG": [
+    "Clinical differentiation",
+    "임상 감별"
+  ],
+  "JH": [
+    "Aftercare & injury prevention",
+    "후속 치료·손상 예방"
+  ],
+  "JK": [
+    "Laws & practice management",
+    "법규·시술소 운영"
+  ],
+  "JL": [
+    "Dislocations",
+    "탈구"
+  ],
+  "JM": [
+    "Musculoskeletal foundations",
+    "근골격계 기초"
+  ],
+  "JS": [
+    "Soft tissue injuries",
+    "연부조직 손상"
+  ],
+  "JU": [
+    "Judo therapy principles",
+    "유도정복술 개론"
+  ],
+  "KB": [
+    "Foundations for manual therapy & acupuncture",
+    "안마·침구 기초"
+  ],
+  "KF": [
+    "Kidney failure, electrolytes & acid–base balance",
+    "신부전·수분 전해질·산염기"
+  ],
+  "KK": [
+    "Meridians & acupoints",
+    "경락·경혈 총론"
+  ],
+  "KN": [
+    "Kinesiology & biomechanics",
+    "운동학·생체역학"
+  ],
+  "KT": [
+    "Renal vascular & tubulointerstitial disorders",
+    "신혈관·세뇨관간질 질환"
+  ],
+  "KX": [
+    "Kidney & urinary assessment",
+    "신장·비뇨기 검사와 치료"
+  ],
+  "KY": [
+    "Moxibustion theory",
+    "뜸 이론"
+  ],
+  "LC": [
+    "Thoracic tumors",
+    "흉부 종양"
+  ],
+  "LF": [
+    "Daily living support",
+    "일상생활 지원"
+  ],
+  "LG": [
+    "Acupuncture laws & ethics",
+    "침구 법규·윤리"
+  ],
+  "LV": [
+    "Liver",
+    "간"
+  ],
+  "LW": [
+    "Low vision & community care",
+    "저시력·지역 연계"
+  ],
+  "LY": [
+    "Lymphoid diseases",
+    "림프계 질환"
+  ],
+  "MA": [
+    "Maternity nursing",
+    "모성간호학"
+  ],
+  "MD": [
+    "Mood disorders",
+    "기분장애"
+  ],
+  "ME": [
+    "Health professions education",
+    "보건의료인 교육"
+  ],
+  "MG": [
+    "Massage",
+    "마사지"
+  ],
+  "MH": [
+    "Mental health nursing",
+    "정신간호학"
+  ],
+  "ML": [
+    "Leukemias & myeloid diseases",
+    "백혈병·골수계 질환"
+  ],
+  "MP": [
+    "Myocardial & pericardial disorders",
+    "심근·심낭 질환"
+  ],
+  "MS": [
+    "Musculoskeletal physical therapy",
+    "근골격계 물리치료"
+  ],
+  "MT": [
+    "Lipid, protein & metabolic disorders",
+    "지질·단백질·대사 이상"
+  ],
+  "MY": [
+    "Mycobacteria",
+    "항산균"
+  ],
+  "NA": [
+    "Fundamentals of nursing",
+    "기본간호학"
+  ],
+  "NB": [
+    "Neonatal disorders",
+    "신생아 질환"
+  ],
+  "ND": [
+    "Neurodegenerative & demyelinating diseases",
+    "신경퇴행·탈수초 질환"
+  ],
+  "NG": [
+    "Neurogastroenterology",
+    "신경위장관학"
+  ],
+  "NI": [
+    "Neurological infections & inflammation",
+    "신경계 감염·염증"
+  ],
+  "NL": [
+    "Nose, sinuses & larynx",
+    "코·부비동·후두"
+  ],
+  "NM": [
+    "Neuromuscular diseases",
+    "신경근육 질환"
+  ],
+  "NP": [
+    "Neurological physical therapy",
+    "신경계 물리치료"
+  ],
+  "NT": [
+    "Integrated nursing practice",
+    "통합간호 실무"
+  ],
+  "NX": [
+    "Neurological & musculoskeletal assessment",
+    "신경·운동계 검사"
+  ],
+  "OB": [
+    "Physical rehabilitation in OT",
+    "신체장애 작업치료"
+  ],
+  "OC": [
+    "Occupational poisoning & disease",
+    "직업성 중독·질환"
+  ],
+  "OD": [
+    "Pediatric occupational therapy",
+    "아동 작업치료"
+  ],
+  "OE": [
+    "Occupational therapy assessment",
+    "작업치료 평가"
+  ],
+  "OG": [
+    "Organic mental disorders",
+    "기질성 정신장애"
+  ],
+  "OI": [
+    "Daily activities & participation",
+    "일상생활활동·참여"
+  ],
+  "OL": [
+    "Aging & dementia in OT",
+    "노인·치매 작업치료"
+  ],
+  "OM": [
+    "Mental health in OT",
+    "정신건강 작업치료"
+  ],
+  "ON": [
+    "Neurology & cognition in OT",
+    "신경·인지 작업치료"
+  ],
+  "OP": [
+    "Occupational therapy theories",
+    "작업치료 이론"
+  ],
+  "OR": [
+    "Pharynx, mouth, salivary glands & neck",
+    "인두·구강·침샘·목"
+  ],
+  "OS": [
+    "Musculoskeletal conditions",
+    "근골격계 질환"
+  ],
+  "OT": [
+    "Ear & cranial nerve disorders",
+    "귀·뇌신경 질환"
+  ],
+  "OU": [
+    "Community occupational therapy",
+    "지역사회 작업치료"
+  ],
+  "OW": [
+    "Assistive devices & accessibility",
+    "보조기기·환경 조정"
+  ],
+  "OX": [
+    "Environmental & occupational health",
+    "환경·직업보건"
+  ],
+  "PA": [
+    "Physical agents",
+    "물리적 인자 치료"
+  ],
+  "PB": [
+    "General pediatrics",
+    "소아과 주요 질환"
+  ],
+  "PD": [
+    "Perinatal care",
+    "주산기 관리"
+  ],
+  "PE": [
+    "Pediatric surgery",
+    "소아외과"
+  ],
+  "PG": [
+    "Complications of pregnancy",
+    "임신 합병증"
+  ],
+  "PH": [
+    "Behavioral & physiological syndromes",
+    "생리·행동 관련 장애"
+  ],
+  "PL": [
+    "Pleura, mediastinum & breathing disorders",
+    "흉막·종격동·호흡조절"
+  ],
+  "PM": [
+    "Physical therapy management & ethics",
+    "물리치료 관리·윤리"
+  ],
+  "PN": [
+    "Peripheral neuropathies",
+    "말초신경병"
+  ],
+  "PP": [
+    "Pathophysiology & recovery",
+    "병태생리·회복"
+  ],
+  "PR": [
+    "Personality disorders",
+    "성격장애"
+  ],
+  "PV": [
+    "Pulmonary circulation",
+    "폐순환"
+  ],
+  "PX": [
+    "Psychiatry & psychosomatic care",
+    "정신의학·심신의학"
+  ],
+  "RB": [
+    "Rehabilitation principles",
+    "재활 총론"
+  ],
+  "RC": [
+    "Red blood cell disorders",
+    "적혈구 질환"
+  ],
+  "RE": [
+    "Uveitis & retinal disorders",
+    "포도막염·망막 질환"
+  ],
+  "RI": [
+    "Respiratory infections",
+    "호흡기 감염"
+  ],
+  "RL": [
+    "Related manual therapies",
+    "관련 수기요법"
+  ],
+  "RM": [
+    "Rehabilitation medicine",
+    "재활의학"
+  ],
+  "RO": [
+    "Airway & obstructive lung diseases",
+    "기도·폐쇄성 폐질환"
+  ],
+  "RP": [
+    "Menstruation, fertility & menopause",
+    "월경·가임력·폐경"
+  ],
+  "RX": [
+    "Respiratory assessment",
+    "호흡기 검사와 치료"
+  ],
+  "SA": [
+    "Spondyloarthritis & crystal arthritis",
+    "척추관절염·결정관절염"
+  ],
+  "SB": [
+    "Substance use disorders",
+    "물질사용장애"
+  ],
+  "SC": [
+    "Health promotion",
+    "건강 증진"
+  ],
+  "SD": [
+    "Other skin disorders",
+    "기타 피부 질환"
+  ],
+  "SF": [
+    "Safety, indications & contraindications",
+    "안전·적응증·금기"
+  ],
+  "SI": [
+    "Traditional diagnostic methods",
+    "사진과 변증"
+  ],
+  "SK": [
+    "Inflammatory skin disorders",
+    "염증성 피부 질환"
+  ],
+  "SM": [
+    "Smoking-related harm",
+    "흡연 관련 손상"
+  ],
+  "SP": [
+    "Spine & spinal cord",
+    "척추·척수"
+  ],
+  "ST": [
+    "Cerebrovascular disease",
+    "뇌혈관 질환"
+  ],
+  "SU": [
+    "Shiatsu",
+    "지압"
+  ],
+  "SW": [
+    "Health support & social security",
+    "건강 지원·사회보장"
+  ],
+  "SZ": [
+    "Schizophrenia spectrum",
+    "조현병 스펙트럼"
+  ],
+  "TH": [
+    "Thyroid, parathyroid & minerals",
+    "갑상샘·부갑상샘·무기질"
+  ],
+  "TJ": [
+    "Musculoskeletal trauma",
+    "근골격계 외상"
+  ],
+  "TR": [
+    "Head, neck & skin trauma",
+    "두경부·피부 손상"
+  ],
+  "TU": [
+    "Individual acupoints",
+    "경혈 각론"
+  ],
+  "TX": [
+    "Alcohol, drugs & poisoning",
+    "알코올·약물·중독"
+  ],
+  "TY": [
+    "Traditional East Asian medicine",
+    "동양의학 개론"
+  ],
+  "UG": [
+    "Upper gastrointestinal bleeding",
+    "상부위장관 출혈"
+  ],
+  "UR": [
+    "Urinary tract disorders",
+    "요로 질환"
+  ],
+  "VA": [
+    "Vasculitis",
+    "혈관염"
+  ],
+  "VB": [
+    "Binocular vision & ocular motility testing",
+    "양안시·안구운동 검사"
+  ],
+  "VD": [
+    "Valve disorders & endocarditis",
+    "판막 질환·심내막염"
+  ],
+  "VF": [
+    "Visual function",
+    "시기능 기초"
+  ],
+  "VG": [
+    "Ophthalmic examinations",
+    "안과 검사"
+  ],
+  "VI": [
+    "Acute & pediatric viral infections",
+    "급성·소아 바이러스 감염"
+  ],
+  "VN": [
+    "Visual function testing",
+    "시기능 검사"
+  ],
+  "VO": [
+    "Foundations of orthoptics",
+    "시능교정 기초"
+  ],
+  "VS": [
+    "Vascular diseases",
+    "혈관 질환"
+  ],
+  "VT": [
+    "Orthoptic training & correction",
+    "시능훈련·교정"
+  ],
+  "VW": [
+    "Strabismus & amblyopia assessment",
+    "사시·약시 평가"
+  ],
+  "XS": [
+    "Symptoms, tests & nutrition",
+    "증상·검사·영양"
+  ]
+}
