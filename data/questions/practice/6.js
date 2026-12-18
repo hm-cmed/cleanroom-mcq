@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(6, "cd5bc6bca87d7393", {
+window.PRACTICE_REGISTER(6, "7dfb82d6bbb982ec", {
  "VO-001": {
   "ja": [
    "視能訓練士",
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(6, "cd5bc6bca87d7393", {
   "doi": "10.1097/00006324-197611000-00006",
   "url": null,
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "VB-001": {
   "ja": [
@@ -97,7 +97,7 @@ window.PRACTICE_REGISTER(6, "cd5bc6bca87d7393", {
   "doi": "10.1016/j.ophtha.2022.11.002",
   "url": null,
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "VG-001": {
   "ja": [
@@ -122,7 +122,7 @@ window.PRACTICE_REGISTER(6, "cd5bc6bca87d7393", {
   "doi": "10.1126/science.1957169",
   "url": "https://doi.org/10.1126/science.1957169",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "VW-003": {
   "ja": [
@@ -147,7 +147,7 @@ window.PRACTICE_REGISTER(6, "cd5bc6bca87d7393", {
   "doi": "10.1016/j.pedneo.2014.02.007",
   "url": "https://doi.org/10.1016/j.pedneo.2014.02.007",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "VT-001": {
   "ja": [
@@ -172,7 +172,7 @@ window.PRACTICE_REGISTER(6, "cd5bc6bca87d7393", {
   "doi": "10.1016/j.ophtha.2003.08.001",
   "url": "https://doi.org/10.1016/j.ophtha.2003.08.001",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "LW-001": {
   "ja": [
@@ -197,6 +197,6 @@ window.PRACTICE_REGISTER(6, "cd5bc6bca87d7393", {
   "doi": "10.7759/cureus.16561",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8396411/",
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  }
 });

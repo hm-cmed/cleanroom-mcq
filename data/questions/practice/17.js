@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(17, "d03c5478936db20f", {
+window.PRACTICE_REGISTER(17, "ec1cad3112d3b458", {
  "PG-001": {
   "ja": [
    "妊娠悪阻",
@@ -47,7 +47,7 @@ window.PRACTICE_REGISTER(17, "d03c5478936db20f", {
   "doi": "10.1097/AOG.0000000000005447",
   "url": "https://doi.org/10.1097/AOG.0000000000005447",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "FT-002": {
   "ja": [
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(17, "d03c5478936db20f", {
   "doi": "10.1016/j.ijgo.2015.06.020",
   "url": "https://doi.org/10.1016/j.ijgo.2015.06.020",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "NB-001": {
   "ja": [
@@ -97,7 +97,7 @@ window.PRACTICE_REGISTER(17, "d03c5478936db20f", {
   "doi": "10.1161/CIR.0000000000001367",
   "url": "https://doi.org/10.1161/CIR.0000000000001367",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "CG-002": {
   "ja": [
@@ -122,7 +122,7 @@ window.PRACTICE_REGISTER(17, "d03c5478936db20f", {
   "doi": "10.1038/s41572-019-0143-7",
   "url": "https://doi.org/10.1038/s41572-019-0143-7",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "GR-001": {
   "ja": [
@@ -147,7 +147,7 @@ window.PRACTICE_REGISTER(17, "d03c5478936db20f", {
   "doi": "10.1159/000502231",
   "url": "https://doi.org/10.1159/000502231",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "PD-001": {
   "ja": [

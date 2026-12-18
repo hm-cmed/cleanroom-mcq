@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(19, "87579234146044f3", {
+window.PRACTICE_REGISTER(19, "40fc9b051d4f0621", {
  "FP-002": {
   "ja": [
    "最寄りの保健所長",
@@ -47,7 +47,7 @@ window.PRACTICE_REGISTER(19, "87579234146044f3", {
   "doi": "10.1016/j.ejim.2022.08.013",
   "url": "https://doi.org/10.1016/j.ejim.2022.08.013",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "SM-002": {
   "ja": [
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(19, "87579234146044f3", {
   "doi": "10.1016/j.fct.2022.113179",
   "url": "https://doi.org/10.1016/j.fct.2022.113179",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "OC-002": {
   "ja": [
@@ -97,7 +97,7 @@ window.PRACTICE_REGISTER(19, "87579234146044f3", {
   "doi": "10.1539/eohp.2025-0048",
   "url": "https://doi.org/10.1539/eohp.2025-0048",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "EV-001": {
   "ja": [
@@ -147,6 +147,6 @@ window.PRACTICE_REGISTER(19, "87579234146044f3", {
   "doi": "10.3238/arztebl.2019.0311",
   "url": "https://doi.org/10.3238/arztebl.2019.0311",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  }
 });

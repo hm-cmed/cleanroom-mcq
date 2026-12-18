@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(15, "fc860b2d25b5bd13", {
+window.PRACTICE_REGISTER(15, "e68f009e850f220a", {
  "RC-001": {
   "ja": [
    "血清フェリチン",
@@ -22,7 +22,7 @@ window.PRACTICE_REGISTER(15, "fc860b2d25b5bd13", {
   "doi": "10.1136/gutjnl-2021-325210",
   "url": "https://doi.org/10.1136/gutjnl-2021-325210",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "BL-001": {
   "ja": [
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(15, "fc860b2d25b5bd13", {
   "doi": "10.3390/jcm8091351",
   "url": "https://doi.org/10.3390/jcm8091351",
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "LY-001": {
   "ja": [
@@ -97,7 +97,7 @@ window.PRACTICE_REGISTER(15, "fc860b2d25b5bd13", {
   "doi": "10.1038/bcj.2017.53",
   "url": "https://doi.org/10.1038/bcj.2017.53",
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "HS-001": {
   "ja": [
@@ -147,6 +147,6 @@ window.PRACTICE_REGISTER(15, "fc860b2d25b5bd13", {
   "doi": "10.1055/s-0037-1614494",
   "url": "https://doi.org/10.1055/s-0037-1614494",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  }
 });

@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(13, "3e15bafe54d9a19f", {
+window.PRACTICE_REGISTER(13, "648a3b8bb17c7aca", {
  "ST-001": {
   "ja": [
    "高血圧性脳出血",
@@ -22,7 +22,7 @@ window.PRACTICE_REGISTER(13, "3e15bafe54d9a19f", {
   "doi": "10.1161/STR.0000000000000407",
   "url": "https://doi.org/10.1161/STR.0000000000000407",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "BT-001": {
   "ja": [
@@ -47,7 +47,7 @@ window.PRACTICE_REGISTER(13, "3e15bafe54d9a19f", {
   "doi": "10.1093/neuonc/noab106",
   "url": "https://doi.org/10.1093/neuonc/noab106",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "NI-001": {
   "ja": [
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(13, "3e15bafe54d9a19f", {
   "doi": "10.1086/589747",
   "url": "https://doi.org/10.1086/589747",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "ND-001": {
   "ja": [
@@ -97,7 +97,7 @@ window.PRACTICE_REGISTER(13, "3e15bafe54d9a19f", {
   "doi": "10.1002/alz.13859",
   "url": "https://doi.org/10.1002/alz.13859",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "EP-001": {
   "ja": [
@@ -122,7 +122,7 @@ window.PRACTICE_REGISTER(13, "3e15bafe54d9a19f", {
   "doi": "10.1111/epi.13670",
   "url": "https://doi.org/10.1111/epi.13670",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "PN-001": {
   "ja": [
@@ -147,7 +147,7 @@ window.PRACTICE_REGISTER(13, "3e15bafe54d9a19f", {
   "doi": "10.1186/s42466-020-00064-2",
   "url": "https://doi.org/10.1186/s42466-020-00064-2",
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "NM-001": {
   "ja": [
@@ -197,7 +197,7 @@ window.PRACTICE_REGISTER(13, "3e15bafe54d9a19f", {
   "doi": "10.1016/j.jos.2021.07.028",
   "url": "https://doi.org/10.1016/j.jos.2021.07.028",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "NX-001": {
   "ja": [
@@ -222,7 +222,7 @@ window.PRACTICE_REGISTER(13, "3e15bafe54d9a19f", {
   "doi": "10.1016/S0140-6736(74)91639-0",
   "url": "https://doi.org/10.1016/S0140-6736(74)91639-0",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "BD-002": {
   "ja": [
@@ -272,7 +272,7 @@ window.PRACTICE_REGISTER(13, "3e15bafe54d9a19f", {
   "doi": "10.1002/art.27584",
   "url": "https://doi.org/10.1002/art.27584",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "BO-001": {
   "ja": [
@@ -297,7 +297,7 @@ window.PRACTICE_REGISTER(13, "3e15bafe54d9a19f", {
   "doi": "10.21873/invivo.12308",
   "url": "https://doi.org/10.21873/invivo.12308",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "TJ-001": {
   "ja": [
@@ -322,7 +322,7 @@ window.PRACTICE_REGISTER(13, "3e15bafe54d9a19f", {
   "doi": "10.1097/00005373-199302000-00006",
   "url": "https://doi.org/10.1097/00005373-199302000-00006",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "AN-001": {
   "ja": [
@@ -347,6 +347,6 @@ window.PRACTICE_REGISTER(13, "3e15bafe54d9a19f", {
   "doi": "10.1038/s41572-024-00519-9",
   "url": "https://doi.org/10.1038/s41572-024-00519-9",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  }
 });

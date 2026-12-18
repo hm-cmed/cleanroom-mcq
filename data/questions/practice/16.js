@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(16, "69061a55d9510930", {
+window.PRACTICE_REGISTER(16, "e8d83c5010de5d01", {
  "AL-001": {
   "ja": [
    "アナフィラキシー",
@@ -47,7 +47,7 @@ window.PRACTICE_REGISTER(16, "69061a55d9510930", {
   "doi": "10.1136/ard-2024-225851",
   "url": "https://doi.org/10.1136/ard-2024-225851",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "VA-001": {
   "ja": [
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(16, "69061a55d9510930", {
   "doi": "10.1136/ard-2022-223480",
   "url": "https://doi.org/10.1136/ard-2022-223480",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "SA-001": {
   "ja": [
@@ -97,7 +97,7 @@ window.PRACTICE_REGISTER(16, "69061a55d9510930", {
   "doi": "10.1016/S0140-6736(16)31591-4",
   "url": "https://doi.org/10.1016/S0140-6736(16)31591-4",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "ID-001": {
   "ja": [
@@ -122,6 +122,6 @@ window.PRACTICE_REGISTER(16, "69061a55d9510930", {
   "doi": "10.1038/nrdp.2015.61",
   "url": "https://doi.org/10.1038/nrdp.2015.61",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  }
 });

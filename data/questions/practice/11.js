@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(11, "efa9cc66f767bf46", {
+window.PRACTICE_REGISTER(11, "27f1e80707c63f48", {
  "EN-001": {
   "ja": [
    "視床下部性肥満",
@@ -22,7 +22,7 @@ window.PRACTICE_REGISTER(11, "efa9cc66f767bf46", {
   "doi": "10.3389/fendo.2022.846880",
   "url": "https://doi.org/10.3389/fendo.2022.846880",
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "TH-001": {
   "ja": [
@@ -47,7 +47,7 @@ window.PRACTICE_REGISTER(11, "efa9cc66f767bf46", {
   "doi": "10.1056/NEJMra1510030",
   "url": "https://doi.org/10.1056/NEJMra1510030",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "DM-001": {
   "ja": [
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(11, "efa9cc66f767bf46", {
   "doi": "10.1111/jdi.12119",
   "url": "https://doi.org/10.1111/jdi.12119",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "MT-001": {
   "ja": [
@@ -97,7 +97,7 @@ window.PRACTICE_REGISTER(11, "efa9cc66f767bf46", {
   "doi": "10.5551/jat.GL2022",
   "url": "https://doi.org/10.5551/jat.GL2022",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "BR-002": {
   "ja": [
@@ -122,7 +122,7 @@ window.PRACTICE_REGISTER(11, "efa9cc66f767bf46", {
   "doi": "10.1093/jjco/hyw008",
   "url": "https://doi.org/10.1093/jjco/hyw008",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "IE-001": {
   "ja": [
@@ -147,7 +147,7 @@ window.PRACTICE_REGISTER(11, "efa9cc66f767bf46", {
   "doi": "10.1159/000452150",
   "url": "https://doi.org/10.1159/000452150",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "EX-001": {
   "ja": [
@@ -172,6 +172,6 @@ window.PRACTICE_REGISTER(11, "efa9cc66f767bf46", {
   "doi": "10.4103/ijem.IJEM_553_19",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6987775/",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  }
 });

@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(4, "a4fe1afe27f18cc4", {
+window.PRACTICE_REGISTER(4, "44d6f0d5ae13c7b7", {
  "AZ-004": {
   "ja": [
    "ゲートコントロール説",
@@ -22,7 +22,7 @@ window.PRACTICE_REGISTER(4, "a4fe1afe27f18cc4", {
   "doi": "10.1126/science.150.3699.971",
   "url": "https://doi.org/10.1126/science.150.3699.971",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "AA-002": {
   "ja": [
@@ -47,7 +47,7 @@ window.PRACTICE_REGISTER(4, "a4fe1afe27f18cc4", {
   "doi": "10.1249/01.MSS.0000135789.47716.DB",
   "url": "https://doi.org/10.1249/01.MSS.0000135789.47716.DB",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "MG-003": {
   "ja": [
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(4, "a4fe1afe27f18cc4", {
   "doi": "10.1055/s-0037-1601424",
   "url": "https://doi.org/10.1055/s-0037-1601424",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "SU-003": {
   "ja": [
@@ -172,7 +172,7 @@ window.PRACTICE_REGISTER(4, "a4fe1afe27f18cc4", {
   "doi": "10.1136/bjsports-2011-090297",
   "url": "https://doi.org/10.1136/bjsports-2011-090297",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "SC-001": {
   "ja": [

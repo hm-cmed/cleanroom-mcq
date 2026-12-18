@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(9, "7bfd8ddc89922c3b", {
+window.PRACTICE_REGISTER(9, "2dff57c0b4f0351a", {
  "RI-001": {
   "ja": [
    "感冒",
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(9, "7bfd8ddc89922c3b", {
   "doi": "10.1183/13993003.00158-2025",
   "url": null,
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "PV-001": {
   "ja": [
@@ -94,10 +94,10 @@ window.PRACTICE_REGISTER(9, "7bfd8ddc89922c3b", {
   },
   "statement": "ERS/ATS の2017年の非侵襲的換気ガイドラインは、心原性肺水腫による急性呼吸不全に、バイレベル NIV または CPAP のいずれかを使うことを強く推奨した（エビデンスの確実性は中等度）。心原性ショックと急性冠症候群の患者はこの推奨の対象外である。",
   "source": "Rochwerg B, Brochard L, Elliott MW, et al. Official ERS/ATS clinical practice guidelines: noninvasive ventilation for acute respiratory failure. Eur Respir J 2017;50:1602426",
-  "doi": null,
+  "doi": "10.1183/13993003.02426-2016",
   "url": "https://member.thoracic.org/statements/resources/cc/niv-guidelines.pdf",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "LC-002": {
   "ja": [
@@ -147,7 +147,7 @@ window.PRACTICE_REGISTER(9, "7bfd8ddc89922c3b", {
   "doi": "10.1136/thorax-2023-220304",
   "url": "https://thorax.bmj.com/content/78/11/1143.full.pdf",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "RX-001": {
   "ja": [
@@ -172,6 +172,6 @@ window.PRACTICE_REGISTER(9, "7bfd8ddc89922c3b", {
   "doi": "10.3390/jpm13121649",
   "url": "https://www.mdpi.com/2075-4426/13/12/1649",
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  }
 });

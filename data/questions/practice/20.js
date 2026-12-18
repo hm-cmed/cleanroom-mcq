@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(20, "81233329a64febd8", {
+window.PRACTICE_REGISTER(20, "7b29b0174c10ffcc", {
  "ME-003": {
   "ja": [
    "臨床実習前OSCE",
@@ -47,7 +47,7 @@ window.PRACTICE_REGISTER(20, "81233329a64febd8", {
   "doi": "10.1097/00001888-199009000-00045",
   "url": "https://doi.org/10.1097/00001888-199009000-00045",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "ME-007": {
   "ja": [
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(20, "81233329a64febd8", {
   "doi": "10.1111/j.1365-2929.2005.02341.x",
   "url": "https://doi.org/10.1111/j.1365-2929.2005.02341.x",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "ME-008": {
   "ja": [
@@ -97,7 +97,7 @@ window.PRACTICE_REGISTER(20, "81233329a64febd8", {
   "doi": null,
   "url": "https://pubmed.ncbi.nlm.nih.gov/6876333/",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "ME-011": {
   "ja": [
@@ -147,7 +147,7 @@ window.PRACTICE_REGISTER(20, "81233329a64febd8", {
   "doi": "10.3109/0142159X.2012.652239",
   "url": "https://doi.org/10.3109/0142159X.2012.652239",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "ME-015": {
   "ja": [
@@ -172,7 +172,7 @@ window.PRACTICE_REGISTER(20, "81233329a64febd8", {
   "doi": "10.1186/s12909-018-1144-z",
   "url": "https://doi.org/10.1186/s12909-018-1144-z",
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "ME-022": {
   "ja": [
@@ -197,7 +197,7 @@ window.PRACTICE_REGISTER(20, "81233329a64febd8", {
   "doi": "10.1111/j.1365-2923.2007.02944.x",
   "url": "https://doi.org/10.1111/j.1365-2923.2007.02944.x",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "ME-023": {
   "ja": [
@@ -222,7 +222,7 @@ window.PRACTICE_REGISTER(20, "81233329a64febd8", {
   "doi": "10.3109/0142159X.2013.849802",
   "url": "https://doi.org/10.3109/0142159X.2013.849802",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "ME-025": {
   "ja": [

@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(21, "70ea80c37b021144", {
+window.PRACTICE_REGISTER(21, "a1669793ea2fd4cf", {
  "EB-001": {
   "ja": [
    "PICO",
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(21, "70ea80c37b021144", {
   "doi": "10.1080/00031305.2016.1154108",
   "url": "https://doi.org/10.1080/00031305.2016.1154108",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "EB-005": {
   "ja": [
@@ -97,7 +97,7 @@ window.PRACTICE_REGISTER(21, "70ea80c37b021144", {
   "doi": "10.1186/s13643-020-01542-z",
   "url": "https://doi.org/10.1186/s13643-020-01542-z",
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "EB-007": {
   "ja": [
@@ -122,7 +122,7 @@ window.PRACTICE_REGISTER(21, "70ea80c37b021144", {
   "doi": "10.1136/bmj.l4898",
   "url": "https://doi.org/10.1136/bmj.l4898",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "EB-008": {
   "ja": [
@@ -147,7 +147,7 @@ window.PRACTICE_REGISTER(21, "70ea80c37b021144", {
   "doi": "10.1136/bmj.39489.470347.AD",
   "url": "https://doi.org/10.1136/bmj.39489.470347.AD",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "EB-011": {
   "ja": [
@@ -172,7 +172,7 @@ window.PRACTICE_REGISTER(21, "70ea80c37b021144", {
   "doi": "10.1136/bmj.j3453",
   "url": "https://doi.org/10.1136/bmj.j3453",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "EB-016": {
   "ja": [
@@ -197,7 +197,7 @@ window.PRACTICE_REGISTER(21, "70ea80c37b021144", {
   "doi": "10.1136/bmj.310.6977.452",
   "url": "https://doi.org/10.1136/bmj.310.6977.452",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "EB-020": {
   "ja": [

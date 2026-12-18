@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(3, "db66dccd9285a3dd", {
+window.PRACTICE_REGISTER(3, "518f9012b46372e6", {
  "JU-001": {
   "ja": [
    "柔道整復師",
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(3, "db66dccd9285a3dd", {
   "doi": "10.5312/wjo.v8.i1.21",
   "url": null,
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "JF-001": {
   "ja": [
@@ -97,7 +97,7 @@ window.PRACTICE_REGISTER(3, "db66dccd9285a3dd", {
   "doi": "10.1097/BOT.0000000000001063",
   "url": null,
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "JL-002": {
   "ja": [
@@ -122,7 +122,7 @@ window.PRACTICE_REGISTER(3, "db66dccd9285a3dd", {
   "doi": "10.1177/1941738113499721",
   "url": null,
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "JS-001": {
   "ja": [
@@ -147,7 +147,7 @@ window.PRACTICE_REGISTER(3, "db66dccd9285a3dd", {
   "doi": "10.4085/1062-6050-47.4.14",
   "url": null,
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "JB-001": {
   "ja": [
@@ -172,7 +172,7 @@ window.PRACTICE_REGISTER(3, "db66dccd9285a3dd", {
   "doi": null,
   "url": null,
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "JH-003": {
   "ja": [
@@ -197,7 +197,7 @@ window.PRACTICE_REGISTER(3, "db66dccd9285a3dd", {
   "doi": "10.1155/2014/708574",
   "url": null,
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "JG-001": {
   "ja": [

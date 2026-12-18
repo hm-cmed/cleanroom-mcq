@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(0, "cea5e27ee2106448", {
+window.PRACTICE_REGISTER(0, "762a2573040b14df", {
  "NA-001": {
   "ja": [
    "看護過程",
@@ -222,7 +222,7 @@ window.PRACTICE_REGISTER(0, "cea5e27ee2106448", {
   "doi": "10.1002/cphy.c140004",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4794276/",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "PP-001": {
   "ja": [
@@ -447,7 +447,7 @@ window.PRACTICE_REGISTER(0, "cea5e27ee2106448", {
   "doi": "10.1161/HYP.0000000000000087",
   "url": "https://doi.org/10.1161/HYP.0000000000000087",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "NA-011": {
   "ja": [
@@ -472,7 +472,7 @@ window.PRACTICE_REGISTER(0, "cea5e27ee2106448", {
   "doi": "10.1002/14651858.CD012416.pub3",
   "url": "https://doi.org/10.1002/14651858.CD012416.pub3",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "NA-012": {
   "ja": [
@@ -497,6 +497,6 @@ window.PRACTICE_REGISTER(0, "cea5e27ee2106448", {
   "doi": "10.1590/1518-8345.1191.2785",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5016005/",
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  }
 });

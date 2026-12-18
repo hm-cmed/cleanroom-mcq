@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(14, "2e55ee55e4cc338a", {
+window.PRACTICE_REGISTER(14, "f382970cbdbe46cf", {
  "VI-001": {
   "ja": [
    "季節性インフルエンザ",
@@ -22,7 +22,7 @@ window.PRACTICE_REGISTER(14, "2e55ee55e4cc338a", {
   "doi": "10.1016/S0140-6736(22)00982-5",
   "url": "https://doi.org/10.1016/S0140-6736(22)00982-5",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "HV-001": {
   "ja": [
@@ -47,7 +47,7 @@ window.PRACTICE_REGISTER(14, "2e55ee55e4cc338a", {
   "doi": "10.1371/journal.pone.0140765",
   "url": "https://doi.org/10.1371/journal.pone.0140765",
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "CM-001": {
   "ja": [
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(14, "2e55ee55e4cc338a", {
   "doi": "10.1016/j.idc.2009.10.002",
   "url": "https://doi.org/10.1016/j.idc.2009.10.002",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "BA-001": {
   "ja": [
@@ -97,7 +97,7 @@ window.PRACTICE_REGISTER(14, "2e55ee55e4cc338a", {
   "doi": "10.1128/CMR.00101-13",
   "url": "https://doi.org/10.1128/CMR.00101-13",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "MY-001": {
   "ja": [
@@ -147,7 +147,7 @@ window.PRACTICE_REGISTER(14, "2e55ee55e4cc338a", {
   "doi": "10.1016/S1473-3099(23)00692-8",
   "url": "https://doi.org/10.1016/S1473-3099(23)00692-8",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "IG-001": {
   "ja": [
@@ -172,6 +172,6 @@ window.PRACTICE_REGISTER(14, "2e55ee55e4cc338a", {
   "doi": "10.1001/jama.2016.0287",
   "url": "https://doi.org/10.1001/jama.2016.0287",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  }
 });

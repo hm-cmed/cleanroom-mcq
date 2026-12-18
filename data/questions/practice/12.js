@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(12, "cf4ebc8a2b29e0de", {
+window.PRACTICE_REGISTER(12, "5f54971e4d2704a5", {
  "SK-001": {
   "ja": [
    "アトピー性皮膚炎",
@@ -22,7 +22,7 @@ window.PRACTICE_REGISTER(12, "cf4ebc8a2b29e0de", {
   "doi": "10.1111/1346-8138.17544",
   "url": "https://doi.org/10.1111/1346-8138.17544",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "DT-003": {
   "ja": [
@@ -47,7 +47,7 @@ window.PRACTICE_REGISTER(12, "cf4ebc8a2b29e0de", {
   "doi": "10.1038/s41436-021-01170-5",
   "url": "https://doi.org/10.1038/s41436-021-01170-5",
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "SD-001": {
   "ja": [
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(12, "cf4ebc8a2b29e0de", {
   "doi": "10.1002/hsr2.71061",
   "url": "https://doi.org/10.1002/hsr2.71061",
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "HX-002": {
   "ja": [
@@ -97,7 +97,7 @@ window.PRACTICE_REGISTER(12, "cf4ebc8a2b29e0de", {
   "doi": "10.1002/14651858.CD011901.pub2",
   "url": "https://doi.org/10.1002/14651858.CD011901.pub2",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "EY-001": {
   "ja": [
@@ -147,7 +147,7 @@ window.PRACTICE_REGISTER(12, "cf4ebc8a2b29e0de", {
   "doi": "10.1016/S0161-6420(03)00475-5",
   "url": "https://doi.org/10.1016/S0161-6420(03)00475-5",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "OT-001": {
   "ja": [
@@ -172,7 +172,7 @@ window.PRACTICE_REGISTER(12, "cf4ebc8a2b29e0de", {
   "doi": "10.1016/j.amjoto.2025.104774",
   "url": "https://doi.org/10.1016/j.amjoto.2025.104774",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "NL-001": {
   "ja": [
@@ -197,7 +197,7 @@ window.PRACTICE_REGISTER(12, "cf4ebc8a2b29e0de", {
   "doi": "10.1016/j.diagmicrobio.2017.06.007",
   "url": "https://doi.org/10.1016/j.diagmicrobio.2017.06.007",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "OR-001": {
   "ja": [
@@ -222,7 +222,7 @@ window.PRACTICE_REGISTER(12, "cf4ebc8a2b29e0de", {
   "doi": "10.1111/j.1529-8019.2010.01320.x",
   "url": "https://doi.org/10.1111/j.1529-8019.2010.01320.x",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "TR-001": {
   "ja": [
@@ -247,6 +247,6 @@ window.PRACTICE_REGISTER(12, "cf4ebc8a2b29e0de", {
   "doi": "10.53045/jprs.2025-0022",
   "url": "https://doi.org/10.53045/jprs.2025-0022",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  }
 });

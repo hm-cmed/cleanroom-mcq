@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(8, "743451ea2d7d43b6", {
+window.PRACTICE_REGISTER(8, "33776f91f39a564e", {
  "AR-001": {
   "ja": [
    "発作性心房細動",
@@ -22,7 +22,7 @@ window.PRACTICE_REGISTER(8, "743451ea2d7d43b6", {
   "doi": "10.1002/joa3.12714",
   "url": "https://doi.org/10.1002/joa3.12714",
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "HF-001": {
   "ja": [
@@ -47,7 +47,7 @@ window.PRACTICE_REGISTER(8, "743451ea2d7d43b6", {
   "doi": "10.1253/circj.CJ-25-0002",
   "url": "https://doi.org/10.1253/circj.CJ-25-0002",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "IH-001": {
   "ja": [
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(8, "743451ea2d7d43b6", {
   "doi": "10.1253/circj.CJ-21-1041",
   "url": "https://doi.org/10.1253/circj.CJ-21-1041",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "VD-001": {
   "ja": [
@@ -172,7 +172,7 @@ window.PRACTICE_REGISTER(8, "743451ea2d7d43b6", {
   "doi": "10.1161/CIR.0000000000001356",
   "url": "https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline\\top-things-to-know",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "VS-001": {
   "ja": [
@@ -197,7 +197,7 @@ window.PRACTICE_REGISTER(8, "743451ea2d7d43b6", {
   "doi": "10.1253/circj.CJ-22-0794",
   "url": "https://www.jstage.jst.go.jp/article/circj/advpub/0/advpub_CJ-22-0794/_html/-char/en",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "CX-005": {
   "ja": [
@@ -222,6 +222,6 @@ window.PRACTICE_REGISTER(8, "743451ea2d7d43b6", {
   "doi": "10.1016/j.hrthm.2017.03.005",
   "url": "https://hrsonline.org/documents/2017-acc-aha-hrs-syncope-guideline-executive-summarypdf-0/download",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  }
 });

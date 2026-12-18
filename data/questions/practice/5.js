@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(5, "6cc12aaa3ec7e84a", {
+window.PRACTICE_REGISTER(5, "c5c36f5b0815ca85", {
  "AK-001": {
   "ja": [
    "はり師免許",
@@ -122,7 +122,7 @@ window.PRACTICE_REGISTER(5, "6cc12aaa3ec7e84a", {
   "doi": "10.1016/j.jpain.2017.11.005",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5927830/",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "SF-003": {
   "ja": [

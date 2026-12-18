@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(7, "ad5f2c9100d2e20d", {
+window.PRACTICE_REGISTER(7, "b70b05be89d6b7dc", {
  "HP-001": {
   "ja": [
    "クラリスロマイシン",
@@ -22,7 +22,7 @@ window.PRACTICE_REGISTER(7, "ad5f2c9100d2e20d", {
   "doi": "10.1111/hel.13028",
   "url": null,
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "UG-001": {
   "ja": [
@@ -222,7 +222,7 @@ window.PRACTICE_REGISTER(7, "ad5f2c9100d2e20d", {
   "doi": "10.1136/gutjnl-2018-317807",
   "url": "https://doi.org/10.1136/gutjnl-2018-317807",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "NG-001": {
   "ja": [
@@ -247,7 +247,7 @@ window.PRACTICE_REGISTER(7, "ad5f2c9100d2e20d", {
   "doi": "10.1053/j.gastro.2016.03.035",
   "url": "https://old.theromefoundation.org/wp-content/uploads/gastroenterology-rome-iv-introduction.pdf",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "PE-001": {
   "ja": [
@@ -272,7 +272,7 @@ window.PRACTICE_REGISTER(7, "ad5f2c9100d2e20d", {
   "doi": "10.1016/j.suc.2012.03.006",
   "url": "https://doi.org/10.1016/j.suc.2012.03.006",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "LV-013": {
   "ja": [

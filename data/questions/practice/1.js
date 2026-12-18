@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(1, "0e8bfacc9dfb9514", {
+window.PRACTICE_REGISTER(1, "0e44dffa5fde521d", {
  "BS-001": {
   "ja": [
    "理学療法",
@@ -47,7 +47,7 @@ window.PRACTICE_REGISTER(1, "0e8bfacc9dfb9514", {
   "doi": "10.1016/j.gaitpost.2013.10.009",
   "url": "https://doi.org/10.1016/j.gaitpost.2013.10.009",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "AS-002": {
   "ja": [
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(1, "0e8bfacc9dfb9514", {
   "doi": "10.1164/ajrccm.166.1.at1102",
   "url": "https://doi.org/10.1164/ajrccm.166.1.at1102",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "ET-001": {
   "ja": [
@@ -222,7 +222,7 @@ window.PRACTICE_REGISTER(1, "0e8bfacc9dfb9514", {
   "doi": null,
   "url": "https://pubmed.ncbi.nlm.nih.gov/14258950/",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "AT-001": {
   "ja": [
@@ -272,7 +272,7 @@ window.PRACTICE_REGISTER(1, "0e8bfacc9dfb9514", {
   "doi": "10.1111/ggi.14005",
   "url": "https://doi.org/10.1111/ggi.14005",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "PM-002": {
   "ja": [
@@ -347,6 +347,6 @@ window.PRACTICE_REGISTER(1, "0e8bfacc9dfb9514", {
   "doi": "10.1177/1545968307305302",
   "url": "https://doi.org/10.1177/1545968307305302",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  }
 });

@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(10, "051b29c7e7e29552", {
+window.PRACTICE_REGISTER(10, "4dba802ceeb8b3ab", {
  "GN-001": {
   "ja": [
    "顕微鏡的血尿",
@@ -22,7 +22,7 @@ window.PRACTICE_REGISTER(10, "051b29c7e7e29552", {
   "doi": "10.1097/JU.0000000000004490",
   "url": "https://doi.org/10.1097/JU.0000000000004490",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "KT-001": {
   "ja": [
@@ -47,7 +47,7 @@ window.PRACTICE_REGISTER(10, "051b29c7e7e29552", {
   "doi": "10.1016/j.hipert.2022.07.004",
   "url": "https://doi.org/10.1016/j.hipert.2022.07.004",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "KF-001": {
   "ja": [
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(10, "051b29c7e7e29552", {
   "doi": "10.1186/cc11454",
   "url": "https://doi.org/10.1186/cc11454",
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "KX-001": {
   "ja": [
@@ -97,7 +97,7 @@ window.PRACTICE_REGISTER(10, "051b29c7e7e29552", {
   "doi": null,
   "url": "https://www.ncbi.nlm.nih.gov/pubmed/23939641",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "UR-001": {
   "ja": [
@@ -122,7 +122,7 @@ window.PRACTICE_REGISTER(10, "051b29c7e7e29552", {
   "doi": "10.1016/j.eururo.2025.03.011",
   "url": "https://doi.org/10.1016/j.eururo.2025.03.011",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "GU-001": {
   "ja": [
@@ -147,7 +147,7 @@ window.PRACTICE_REGISTER(10, "051b29c7e7e29552", {
   "doi": "10.1038/nrdp.2017.9",
   "url": "https://doi.org/10.1038/nrdp.2017.9",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "GY-001": {
   "ja": [
@@ -172,7 +172,7 @@ window.PRACTICE_REGISTER(10, "051b29c7e7e29552", {
   "doi": "10.15585/mmwr.rr7004a1",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8344968/",
   "category": "GOV_US",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "RP-001": {
   "ja": [
@@ -197,6 +197,6 @@ window.PRACTICE_REGISTER(10, "051b29c7e7e29552", {
   "doi": "10.1002/ijgo.14946",
   "url": "https://doi.org/10.1002/ijgo.14946",
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  }
 });

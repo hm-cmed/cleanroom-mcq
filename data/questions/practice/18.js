@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(18, "6e627f8d55af737c", {
+window.PRACTICE_REGISTER(18, "c703a2472f205f95", {
  "OG-002": {
   "ja": [
    "Parkinson病",
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(18, "6e627f8d55af737c", {
   "doi": "10.1016/j.schres.2013.05.028",
   "url": "https://doi.org/10.1016/j.schres.2013.05.028",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "MD-002": {
   "ja": [
@@ -97,7 +97,7 @@ window.PRACTICE_REGISTER(18, "6e627f8d55af737c", {
   "doi": "10.1016/S0140-6736(17)32802-7",
   "url": "https://doi.org/10.1016/S0140-6736(17)32802-7",
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "AX-003": {
   "ja": [
@@ -122,7 +122,7 @@ window.PRACTICE_REGISTER(18, "6e627f8d55af737c", {
   "doi": "10.1136/bmj-2021-066084",
   "url": "https://doi.org/10.1136/bmj-2021-066084",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "PH-001": {
   "ja": [
@@ -197,7 +197,7 @@ window.PRACTICE_REGISTER(18, "6e627f8d55af737c", {
   "doi": "10.1176/appi.ajp.24181010",
   "url": "https://doi.org/10.1176/appi.ajp.24181010",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "PX-002": {
   "ja": [
@@ -222,6 +222,6 @@ window.PRACTICE_REGISTER(18, "6e627f8d55af737c", {
   "doi": "10.1016/S0140-6736(19)31135-3",
   "url": "https://doi.org/10.1016/S0140-6736(19)31135-3",
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  }
 });

@@ -1,7 +1,7 @@
 // このファイルは tools/build.py が作ります。直接書き換えないでください。
 window.MCQ_INDEX = {
- "built_at": "2026-12-18 17:04",
- "facts_revision": "3997200",
+ "built_at": "2026-12-19 04:04",
+ "facts_revision": "a33c360",
  "domains": {
   "HP": "H. pylori関連疾患",
   "UG": "上部消化管出血",
@@ -385,8 +385,8 @@ window.MCQ_INDEX = {
     "group": "Ⅵ 消化器・腹壁・腹膜疾患",
     "weight": 0.8072,
     "questions": 6,
-    "cards": 41,
-    "draft_cards": 22
+    "cards": 59,
+    "draft_cards": 4
    },
    {
     "id": "bp:Ⅵ-2",
@@ -394,8 +394,8 @@ window.MCQ_INDEX = {
     "group": "Ⅵ 消化器・腹壁・腹膜疾患",
     "weight": 1.402,
     "questions": 7,
-    "cards": 76,
-    "draft_cards": 37
+    "cards": 94,
+    "draft_cards": 19
    },
    {
     "id": "bp:Ⅵ-3",
@@ -403,8 +403,8 @@ window.MCQ_INDEX = {
     "group": "Ⅵ 消化器・腹壁・腹膜疾患",
     "weight": 1.3595,
     "questions": 6,
-    "cards": 56,
-    "draft_cards": 85
+    "cards": 114,
+    "draft_cards": 27
    },
    {
     "id": "bp:Ⅵ-4",
@@ -412,8 +412,8 @@ window.MCQ_INDEX = {
     "group": "Ⅵ 消化器・腹壁・腹膜疾患",
     "weight": 0.6373,
     "questions": 0,
-    "cards": 4,
-    "draft_cards": 10
+    "cards": 12,
+    "draft_cards": 2
    },
    {
     "id": "bp:Ⅵ-5",
@@ -421,8 +421,8 @@ window.MCQ_INDEX = {
     "group": "Ⅵ 消化器・腹壁・腹膜疾患",
     "weight": 0.8497,
     "questions": 6,
-    "cards": 35,
-    "draft_cards": 14
+    "cards": 45,
+    "draft_cards": 4
    },
    {
     "id": "bp:Ⅵ-6",
@@ -430,8 +430,8 @@ window.MCQ_INDEX = {
     "group": "Ⅵ 消化器・腹壁・腹膜疾患",
     "weight": 2.1667,
     "questions": 11,
-    "cards": 106,
-    "draft_cards": 12
+    "cards": 118,
+    "draft_cards": 0
    },
    {
     "id": "bp:Ⅵ-7",
@@ -439,8 +439,8 @@ window.MCQ_INDEX = {
     "group": "Ⅵ 消化器・腹壁・腹膜疾患",
     "weight": 0.8072,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 36
+    "cards": 16,
+    "draft_cards": 20
    },
    {
     "id": "bp:Ⅵ-8",
@@ -448,8 +448,8 @@ window.MCQ_INDEX = {
     "group": "Ⅵ 消化器・腹壁・腹膜疾患",
     "weight": 0.6373,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 41
+    "cards": 17,
+    "draft_cards": 24
    },
    {
     "id": "bp:Ⅵ-9",
@@ -457,8 +457,8 @@ window.MCQ_INDEX = {
     "group": "Ⅵ 消化器・腹壁・腹膜疾患",
     "weight": 0.9771,
     "questions": 0,
-    "cards": 1,
-    "draft_cards": 28
+    "cards": 23,
+    "draft_cards": 6
    },
    {
     "id": "bp:Ⅵ-10",
@@ -466,8 +466,8 @@ window.MCQ_INDEX = {
     "group": "Ⅵ 消化器・腹壁・腹膜疾患",
     "weight": 1.0196,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 23
+    "cards": 20,
+    "draft_cards": 3
    },
    {
     "id": "bp:Ⅵ-11",
@@ -475,8 +475,8 @@ window.MCQ_INDEX = {
     "group": "Ⅵ 消化器・腹壁・腹膜疾患",
     "weight": 0.8072,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 14
+    "cards": 12,
+    "draft_cards": 2
    },
    {
     "id": "bp:Ⅵ-12",
@@ -484,8 +484,8 @@ window.MCQ_INDEX = {
     "group": "Ⅵ 消化器・腹壁・腹膜疾患",
     "weight": 1.5294,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 44
+    "cards": 33,
+    "draft_cards": 11
    },
    {
     "id": "bp:Ⅻ-1",
@@ -493,8 +493,8 @@ window.MCQ_INDEX = {
     "group": "Ⅻ 感染性疾患",
     "weight": 2.7163,
     "questions": 1,
-    "cards": 5,
-    "draft_cards": 61
+    "cards": 50,
+    "draft_cards": 16
    },
    {
     "id": "bp:Ⅻ-2",
@@ -502,8 +502,8 @@ window.MCQ_INDEX = {
     "group": "Ⅻ 感染性疾患",
     "weight": 3.7209,
     "questions": 1,
-    "cards": 9,
-    "draft_cards": 81
+    "cards": 57,
+    "draft_cards": 33
    },
    {
     "id": "bp:Ⅻ-3",
@@ -511,8 +511,8 @@ window.MCQ_INDEX = {
     "group": "Ⅻ 感染性疾患",
     "weight": 0.2605,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 6
+    "cards": 4,
+    "draft_cards": 2
    },
    {
     "id": "bp:Ⅻ-4",
@@ -520,8 +520,8 @@ window.MCQ_INDEX = {
     "group": "Ⅻ 感染性疾患",
     "weight": 1.3023,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 22
+    "cards": 16,
+    "draft_cards": 6
    },
    {
     "id": "bp:ⅩⅢ-1",
@@ -529,8 +529,8 @@ window.MCQ_INDEX = {
     "group": "ⅩⅢ 生活環境因子・職業性因子による疾患",
     "weight": 0.4573,
     "questions": 1,
-    "cards": 3,
-    "draft_cards": 13
+    "cards": 5,
+    "draft_cards": 11
    },
    {
     "id": "bp:ⅩⅢ-2",
@@ -538,8 +538,8 @@ window.MCQ_INDEX = {
     "group": "ⅩⅢ 生活環境因子・職業性因子による疾患",
     "weight": 0.9756,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 20
+    "cards": 14,
+    "draft_cards": 6
    },
    {
     "id": "bp:ⅩⅢ-3",
@@ -547,8 +547,8 @@ window.MCQ_INDEX = {
     "group": "ⅩⅢ 生活環境因子・職業性因子による疾患",
     "weight": 0.3659,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 13
+    "cards": 5,
+    "draft_cards": 8
    },
    {
     "id": "bp:ⅩⅢ-4",
@@ -556,8 +556,8 @@ window.MCQ_INDEX = {
     "group": "ⅩⅢ 生活環境因子・職業性因子による疾患",
     "weight": 1.6159,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 26
+    "cards": 7,
+    "draft_cards": 19
    },
    {
     "id": "bp:ⅩⅢ-5",
@@ -565,8 +565,8 @@ window.MCQ_INDEX = {
     "group": "ⅩⅢ 生活環境因子・職業性因子による疾患",
     "weight": 1.5854,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 32
+    "cards": 14,
+    "draft_cards": 18
    }
   ],
   "core": [
@@ -576,8 +576,8 @@ window.MCQ_INDEX = {
     "group": "消化器系",
     "weight": 9,
     "questions": 6,
-    "cards": 41,
-    "draft_cards": 22
+    "cards": 59,
+    "draft_cards": 4
    },
    {
     "id": "core:消化器系:胃・十二指腸疾患",
@@ -585,8 +585,8 @@ window.MCQ_INDEX = {
     "group": "消化器系",
     "weight": 13,
     "questions": 7,
-    "cards": 76,
-    "draft_cards": 37
+    "cards": 94,
+    "draft_cards": 19
    },
    {
     "id": "core:消化器系:小腸・大腸疾患",
@@ -594,8 +594,8 @@ window.MCQ_INDEX = {
     "group": "消化器系",
     "weight": 27,
     "questions": 10,
-    "cards": 80,
-    "draft_cards": 165
+    "cards": 190,
+    "draft_cards": 55
    },
    {
     "id": "core:消化器系:消化管共通疾患",
@@ -603,8 +603,8 @@ window.MCQ_INDEX = {
     "group": "消化器系",
     "weight": 4,
     "questions": 4,
-    "cards": 28,
-    "draft_cards": 9
+    "cards": 33,
+    "draft_cards": 4
    },
    {
     "id": "core:消化器系:肝疾患",
@@ -612,8 +612,8 @@ window.MCQ_INDEX = {
     "group": "消化器系",
     "weight": 30,
     "questions": 11,
-    "cards": 106,
-    "draft_cards": 16
+    "cards": 118,
+    "draft_cards": 4
    },
    {
     "id": "core:消化器系:胆道疾患",
@@ -621,8 +621,8 @@ window.MCQ_INDEX = {
     "group": "消化器系",
     "weight": 10,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 33
+    "cards": 17,
+    "draft_cards": 16
    },
    {
     "id": "core:消化器系:膵臓疾患",
@@ -630,8 +630,8 @@ window.MCQ_INDEX = {
     "group": "消化器系",
     "weight": 9,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 41
+    "cards": 17,
+    "draft_cards": 24
    },
    {
     "id": "core:消化器系:腹膜・腹壁・横隔膜疾患",
@@ -639,8 +639,8 @@ window.MCQ_INDEX = {
     "group": "消化器系",
     "weight": 5,
     "questions": 0,
-    "cards": 1,
-    "draft_cards": 41
+    "cards": 34,
+    "draft_cards": 8
    },
    {
     "id": "core:感染症:市中感染症",
@@ -648,8 +648,8 @@ window.MCQ_INDEX = {
     "group": "感染症",
     "weight": 12,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 79
+    "cards": 49,
+    "draft_cards": 30
    },
    {
     "id": "core:感染症:医療関連感染",
@@ -657,8 +657,8 @@ window.MCQ_INDEX = {
     "group": "感染症",
     "weight": 8,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 8
+    "cards": 2,
+    "draft_cards": 6
    },
    {
     "id": "core:感染症:免疫不全",
@@ -666,8 +666,8 @@ window.MCQ_INDEX = {
     "group": "感染症",
     "weight": 8,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 27
+    "cards": 20,
+    "draft_cards": 7
    },
    {
     "id": "core:感染症:ワクチン予防可能な疾患",
@@ -675,8 +675,8 @@ window.MCQ_INDEX = {
     "group": "感染症",
     "weight": 11,
     "questions": 1,
-    "cards": 2,
-    "draft_cards": 66
+    "cards": 45,
+    "draft_cards": 23
    },
    {
     "id": "core:消化器系:構造と機能",
@@ -684,8 +684,8 @@ window.MCQ_INDEX = {
     "group": "消化器系",
     "weight": 15,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 33
+    "cards": 23,
+    "draft_cards": 10
    },
    {
     "id": "core:消化器系:症候",
@@ -693,8 +693,8 @@ window.MCQ_INDEX = {
     "group": "消化器系",
     "weight": 11,
     "questions": 0,
-    "cards": 1,
-    "draft_cards": 113
+    "cards": 71,
+    "draft_cards": 43
    },
    {
     "id": "core:消化器系:検査方法",
@@ -702,8 +702,8 @@ window.MCQ_INDEX = {
     "group": "消化器系",
     "weight": 5,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 10
+    "cards": 7,
+    "draft_cards": 3
    },
    {
     "id": "core:消化器系:特異的治療法",
@@ -711,8 +711,8 @@ window.MCQ_INDEX = {
     "group": "消化器系",
     "weight": 3,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 11
+    "cards": 6,
+    "draft_cards": 5
    },
    {
     "id": "core:感染症:症候",
@@ -720,8 +720,8 @@ window.MCQ_INDEX = {
     "group": "感染症",
     "weight": 28,
     "questions": 0,
-    "cards": 0,
-    "draft_cards": 7
+    "cards": 2,
+    "draft_cards": 5
    }
   ]
  },

@@ -1,4 +1,4 @@
-window.PRACTICE_REGISTER(2, "180b2380a87d878d", {
+window.PRACTICE_REGISTER(2, "09b0c2bc0ea61727", {
  "OP-001": {
   "ja": [
    "作業療法",
@@ -47,7 +47,7 @@ window.PRACTICE_REGISTER(2, "180b2380a87d878d", {
   "doi": "10.1177/000841749005700207",
   "url": null,
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "OB-002": {
   "ja": [
@@ -72,7 +72,7 @@ window.PRACTICE_REGISTER(2, "180b2380a87d878d", {
   "doi": "10.1001/jama.296.17.2095",
   "url": null,
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "ON-001": {
   "ja": [
@@ -97,7 +97,7 @@ window.PRACTICE_REGISTER(2, "180b2380a87d878d", {
   "doi": "10.1053/apmr.2003.50062",
   "url": null,
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "OM-002": {
   "ja": [
@@ -147,7 +147,7 @@ window.PRACTICE_REGISTER(2, "180b2380a87d878d", {
   "doi": "10.1007/s10803-013-1983-8",
   "url": null,
   "category": "OPEN",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "OL-001": {
   "ja": [
@@ -197,7 +197,7 @@ window.PRACTICE_REGISTER(2, "180b2380a87d878d", {
   "doi": "10.1093/geront/9.3_Part_1.179",
   "url": null,
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "OW-001": {
   "ja": [
@@ -222,7 +222,7 @@ window.PRACTICE_REGISTER(2, "180b2380a87d878d", {
   "doi": "10.1177/000841740407100510",
   "url": null,
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  },
  "OU-001": {
   "ja": [
@@ -297,6 +297,6 @@ window.PRACTICE_REGISTER(2, "180b2380a87d878d", {
   "doi": "10.1177/1545968307305302",
   "url": "https://doi.org/10.1177/1545968307305302",
   "category": "RESTRICTED",
-  "status": "draft"
+  "status": "verified_sources"
  }
 });
