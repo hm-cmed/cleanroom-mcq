@@ -354,7 +354,8 @@
     const clearAll = button("選択を解除", () => toggleAll(false), "btn ghost");
     const inputs = () => [...boxes.querySelectorAll("input")];
     const selectedCodes = () => inputs().filter(el => el.checked).map(el => el.value);
-    let rows = [];
+    let rows = [], requested = "10";
+    countSel.addEventListener("change", () => { requested = countSel.value; });
     function toggleAll(checked) {
       for (const el of inputs()) el.checked = checked;
       updateCount();
@@ -365,14 +366,14 @@
       const n = picked.length;
       const approved = picked.filter(it => it.status === "approved").length;
       tally.textContent = n ? `${selected.length}領域・計${n}問（監修済み ${approved}問）` : "領域を1つ以上選んでください。";
-      const previous = countSel.value;
       countSel.replaceChildren(...[5, 10, 20, 40].filter(k => k < n).map(k =>
         h("option", { value: k, text: `${k}問` })), h("option", { value: "all", text: n ? `すべて（${n}問）` : "選択なし" }));
-      countSel.value = Number(previous) > 0 && Number(previous) < n ? previous : n > 10 ? "10" : "all";
+      countSel.value = Number(requested) < n ? requested : "all";
       countSel.disabled = startButton.disabled = clearAll.disabled = !n;
       selectAll.disabled = selected.length === inputs().length;
     }
     function showDomains(restore) {
+      requested = typeSel.value === "original" ? "all" : "10";
       rows = available(fieldSel.value).filter(it => typeSel.value === "all" || kindOf(it) === typeSel.value);
       const counts = new Map();
       for (const it of rows) counts.set(it.domain, (counts.get(it.domain) || 0) + 1);
