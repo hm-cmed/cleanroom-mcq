@@ -1,0 +1,30 @@
+name: 分野・領域別ドリルの動作確認
+
+on:
+  push:
+    branches: [codex/phase1-domain-practice]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FACTS_DIR: _facts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: hm-cmed/cleanroom-facts
+          path: _facts
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml==6.0.3
+      - run: python tools/build.py
+      - run: node --check js/app.js
