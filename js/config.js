@@ -3,8 +3,8 @@
  */
 window.MCQ_CONFIG = {
   appName: "クリーンルーム5択ドリル",
-  subtitle: "消化器",
-  version: "0.1.0",
+  subtitle: "",
+  version: "0.2.0",
   developer: "三原 弘（札幌医科大学 医療人育成センター）",
   repository: "https://github.com/hm-cmed/cleanroom-mcq",
   factsRepository: "https://github.com/hm-cmed/cleanroom-facts",

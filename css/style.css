@@ -195,6 +195,30 @@ td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .hint { display: none; }
 }
 
+/* 分野・領域選択 */
+.practice > .field { max-width: 24rem; margin-bottom: 18px; }
+.practice select { max-width: 100%; }
+.practice .checks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.practice .check { min-height: 48px; gap: 10px; }
+.practice .check input, .practice .count { flex: none; }
+.practice .checks .check:has(:checked) { background: var(--accent-soft); border-color: var(--accent); }
+.practice .checks .check:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.prefix { margin-left: .55em; font-size: .8rem; color: var(--muted); }
+.tally { font-weight: 700; color: var(--accent); margin: 6px 0 0; }
+.upcoming { margin-top: 10px; color: var(--muted); }
+.upcoming summary { cursor: pointer; padding: 8px 0; }
+.upcoming p { max-height: 12rem; overflow: auto; margin-top: 0; }
+.practice fieldset .actions { margin-top: 4px; }
+.btn.ghost:disabled { opacity: .6; cursor: default; }
+.actions { flex-wrap: wrap; }
+.card, .option, .review summary { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .header-row { padding-block: 8px; gap: 4px; }
+  .nav a { font-size: .88rem; padding: 5px 7px; }
+  .field { max-width: 100%; }
+  .practice fieldset .btn { padding-inline: 10px; }
+}
+
 @media print {
   .site-header, .site-footer, .actions, .hint { display: none !important; }
   body { background: #fff; color: #000; }
