@@ -5,7 +5,7 @@ on:
     branches: [codex/phase1-domain-practice]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   check:
@@ -15,8 +15,6 @@ jobs:
       FACTS_DIR: _facts
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: hm-cmed/cleanroom-facts
@@ -28,3 +26,12 @@ jobs:
       - run: pip install pyyaml==6.0.3
       - run: python tools/build.py
       - run: node --check js/app.js
+      - name: このブランチだけに照合済みの分割データを保存
+        if: github.ref == 'refs/heads/codex/phase1-domain-practice'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/questions reports/check_report.md reports/coverage.md
+          git diff --cached --quiet && exit 0
+          git commit -m "照合済みの40問と根拠を領域ごとに出力"
+          git push origin HEAD:refs/heads/codex/phase1-domain-practice

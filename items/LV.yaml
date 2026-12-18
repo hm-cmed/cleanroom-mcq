@@ -1,0 +1,117 @@
+# 肝 5択問題（試作）
+# 書き方は README の「問題の書き方」を参照。
+#   ask: true  → 「正しいのはどれか」（truth: true の選択肢が正答。1つだけ）
+#   ask: false → 「誤っているのはどれか」（truth: false の選択肢が正答。1つだけ）
+#   各選択肢の fact は、その選択肢の正誤を決める事実カードのID（cleanroom-facts）。
+#   解説は、ビルド時に事実カードの主張文から自動で作る（ここには書かない）。
+#   status: draft（監修前） / approved（監修済み） / retired（廃止）。approved は人間だけが付ける。
+
+- id: Q-LV-001
+  ask: true
+  stem: 肝硬変の腹水について正しいのはどれか。
+  options:
+    - {text: 血清-腹水アルブミン濃度勾配（SAAG）が1.1 g/dL以上であれば、門脈圧亢進症による腹水と判断する。, truth: true, fact: LV-006}
+    - {text: 利尿薬はループ利尿薬の単独投与から開始する。, truth: false, fact: LV-010}
+    - {text: 食塩はできる限り摂取しないよう指導する。, truth: false, fact: LV-009}
+    - {text: トルバプタンは腎機能が低下してから開始する。, truth: false, fact: LV-011}
+    - {text: 大量腹水穿刺の際、アルブミン投与は不要である。, truth: false, fact: LV-012}
+  status: draft
+
+- id: Q-LV-002
+  ask: true
+  stem: 肝硬変の合併症について正しいのはどれか。
+  options:
+    - {text: 肝性脳症の治療は蛋白制限が基本である。, truth: false, fact: LV-015}
+    - {text: 特発性細菌性腹膜炎（SBP）は、腹水培養が陰性でも腹水中の好中球数が250/mm³以上であれば診断する。, truth: true, fact: LV-007}
+    - {text: 顕性肝性脳症に進むリスクが高くても、不顕性肝性脳症は治療の対象にならない。, truth: false, fact: LV-016}
+    - {text: プロバイオティクスは肝性脳症の標準治療である。, truth: false, fact: LV-017}
+    - {text: 肝腎症候群は輸液だけで改善する。, truth: false, fact: LV-014}
+  status: draft
+
+- id: Q-LV-003
+  ask: true
+  stem: 肝細胞癌について正しいのはどれか。
+  options:
+    - {text: 超高危険群のサーベイランスは腫瘍マーカーの測定だけで十分である。, truth: false, fact: LV-039}
+    - {text: 典型的な肝細胞癌は、ダイナミックCTの門脈相から平衡相で周囲より高吸収を示す。, truth: false, fact: LV-041}
+    - {text: C型肝硬変でウイルス排除（SVR）が得られた後も、肝細胞癌のサーベイランスを続ける。, truth: true, fact: LV-021}
+    - {text: 日本の肝細胞癌の大半は現在もC型肝炎による。, truth: false, fact: LV-042}
+    - {text: 超音波検査で腫瘤がなければ、腫瘍マーカーが上昇しても追加の画像検査は不要である。, truth: false, fact: LV-040}
+  status: draft
+
+- id: Q-LV-004
+  ask: true
+  stem: Child-Pugh Aで、肝外転移と脈管侵襲がなく、単発で径3 cm以下の肝細胞癌に推奨される治療はどれか。
+  options:
+    - {text: 肝移植, truth: false, fact: LV-045}
+    - {text: 肝動脈化学塞栓療法（TACE）, truth: false, fact: LV-046}
+    - {text: アテゾリズマブとベバシズマブの併用療法, truth: false, fact: LV-047}
+    - {text: 肝切除またはラジオ波焼灼療法（RFA）, truth: true, fact: LV-043}
+    - {text: 緩和ケア, truth: false, fact: LV-045}
+  status: draft
+
+- id: Q-LV-005
+  ask: true
+  stem: 非アルコール性脂肪性肝疾患（NAFLD）・代謝機能障害関連脂肪性肝疾患（MASLD）について正しいのはどれか。
+  options:
+    - {text: NAFLDの予後は脂肪化の程度で決まる。, truth: false, fact: LV-025}
+    - {text: MASLDの診断には肥満が必須である。, truth: false, fact: LV-036}
+    - {text: 脂肪肝にはウルソデオキシコール酸が標準治療である。, truth: false, fact: LV-030}
+    - {text: 体重が減らなければ、運動で肝脂肪は改善しない。, truth: false, fact: LV-034}
+    - {text: NAFLD患者の死因で最も多いのは心血管疾患である。, truth: true, fact: LV-033}
+  status: draft
+
+- id: Q-LV-006
+  ask: true
+  stem: ウイルス性急性肝炎について正しいのはどれか。
+  options:
+    - {text: A型肝炎は慢性化しない。, truth: true, fact: LV-052}
+    - {text: 成人のB型肝炎ウイルス感染は多くが慢性化する。, truth: false, fact: LV-055}
+    - {text: C型肝炎ウイルスに感染しても慢性化することはまれである。, truth: false, fact: LV-059}
+    - {text: E型肝炎は輸入感染症に限られる。, truth: false, fact: LV-063}
+    - {text: E型肝炎は保健所への届出が不要である。, truth: false, fact: LV-065}
+  status: draft
+
+- id: Q-LV-007
+  ask: true
+  stem: 急性肝不全とB型肝炎ウイルスの再活性化について正しいのはどれか。
+  options:
+    - {text: 日本の急性肝不全の診断には肝性脳症が必須である。, truth: false, fact: LV-068}
+    - {text: 日本の昏睡型急性肝不全の成因で最も多いのはアセトアミノフェンである。, truth: false, fact: LV-070}
+    - {text: 遅発性肝不全（LOHF）は急性肝不全の亜急性型と同じ病態である。, truth: false, fact: LV-069}
+    - {text: HBs抗原陽性者でも、肝機能が正常なら免疫抑制・化学療法の前に核酸アナログを投与する必要はない。, truth: false, fact: LV-101}
+    - {text: HBs抗原陰性でHBc抗体陽性の既往感染者でも、免疫抑制・化学療法によってB型肝炎ウイルスが再活性化することがある。, truth: true, fact: LV-102}
+  status: draft
+
+- id: Q-LV-008
+  ask: true
+  stem: 自己免疫性の肝疾患について正しいのはどれか。
+  options:
+    - {text: 抗ミトコンドリア抗体（AMA）が陰性であれば原発性胆汁性胆管炎（PBC）は否定できる。, truth: false, fact: LV-076}
+    - {text: 原発性胆汁性胆管炎（PBC）の第一選択薬はウルソデオキシコール酸である。, truth: true, fact: LV-077}
+    - {text: 自己免疫性肝炎（AIH）は若年男性に多い。, truth: false, fact: LV-079}
+    - {text: 自己免疫性肝炎（AIH）の診断には抗核抗体陽性が必須である。, truth: false, fact: LV-080}
+    - {text: 自己免疫性肝炎（AIH）は副腎皮質ステロイドを中止しても再燃することは少ない。, truth: false, fact: LV-082}
+  status: draft
+
+- id: Q-LV-009
+  ask: false
+  stem: 体質性黄疸について誤っているのはどれか。
+  options:
+    - {text: Gilbert症候群では非抱合型（間接）ビリルビンが上昇する。, truth: true, fact: LV-066}
+    - {text: Gilbert症候群はUGT1A1遺伝子の変化によって起こる。, truth: true, fact: LV-067}
+    - {text: Rotor症候群では抱合型ビリルビンが主体となって上昇する。, truth: true, fact: LV-094}
+    - {text: Dubin-Johnson症候群は進行性の肝障害をきたす。, truth: false, fact: LV-093}
+    - {text: Dubin-Johnson症候群はABCC2遺伝子の変化による。, truth: true, fact: LV-093}
+  status: draft
+
+- id: Q-LV-010
+  ask: true
+  stem: 肝の代謝性・血管性疾患について正しいのはどれか。
+  options:
+    - {text: Wilson病は銅の過剰摂取で起こる。, truth: false, fact: LV-084}
+    - {text: 遺伝性ヘモクロマトーシスは日本人に多い。, truth: false, fact: LV-087}
+    - {text: Wilson病の治療は生涯にわたって続ける。, truth: true, fact: LV-086}
+    - {text: Budd-Chiari症候群は門脈の閉塞で起こる。, truth: false, fact: LV-089}
+    - {text: 特発性門脈圧亢進症は肝炎ウイルスが原因である。, truth: false, fact: LV-091}
+  status: draft

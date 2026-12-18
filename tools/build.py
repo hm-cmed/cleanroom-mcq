@@ -1,9 +1,9 @@
-"""問題ファイル（items/*.yaml）を事実票と照合し、ブラウザ用の data/questions.js を作る。
+"""問題ファイル（items/*.yaml）を事実票と照合し、ブラウザ用の data/questions/ を作る。
 
     python tools/build.py                       # 事実票は ../cleanroom-facts を使う
     python tools/build.py --facts <事実票のフォルダ>
 
-照合で「エラー」があれば data/questions.js は作らず、終了コード 1 で止まる。
+照合で「エラー」があれば data/questions/ は作らず、終了コード 1 で止まる。
 「注意」は人が確認すべき点（監修の参考）で、ビルドは続ける。結果は reports/check_report.md に出す。
 
 このスクリプトは、問題文・選択肢・事実カードの文章を書き換えない（照合と書き出しだけを行う）。
@@ -12,7 +12,9 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
+from pathlib import Path
 import os
 import re
 import subprocess
@@ -212,8 +214,63 @@ def curriculum_summary(out_items: list[dict], facts: dict[str, dict], cur: dict)
     }
 
 
+# 事実票の「分野」は医学では臓器別。学年別の配分には明示した医学分野だけを使う。
+MEDICINE = {
+    "消化器", "循環器", "呼吸器", "腎・泌尿器・生殖器", "内分泌・代謝・栄養・乳腺",
+    "皮膚・頭頸部", "神経・運動器", "感染症", "血液・造血器", "アレルギー・膠原病・免疫",
+    "周産期・先天・成長発達", "精神・心身医学", "生活環境・職業性",
+}
+
+
+def practice_fields(field: str) -> list[str]:
+    if field in MEDICINE:
+        return ["医学"]
+    if field == "リハビリテーション（PT・OT共通）":
+        return ["理学療法", "作業療法"]
+    if field in {"あん摩マッサージ指圧", "鍼灸", "あはき共通"}:
+        return ["あはき"]
+    return [{"看護学": "看護", "根拠に基づく医療・研究方法": "EBM"}.get(field, field)]
+
+
+def write_questions(data: dict, directory: Path) -> None:
+    """索引には一覧・学年別の選定に必要な情報だけを載せる。本文と根拠は領域別。"""
+    directory.mkdir(parents=True, exist_ok=True)
+    header = "// このファイルは tools/build.py が作ります。直接書き換えないでください。\n"
+    index = {k: data[k] for k in ("built_at", "facts_revision", "domains", "fields", "curriculum")}
+    index["catalog"] = {}
+    index["items"] = []
+    groups = {code: [] for code in data["domains"]}
+    for item in data["items"]:
+        groups[item["domain"]].append(item)
+        index["items"].append({k: item[k] for k in
+                               ("id", "domain", "status", "bp", "cc", "level", "basic", "kokushi")})
+    for code, items in groups.items():
+        entry = {
+            "fields": practice_fields(data["fields"][code]),
+            "total": len(items),
+            "approved": sum(it["status"] == "approved" for it in items),
+        }
+        index["catalog"][code] = entry
+        if not items:
+            continue
+        ids = {o["fact"] for it in items for o in it["options"]}
+        payload = {"items": items, "facts": {fid: data["facts"][fid] for fid in sorted(ids)}}
+        body = json.dumps(payload, ensure_ascii=False, indent=1)
+        version = hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
+        entry["version"] = version
+        script = f'window.MCQ_REGISTER("{code}", "{version}", {body});\n'
+        (directory / f"{code}.js").write_text(header + script, encoding="utf-8")
+
+    body = json.dumps(index, ensure_ascii=False, indent=1)
+    (directory / "index.js").write_text(header + "window.MCQ_INDEX = " + body + ";\n", encoding="utf-8")
+    # 最後の問題が廃止されたときに古い本文を公開し続けない。翻訳用のサブフォルダは対象外。
+    for path in directory.glob("[A-Z][A-Z].js"):
+        if not groups.get(path.stem) and path.read_text(encoding="utf-8").startswith(header):
+            path.unlink()
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description="問題を事実票と照合し、data/questions.js を作る")
+    ap = argparse.ArgumentParser(description="問題を事実票と照合し、data/questions/ を作る")
     ap.add_argument("--facts", default=DEFAULT_FACTS,
                     help="事実票レポジトリのフォルダ（既定: ../cleanroom-facts。環境変数 FACTS_DIR でも指定できる）")
     args = ap.parse_args()
@@ -253,11 +310,8 @@ def main() -> int:
         return 1
     data = export(items, facts, git_head(args.facts), domains, cur)
     write_coverage(data)
-    body = json.dumps(data, ensure_ascii=False, indent=1)
-    with open(os.path.join(ROOT, "data", "questions.js"), "w", encoding="utf-8") as f:
-        f.write("// このファイルは tools/build.py が作ります。直接書き換えないでください。\n")
-        f.write("window.MCQ_DATA = " + body + ";\n")
-    print("data/questions.js を作りました")
+    write_questions(data, Path(ROOT) / "data" / "questions")
+    print("data/questions/ を作りました")
     return 0
 
 

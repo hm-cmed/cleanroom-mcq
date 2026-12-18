@@ -1,6 +1,6 @@
 name: 問題データの更新
 
-# 事実票（hm-cmed/cleanroom-facts）の最新版と照合して data/questions.js と監修ページを作り直す。
+# 事実票（hm-cmed/cleanroom-facts）の最新版と照合して data/questions と監修ページを作り直す。
 # - 事実票の監修が反映されたとき（事実票側から通知が来たとき）
 # - 毎日 4:00（日本時間）
 # - 問題ファイル（items/）やツールを変更したとき
@@ -57,7 +57,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/questions.js data/facts_index reports/check_report.md reports/coverage.md review
+          git add data/questions data/facts_index reports/check_report.md reports/coverage.md review
           if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
           git commit -m "問題データを事実票の最新版で更新"
           git pull --rebase origin main

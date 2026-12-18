@@ -1,0 +1,117 @@
+# 小腸・大腸 5択問題（試作）
+# 書き方は README の「問題の書き方」を参照。
+#   ask: true  → 「正しいのはどれか」（truth: true の選択肢が正答。1つだけ）
+#   ask: false → 「誤っているのはどれか」（truth: false の選択肢が正答。1つだけ）
+#   各選択肢の fact は、その選択肢の正誤を決める事実カードのID（cleanroom-facts）。
+#   解説は、ビルド時に事実カードの主張文から自動で作る（ここには書かない）。
+#   status: draft（監修前） / approved（監修済み） / retired（廃止）。approved は人間だけが付ける。
+
+- id: Q-IN-001
+  ask: true
+  stem: 過敏性腸症候群（IBS）について正しいのはどれか。
+  options:
+    - {text: 男性に多い。, truth: false, fact: IN-018}
+    - {text: 感染性腸炎の後に発症することがある。, truth: true, fact: IN-019}
+    - {text: 便形状による病型は経過中に変わらない。, truth: false, fact: IN-020}
+    - {text: IBSと診断した後は、器質的疾患の再評価は不要である。, truth: false, fact: IN-022}
+    - {text: 水溶性食物繊維は無効である。, truth: false, fact: IN-025}
+  status: draft
+
+- id: Q-IN-002
+  ask: true
+  stem: 日本の慢性便秘症診療ガイドライン2023で、生活習慣と食事の改善の次に、内服薬としてまず考慮するのはどれか。
+  options:
+    - {text: 刺激性下剤の連日投与, truth: false, fact: IN-034}
+    - {text: プロバイオティクス, truth: false, fact: IN-034}
+    - {text: 漢方薬, truth: false, fact: IN-034}
+    - {text: 膨張性下剤, truth: false, fact: IN-034}
+    - {text: 浸透圧性下剤, truth: true, fact: IN-034}
+  status: draft
+
+- id: Q-IN-003
+  ask: true
+  stem: 大腸憩室出血について正しいのはどれか。
+  options:
+    - {text: 疑った場合、腸管洗浄液で前処置をして24時間以内に大腸内視鏡を行うことが提案されている。, truth: true, fact: IN-064}
+    - {text: いったん止血すれば再出血はまれである。, truth: false, fact: IN-063}
+    - {text: 非アスピリンNSAIDは再出血と関連しない。, truth: false, fact: IN-062}
+    - {text: 内視鏡で止血できなければ、直ちに大腸切除を行う。, truth: false, fact: IN-066}
+    - {text: 出血を起こしたら、抗凝固薬は永久に中止する。, truth: false, fact: IN-067}
+  status: draft
+
+- id: Q-IN-004
+  ask: true
+  stem: 大腸憩室・大腸憩室炎について正しいのはどれか。
+  options:
+    - {text: 日本の大腸憩室の有病率は欧米より高い。, truth: false, fact: IN-060}
+    - {text: 日本人では、50歳未満の大腸憩室の多くは左側結腸にある。, truth: false, fact: IN-061}
+    - {text: 汎発性腹膜炎を伴う憩室炎は保存的治療の適応である。, truth: false, fact: IN-068}
+    - {text: 憩室炎に伴う3 cm以下の膿瘍は、抗菌薬と腸管安静で治療する。, truth: true, fact: IN-068}
+    - {text: 憩室炎は再発したことだけで大腸切除の適応となる。, truth: false, fact: IN-069}
+  status: draft
+
+- id: Q-IN-005
+  ask: true
+  stem: 潰瘍性大腸炎について正しいのはどれか。
+  options:
+    - {text: 女性に多い。, truth: false, fact: IN-011}
+    - {text: 喫煙は発症の危険因子である。, truth: false, fact: IN-006}
+    - {text: 寛解が得られたら5-ASA製剤は中止してよい。, truth: false, fact: IN-007}
+    - {text: 発症から7〜8年を過ぎると、大腸癌を合併するリスクが高くなる。, truth: true, fact: IN-012}
+    - {text: 手術では人工肛門の造設が必須である。, truth: false, fact: IN-013}
+  status: draft
+
+- id: Q-IN-006
+  ask: true
+  stem: Crohn病について正しいのはどれか。
+  options:
+    - {text: 好発部位は小腸と大腸（とくに回腸）および肛門周囲である。, truth: true, fact: IN-005}
+    - {text: 日本の患者数は潰瘍性大腸炎より多い。, truth: false, fact: IN-001}
+    - {text: 合併症は腸管内に限られる。, truth: false, fact: IN-015}
+    - {text: 喫煙は発症に予防的に働く。, truth: false, fact: IN-006}
+    - {text: 狭窄が疑われても、小腸カプセル内視鏡は安全に使える。, truth: false, fact: IN-009}
+  status: draft
+
+- id: Q-IN-007
+  ask: true
+  stem: 大腸ポリープの内視鏡治療について正しいのはどれか。
+  options:
+    - {text: 癌が疑われる病変にもコールドスネアポリペクトミーを行う。, truth: false, fact: IN-037}
+    - {text: 鋸歯状病変は癌化しない。, truth: false, fact: IN-039}
+    - {text: ポリープを切除すれば、その後のサーベイランス大腸内視鏡は不要である。, truth: false, fact: IN-041}
+    - {text: 平坦型・陥凹型の腫瘍性病変は、5 mm以下であれば経過観察とする。, truth: false, fact: IN-036}
+    - {text: 6 mm以上の腺腫性病変には、内視鏡的切除が強く推奨される。, truth: true, fact: IN-036}
+  status: draft
+
+- id: Q-IN-008
+  ask: true
+  stem: 大腸癌について正しいのはどれか。
+  options:
+    - {text: T1大腸癌はリンパ節転移を起こさない。, truth: false, fact: IN-048}
+    - {text: 市町村が行う大腸がん検診は、40歳以上を対象に年1回、便潜血検査を行う。, truth: true, fact: IN-056}
+    - {text: 内視鏡で取り切れたT1癌は経過観察が不要である。, truth: false, fact: IN-042}
+    - {text: Lynch症候群の拾い上げは若年発症の大腸癌に限って行う。, truth: false, fact: IN-058}
+    - {text: 直腸癌の側方リンパ節郭清はすべての直腸癌に行う。, truth: false, fact: IN-049}
+  status: draft
+
+- id: Q-IN-009
+  ask: true
+  stem: Clostridioides difficile感染症（CDI）について正しいのはどれか。
+  options:
+    - {text: 治療後は便検査で陰性を確認する。, truth: false, fact: IN-081}
+    - {text: 治療にはバンコマイシンを静注する。, truth: false, fact: IN-083}
+    - {text: 院内でしか発症しない。, truth: false, fact: IN-080}
+    - {text: 芽胞はアルコールを含む手指消毒剤では死滅しない。, truth: true, fact: IN-082}
+    - {text: IDSA/SHEAの2021年改訂は、成人の初回CDIにメトロニダゾールを第一選択としている。, truth: false, fact: IN-084}
+  status: draft
+
+- id: Q-IN-010
+  ask: true
+  stem: 感染性腸炎について正しいのはどれか。
+  options:
+    - {text: 腸管出血性大腸菌感染症では高熱が続くのが典型である。, truth: false, fact: IN-070}
+    - {text: 溶血性尿毒症症候群（HUS）は、下痢の発症と同時に起こることが多い。, truth: false, fact: IN-071}
+    - {text: ノロウイルスは、症状が治まれば便中に排泄されない。, truth: false, fact: IN-077}
+    - {text: ノロウイルスの吐物の処理には、次亜塩素酸ナトリウムより消毒用アルコールが適する。, truth: false, fact: IN-078}
+    - {text: カンピロバクター感染の数週間後に、Guillain-Barré症候群を起こすことがある。, truth: true, fact: IN-075}
+  status: draft
