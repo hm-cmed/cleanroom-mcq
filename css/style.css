@@ -225,3 +225,5 @@ td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .card { border: 0; padding: 0; }
   .review details { display: block; }
 }
+
+.stem .negative { text-decoration: underline 0.14em; text-underline-offset: 0.18em; }

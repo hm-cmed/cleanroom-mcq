@@ -13,7 +13,7 @@ def check(browser, url):
     errors, requests = [], []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("request", lambda req: requests.append(req.url))
-    page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+    page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" and "net::ERR_FAILED" not in msg.text else None)
 
     def button(name):
         return page.get_by_role("button", name=name, exact=True)
@@ -90,6 +90,32 @@ def check(browser, url):
     assert len(order) == len(set(order)) == 5
     assert page.evaluate("""ids => ids.every(id =>
         MCQ_INDEX.catalog[id.split('-')[1]].fields.includes('医学'))""", order)
+    # 領域ファイルの読み込みに失敗しても、前の記録は消さずに再試行できる。
+    page.goto(url + "#/")
+    button("続きから解く").wait_for()
+    page.reload()
+    before = page.evaluate("key => localStorage.getItem(key)", key)
+    button("選択を解除").click()
+    page.locator('input[name=domain][value="GD"]').check()
+    page.locator("#count").select_option("5")
+    page.locator("#shuffle").uncheck()
+    page.locator('input[name=feedback][value=end]').check()
+    page.route("**/GD.js?*", lambda route: route.abort(), times=1)
+    button("練習を始める").click()
+    button("もう一度読み込む").wait_for()
+    assert page.evaluate("key => localStorage.getItem(key)", key) == before
+    button("もう一度読み込む").click()
+    for i in range(5):
+        expect(page.locator(".option")).to_have_count(5)
+        expect(page.locator(".question .tag.light")).to_have_count(0)
+        expect(page.locator(".explain")).to_have_count(0)
+        if page.locator(".stem").inner_text().endswith("誤っているのはどれか。"):
+            expect(page.locator(".negative")).to_have_text("誤っている")
+        page.locator(".option").first.click()
+        button("解答する").click()
+    expect(page.locator(".review .explain li")).to_have_count(25)
+    fits()
+    print("Failed load / retry / deferred feedback: OK")
     assert not errors, errors
     assert all(u.startswith(url) for u in requests), requests
     print("360px / delayed loading / scoring / resume / grade plan / same origin: OK")

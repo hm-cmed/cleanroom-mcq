@@ -10,7 +10,7 @@
 カード要約には、作問の材料になる項目だけを入れる（主張文・鑑別・よくある誤解・
 条件・出典・照合状態・カリキュラム対応）。全文の YAML は公開側に置かない。
 retired のカードは含めない。この索引はデモ専用で、公式の問題データ
-（data/questions.js）とは別物である。
+（data/questions/）とは別物である。
 """
 from __future__ import annotations
 

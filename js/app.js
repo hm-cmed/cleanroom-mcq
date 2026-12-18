@@ -570,7 +570,8 @@
           showFeedback && it.kokushi ? h("span", { class: "tag light", text: it.kokushi }) : null,
           it.status !== "approved" ? h("span", { class: "tag warn", text: "監修前" }) : h("span", { class: "tag ok", text: "監修済み" }),
           h("span", { class: "qid", text: it.id })),
-        h("h1", { class: "stem", text: it.stem }),
+        h("h1", { class: "stem" }, it.ask ? it.stem : it.stem.split(/(誤っている)/).map(
+          (part) => part === "誤っている" ? h("strong", { class: "negative", text: part }) : part)),
         h("div", { class: "options", role: "radiogroup", "aria-label": "選択肢" }, optButtons),
         feedback,
         actions),

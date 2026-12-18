@@ -4,8 +4,11 @@
 
 ## 構成
 
-- ビルド不要の静的ファイル（`index.html`、`js/app.js`、`js/config.js`、`css/style.css`、`data/questions.js`）を GitHub Pages で公開する。
-- 問題の原本は `items/*.yaml`。`python tools/build.py` で事実票と照合し、`data/questions.js` を作る。`data/questions.js` は手で書き換えない。
+- ビルド不要の静的ファイル（`index.html`、`js/app.js`、`js/config.js`、`css/style.css`、`data/questions/`）を GitHub Pages で公開する。
+- 問題の原本は `items/<接頭辞>.yaml`。`python tools/build.py` で事実票と照合し、`data/questions/` を作る。`data/questions/` は手で書き換えない。
+- `data/questions/index.js` は領域ごとの件数・監修済みの数と選定用の索引。問題本文と根拠は `data/questions/<接頭辞>.js` に分け、出題・再開時に必要なものだけ同一サイトの script として読み込む。ビルドと監修反映の両方でフォルダごと更新する。
+- 分野は `tools/build.py` の `practice_fields` で分類する。学年別の選定・不足分の補充は医学限定。PT・OT共通は両方に表示する。既存の消化器40問は ES・GD・IN・LV の各001〜010を使用済み。
+- 変更時は `python tools/build.py` と、Chrome・Playwright がある環境で `python tests/domain_browser.py` を実行する。
 
 ## 守ること
 
