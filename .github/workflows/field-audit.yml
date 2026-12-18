@@ -1,0 +1,39 @@
+name: 分野・領域別ドリルの動作確認
+
+on:
+  push:
+    branches: [codex/all-fields-trilingual]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FACTS_DIR: _facts
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: hm-cmed/cleanroom-facts
+          path: _facts
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml==6.0.3
+      - name: 全領域の収録状況を集計
+        run: |
+          PYTHONPATH=tools python - <<'PY'
+          from common import *
+          from collections import Counter
+          facts=load_facts(DEFAULT_FACTS)
+          for d,info in load_domains(DEFAULT_FACTS).items():
+              cards=[c for c in facts.values() if c["id"].startswith(d+"-")]
+              counts=Counter(c['publication_info']['status'] for c in cards)
+              print('DOMAIN',d,len(cards),counts['verified_expert']+counts['verified_sources'],counts['draft'],sum(bool(c.get('assertion',{}).get('common_misconception')) for c in cards),len(set(c['subdomain'] for c in cards)))
+          PY
