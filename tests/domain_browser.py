@@ -8,6 +8,8 @@ from playwright.sync_api import expect, sync_playwright
 
 
 def check(browser, url):
+    origin = url
+    url += "standard.html"
     page = browser.new_page(viewport={"width": 360, "height": 800})
     page.set_default_timeout(5000)
     errors, requests = [], []
@@ -117,7 +119,7 @@ def check(browser, url):
     fits()
     print("Failed load / retry / deferred feedback: OK")
     assert not errors, errors
-    assert all(u.startswith(url) for u in requests), requests
+    assert all(u.startswith(origin) for u in requests), requests
     print("360px / delayed loading / scoring / resume / grade plan / same origin: OK")
     page.close()
 
