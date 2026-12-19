@@ -1393,7 +1393,7 @@ window.PRACTICE = {
     "Health professions education",
     "보건의료인 교육"
    ],
-   "cards": 129,
+   "cards": 148,
    "ids": [
     "ME-003",
     "ME-006",
@@ -1415,7 +1415,7 @@ window.PRACTICE = {
     "Evidence-based medicine & research",
     "근거중심의학·연구 방법"
    ],
-   "cards": 36,
+   "cards": 57,
    "ids": [
     "EB-001",
     "EB-002",
