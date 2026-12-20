@@ -1393,7 +1393,7 @@ window.PRACTICE = {
     "Health professions education",
     "보건의료인 교육"
    ],
-   "cards": 148,
+   "cards": 155,
    "ids": [
     "ME-003",
     "ME-006",
