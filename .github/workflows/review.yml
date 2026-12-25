@@ -24,16 +24,16 @@ jobs:
     env:
       FACTS_DIR: _facts
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: 事実票を取得する
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           repository: hm-cmed/cleanroom-facts
           path: _facts
           token: ${{ secrets.FACTS_REPO_TOKEN || github.token }}
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
