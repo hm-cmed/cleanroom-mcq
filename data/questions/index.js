@@ -1,7 +1,7 @@
 // このファイルは tools/build.py が作ります。直接書き換えないでください。
 window.MCQ_INDEX = {
- "built_at": "2026-12-26 04:04",
- "facts_revision": "2687119",
+ "built_at": "2026-12-27 04:04",
+ "facts_revision": "1259da6",
  "domains": {
   "HP": "H. pylori関連疾患",
   "UG": "上部消化管出血",
@@ -494,7 +494,7 @@ window.MCQ_INDEX = {
     "weight": 2.7163,
     "questions": 1,
     "cards": 50,
-    "draft_cards": 16
+    "draft_cards": 17
    },
    {
     "id": "bp:Ⅻ-2",
@@ -676,7 +676,7 @@ window.MCQ_INDEX = {
     "weight": 11,
     "questions": 1,
     "cards": 45,
-    "draft_cards": 23
+    "draft_cards": 24
    },
    {
     "id": "core:消化器系:構造と機能",

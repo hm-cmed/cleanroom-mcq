@@ -860,7 +860,7 @@ window.PRACTICE = {
     "Acute & pediatric viral infections",
     "급성·소아 바이러스 감염"
    ],
-   "cards": 33,
+   "cards": 34,
    "ids": [
     "VI-001"
    ],
@@ -1393,7 +1393,7 @@ window.PRACTICE = {
     "Health professions education",
     "보건의료인 교육"
    ],
-   "cards": 158,
+   "cards": 192,
    "ids": [
     "ME-003",
     "ME-006",
