@@ -418,7 +418,7 @@ window.PRACTICE = {
     "Urologic tumors & male reproductive health",
     "비뇨기 종양·남성 생식기"
    ],
-   "cards": 43,
+   "cards": 48,
    "ids": [
     "GU-001"
    ],
@@ -1437,7 +1437,7 @@ window.PRACTICE = {
     "Human structure & function",
     "인체의 구조와 기능"
    ],
-   "cards": 2,
+   "cards": 12,
    "ids": [
     "HB-003"
    ],
