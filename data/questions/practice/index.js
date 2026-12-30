@@ -32,7 +32,7 @@ window.PRACTICE = {
     "Esophagus",
     "식도"
    ],
-   "cards": 92,
+   "cards": 96,
    "ids": [
     "ES-001"
    ],
@@ -45,7 +45,7 @@ window.PRACTICE = {
     "Stomach & duodenum",
     "위·십이지장"
    ],
-   "cards": 98,
+   "cards": 100,
    "ids": [
     "GD-001"
    ],
@@ -58,7 +58,7 @@ window.PRACTICE = {
     "Small & large intestine",
     "소장·대장"
    ],
-   "cards": 122,
+   "cards": 129,
    "ids": [
     "IN-006"
    ],
@@ -71,7 +71,7 @@ window.PRACTICE = {
     "Liver",
     "간"
    ],
-   "cards": 114,
+   "cards": 116,
    "ids": [
     "LV-006",
     "LV-013",
@@ -93,7 +93,7 @@ window.PRACTICE = {
     "Biliary tract & pancreas",
     "담도·췌장"
    ],
-   "cards": 77,
+   "cards": 88,
    "ids": [
     "BP-006"
    ],
@@ -106,7 +106,7 @@ window.PRACTICE = {
     "Peritoneum, abdominal wall & acute abdomen",
     "복막·복벽·급성 복증"
    ],
-   "cards": 119,
+   "cards": 127,
    "ids": [
     "AB-001"
    ],
@@ -171,7 +171,7 @@ window.PRACTICE = {
     "Ischemic heart disease",
     "허혈성 심장 질환"
    ],
-   "cards": 31,
+   "cards": 34,
    "ids": [
     "IH-001"
    ],
@@ -236,7 +236,7 @@ window.PRACTICE = {
     "Vascular diseases",
     "혈관 질환"
    ],
-   "cards": 51,
+   "cards": 56,
    "ids": [
     "VS-001"
    ],
@@ -314,7 +314,7 @@ window.PRACTICE = {
     "Thoracic tumors",
     "흉부 종양"
    ],
-   "cards": 56,
+   "cards": 57,
    "ids": [
     "LC-002"
    ],
@@ -327,7 +327,7 @@ window.PRACTICE = {
     "Pleura, mediastinum & breathing disorders",
     "흉막·종격동·호흡조절"
    ],
-   "cards": 34,
+   "cards": 35,
    "ids": [
     "PL-001"
    ],
@@ -392,7 +392,7 @@ window.PRACTICE = {
     "Kidney & urinary assessment",
     "신장·비뇨기 검사와 치료"
    ],
-   "cards": 32,
+   "cards": 33,
    "ids": [
     "KX-001"
    ],
@@ -405,7 +405,7 @@ window.PRACTICE = {
     "Urinary tract disorders",
     "요로 질환"
    ],
-   "cards": 43,
+   "cards": 45,
    "ids": [
     "UR-001"
    ],
@@ -418,7 +418,7 @@ window.PRACTICE = {
     "Urologic tumors & male reproductive health",
     "비뇨기 종양·남성 생식기"
    ],
-   "cards": 48,
+   "cards": 54,
    "ids": [
     "GU-001"
    ],
@@ -431,7 +431,7 @@ window.PRACTICE = {
     "Female reproductive disorders",
     "여성 생식기 질환"
    ],
-   "cards": 63,
+   "cards": 72,
    "ids": [
     "GY-001"
    ],
@@ -457,7 +457,7 @@ window.PRACTICE = {
     "Pituitary, adrenal & endocrine disorders",
     "뇌하수체·부신·내분비 질환"
    ],
-   "cards": 40,
+   "cards": 43,
    "ids": [
     "EN-001"
    ],
@@ -470,7 +470,7 @@ window.PRACTICE = {
     "Thyroid, parathyroid & minerals",
     "갑상샘·부갑상샘·무기질"
    ],
-   "cards": 37,
+   "cards": 42,
    "ids": [
     "TH-001"
    ],
@@ -496,7 +496,7 @@ window.PRACTICE = {
     "Lipid, protein & metabolic disorders",
     "지질·단백질·대사 이상"
    ],
-   "cards": 36,
+   "cards": 37,
    "ids": [
     "MT-001"
    ],
@@ -509,7 +509,7 @@ window.PRACTICE = {
     "Breast disorders",
     "유방 질환"
    ],
-   "cards": 16,
+   "cards": 18,
    "ids": [
     "BR-002"
    ],
@@ -587,7 +587,7 @@ window.PRACTICE = {
     "Skin, head & neck assessment",
     "피부·두경부 검사"
    ],
-   "cards": 12,
+   "cards": 14,
    "ids": [
     "HX-002"
    ],
@@ -600,7 +600,7 @@ window.PRACTICE = {
     "Eye, orbit & anterior segment",
     "눈·안와·전안부"
    ],
-   "cards": 58,
+   "cards": 62,
    "ids": [
     "EY-001"
    ],
@@ -613,7 +613,7 @@ window.PRACTICE = {
     "Uveitis & retinal disorders",
     "포도막염·망막 질환"
    ],
-   "cards": 31,
+   "cards": 32,
    "ids": [
     "RE-001"
    ],
@@ -626,7 +626,7 @@ window.PRACTICE = {
     "Ear & cranial nerve disorders",
     "귀·뇌신경 질환"
    ],
-   "cards": 51,
+   "cards": 52,
    "ids": [
     "OT-001"
    ],
@@ -639,7 +639,7 @@ window.PRACTICE = {
     "Nose, sinuses & larynx",
     "코·부비동·후두"
    ],
-   "cards": 22,
+   "cards": 23,
    "ids": [
     "NL-001"
    ],
@@ -652,7 +652,7 @@ window.PRACTICE = {
     "Pharynx, mouth, salivary glands & neck",
     "인두·구강·침샘·목"
    ],
-   "cards": 44,
+   "cards": 45,
    "ids": [
     "OR-001"
    ],
@@ -665,7 +665,7 @@ window.PRACTICE = {
     "Head, neck & skin trauma",
     "두경부·피부 손상"
    ],
-   "cards": 31,
+   "cards": 32,
    "ids": [
     "TR-001"
    ],
@@ -691,7 +691,7 @@ window.PRACTICE = {
     "Brain tumors",
     "뇌종양"
    ],
-   "cards": 21,
+   "cards": 22,
    "ids": [
     "BT-001"
    ],
@@ -769,7 +769,7 @@ window.PRACTICE = {
     "Spine & spinal cord",
     "척추·척수"
    ],
-   "cards": 30,
+   "cards": 33,
    "ids": [
     "SP-001"
    ],
@@ -808,7 +808,7 @@ window.PRACTICE = {
     "Musculoskeletal conditions",
     "근골격계 질환"
    ],
-   "cards": 50,
+   "cards": 65,
    "ids": [
     "OS-001"
    ],
@@ -834,7 +834,7 @@ window.PRACTICE = {
     "Musculoskeletal trauma",
     "근골격계 외상"
    ],
-   "cards": 79,
+   "cards": 82,
    "ids": [
     "TJ-001"
    ],
@@ -847,7 +847,7 @@ window.PRACTICE = {
     "Congenital neurological disorders",
     "선천성 신경계 질환"
    ],
-   "cards": 29,
+   "cards": 30,
    "ids": [
     "AN-001"
    ],
@@ -1094,7 +1094,7 @@ window.PRACTICE = {
     "Complications of pregnancy",
     "임신 합병증"
    ],
-   "cards": 47,
+   "cards": 48,
    "ids": [
     "PG-001"
    ],
@@ -1107,7 +1107,7 @@ window.PRACTICE = {
     "Labor & postpartum complications",
     "분만 및 산후 합병증"
    ],
-   "cards": 25,
+   "cards": 27,
    "ids": [
     "DL-001"
    ],
