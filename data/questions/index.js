@@ -1,7 +1,7 @@
 // このファイルは tools/build.py が作ります。直接書き換えないでください。
 window.MCQ_INDEX = {
- "built_at": "2027-01-01 04:04",
- "facts_revision": "0c546c2",
+ "built_at": "2027-01-02 04:04",
+ "facts_revision": "149e760",
  "domains": {
   "HP": "H. pylori関連疾患",
   "UG": "上部消化管出血",
